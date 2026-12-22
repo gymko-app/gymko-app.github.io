@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Gymko</title>
+<meta name="claude:search" content="Sito di presentazione di Gymko, app per allenamento e dieta. Mostra la mascotte Inko su fondo arancio, i pannelli introduttivi da scorrere, una prova animata degli esercizi e i pulsanti per la versione Android e per quella Web/iPhone, con le istruzioni di installazione.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gymko: Allenamento e dieta, a modo tuo. Per Android e, dal browser, per iPhone.">
+<meta name="theme-color" content="#C15F3C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='17 17 74 74'%3E%3Crect x='17' y='17' width='74' height='74' rx='17' fill='%23C15F3C'/%3E%3Cpath d='M23.5 60H84.5' stroke='%237A3218' stroke-width='4'/%3E%3Cg fill='%23EDB9A2' stroke='%237A3218' stroke-width='2'%3E%3Crect x='30' y='45' width='6' height='30' rx='2'/%3E%3Crect x='72' y='45' width='6' height='30' rx='2'/%3E%3C/g%3E%3Cg transform='translate(54 57.5) scale(1.9)'%3E%3Cpath d='M-7.4.6C-7.9-5.2-4.6-9.8 1.2-14.6.3-10.9 1.9-9.2 4.4-6.6 6.6-4.4 7.6-2.3 7.5.4 7.3 4.6 4.1 7.6 0 7.6-4.2 7.6-7.2 4.7-7.4.6z' fill='%23FBF3EC' stroke='%237A3218' stroke-width='1.2'/%3E%3Cg fill='%237A3218'%3E%3Cellipse cx='-2.8' cy='.6' rx='1.35' ry='1.7'/%3E%3Cellipse cx='2.8' cy='.6' rx='1.35' ry='1.7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* Colori e caratteri dell'app, tema «Arancio originale» */
+:root{color-scheme:light;--bg:#F5F4EE;--sf:#FBFAF7;--tx:#1F1E1D;--mu:#6F6D66;--ol:#E2DFD3;--pr:#C15F3C;--onpr:#FFFFFF;--prc:#F3E1D7;--onprc:#6E2F18;--or:#C15F3C;--cr:#FBF3EC;--dk:#7A3218;--serif:"Tiempos Headline","Tiempos Text",Copernicus,Georgia,"Noto Serif","Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#262624;--sf:#2F2E2B;--tx:#ECEBE4;--mu:#A8A69C;--ol:#46443F;--pr:#D97757;--onpr:#1F1109;--prc:#4B3027;--onprc:#F6DCCD}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#262624;--sf:#2F2E2B;--tx:#ECEBE4;--mu:#A8A69C;--ol:#46443F;--pr:#D97757;--onpr:#1F1109;--prc:#4B3027;--onprc:#F6DCCD}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:clamp(32px,4.6vw,48px)}h3{font-size:28px}p{margin:0;max-width:62ch}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,20px)}.in{max-width:1120px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:26px;font:600 17px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--pr);color:var(--onpr)}
+[data-dl]{flex-direction:column;gap:1px;min-height:60px;border-radius:30px;white-space:nowrap}.btn small{font-size:13px;font-weight:500}.btn.tn{background:var(--prc);color:var(--onprc)}.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+/* illustrazioni dell'app */
+.oil .ol{fill:none;stroke:var(--pr);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.oil .of{fill:color-mix(in srgb,var(--pr) 13%,var(--sf));stroke:var(--pr);stroke-width:2;stroke-linejoin:round}.oil .oh{fill:color-mix(in srgb,var(--pr) 50%,var(--sf));stroke:var(--pr);stroke-width:2}.oil .o2{fill:none;stroke:color-mix(in srgb,var(--pr) 45%,var(--mu));stroke-width:2;stroke-linecap:round}
+.exf{--eq:color-mix(in srgb,var(--pr) 45%,var(--mu));--ln:color-mix(in srgb,var(--pr) 90%,var(--tx))}.exf *{stroke-linecap:round;stroke-linejoin:round}
+.exf .ot{fill:none;stroke:var(--ln);stroke-width:2.9}.exf .bd{fill:color-mix(in srgb,var(--pr) 15%,var(--sf))}.exf .hi{fill:color-mix(in srgb,var(--pr) 80%,var(--sf))}.exf .hi2{fill:color-mix(in srgb,var(--pr) 38%,var(--sf))}.exf .d2{fill:none;stroke:var(--ln);stroke-width:1.3}.exf .ey{fill:var(--ln)}.exf .far{opacity:.55}.exf .gh{opacity:.3}.exf .gh *{fill:none;stroke:var(--pr);stroke-width:1.1;stroke-dasharray:2.4 3}
+.exf .gr{fill:none;stroke:var(--ol);stroke-width:1.5}.exf .fx{fill:none;stroke:var(--eq);stroke-width:2}.exf .eq2{fill:var(--eq)}.exf .eq3{fill:none;stroke:var(--eq);stroke-width:1}.exf .eqs{fill:none;stroke:var(--eq);stroke-width:2.4}.exf .eqf{fill:color-mix(in srgb,var(--eq) 24%,var(--sf));stroke:var(--eq);stroke-width:1.6}
+@media(prefers-reduced-motion:no-preference){
+.oil .odr{stroke-dasharray:1;animation:odr 3.6s ease-out infinite}@keyframes odr{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+.oil .opl{transform-box:fill-box;transform-origin:center;animation:opl 1.6s ease-in-out infinite}@keyframes opl{50%{transform:scale(1.07)}}
+.oil .ofl{animation:ofl 3.2s ease-in-out infinite}@keyframes ofl{50%{transform:translateY(-6px)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--or);color:var(--cr);padding-block:clamp(28px,4vw,56px)}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;min-height:min(78vh,620px)}
+#top h1{font-size:clamp(72px,12vw,148px);line-height:.95;letter-spacing:-.02em}
+#top p{font-size:clamp(24px,2.8vw,32px);line-height:1.25;font-family:var(--serif);margin:18px 0 30px}
+#top .go{display:flex;flex-wrap:wrap;gap:12px}#top .btn{background:var(--cr);color:var(--dk)}
+#inko{display:block;width:100%;padding:0;border:0;background:none;color:var(--cr);cursor:pointer;-webkit-tap-highlight-color:transparent}#inko svg{display:block;width:100%;height:auto;overflow:visible}
+@media(prefers-reduced-motion:no-preference){#inko .ey{transform-box:fill-box;transform-origin:center;animation:bl 4.6s infinite}@keyframes bl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+#inko.up .all{animation:up 1.1s cubic-bezier(.3,.9,.3,1)}@keyframes up{30%{transform:translateY(2px)}60%{transform:translateY(-9px)}72%{transform:translateY(-9px)}}}
+@media(max-width:760px){#top .in{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0}#inko{order:-1}#top .btn{flex:1 1 140px}}
+</style>
+<header id="top" class="band"><div class="in">
+<div><h1>Gymko</h1><p>Allenamento e dieta, a modo tuo.</p>
+<div class="go"><a class="btn" data-dl="android" href="#scarica">Android</a><a class="btn" data-dl="web" href="#scarica">Web/iPhone</a></div></div>
+<button id="inko" aria-label="Inko, la mascotte, con il bilanciere: tocca per fargli fare un’alzata">
+<svg viewBox="20 26 68 54" aria-hidden="true"><g class="all"><path d="M23.5 60H84.5" stroke="#7A3218" stroke-width="3.6" stroke-linecap="round"/>
+<g stroke="#7A3218" stroke-width="1.8"><g fill="#EDB9A2"><rect x="30.200" y="45.500" width="5.600" height="29" rx="2.400"/><rect x="72.200" y="45.500" width="5.600" height="29" rx="2.400"/></g><g fill="#FBF3EC"><rect x="25" y="50.200" width="4.600" height="19.600" rx="2.300"/><rect x="78.400" y="50.200" width="4.600" height="19.600" rx="2.300"/></g></g>
+<g transform="translate(54 57.500) scale(1.900)"><path d="M-7.400.6C-7.900-5.200-4.600-9.800 1.200-14.600.3-10.900 1.900-9.200 4.400-6.600 6.600-4.400 7.600-2.300 7.500.4 7.300 4.600 4.100 7.600 0 7.600-4.200 7.600-7.200 4.700-7.400.6z" fill="#FBF3EC" stroke="#7A3218" stroke-width="1.160" stroke-linejoin="round"/><g fill="#7A3218"><ellipse class="ey" cx="-2.800" cy=".6" rx="1.350" ry="1.700"/><ellipse class="ey" cx="2.800" cy=".6" rx="1.350" ry="1.700"/></g><path d="M-4.900-2.700L-1.300-1.600M4.900-2.700L1.300-1.600" stroke="#7A3218" stroke-width="1.150" fill="none" stroke-linecap="round"/></g></g></svg></button>
+</div></header>
+
+<style>
+#giro h2{margin-bottom:28px}
+#pan{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;--g:max(5vw,20px,calc((100vw - 1120px)/2));margin-inline:calc(-1*var(--g));padding-inline:var(--g);scroll-padding-inline:var(--g)}#pan::-webkit-scrollbar{display:none}
+#pan article{flex:0 0 min(84vw,430px);scroll-snap-align:start;background:var(--sf);border:1px solid var(--ol);border-radius:26px;padding:22px 24px 28px}
+#pan .oil{height:clamp(210px,34vw,270px);display:flex;align-items:center;justify-content:center;margin-bottom:18px}#pan .oil svg{width:100%;height:100%}
+#pan p{color:var(--mu);margin-top:10px}
+#nav{display:flex;align-items:center;gap:14px;margin-top:22px}#dots{display:flex;gap:7px;flex:1}#dots i{width:7px;height:7px;border-radius:9px;background:var(--ol);transition:width .3s,background .3s}#dots i.on{width:22px;background:var(--pr)}
+</style>
+<section id="giro" class="band"><div class="in">
+<h2>Inko ti mostra l’app</h2>
+<div id="pan" tabindex="0" role="region" aria-label="Pannelli di presentazione, scorri di lato"></div>
+<div id="nav"><div id="dots" aria-hidden="true"></div><button class="btn tn" id="prev">Indietro</button><button class="btn" id="next">Avanti</button></div>
+</div></section>
+
+<style>
+#prova{background:var(--prc);color:var(--onprc)}
+#prova .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,64px);align-items:center}
+#prova p{margin:14px 0 22px}#ch{display:flex;flex-wrap:wrap;gap:8px}
+#ch button{min-height:44px;padding:0 17px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--onprc) 35%,transparent);background:none;color:inherit;font:600 15px system-ui,sans-serif;cursor:pointer}#ch button[aria-pressed=true]{background:var(--onprc);color:var(--prc);border-color:var(--onprc)}
+#sta{background:var(--sf);color:var(--tx);border-radius:30px;padding:20px 20px 22px}#fig svg{display:block;width:100%;height:auto;aspect-ratio:5/4}
+#mus{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-top:10px}#mus span{display:flex;align-items:center;gap:8px}#mus i{width:14px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--pr) 80%,var(--sf))}#mus span+span i{background:color-mix(in srgb,var(--pr) 38%,var(--sf))}
+@media(max-width:760px){#prova .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="prova" class="band"><div class="in">
+<div><h2>973 esercizi, e Inko te li fa vedere</h2><p>Ogni esercizio del catalogo ha la figura animata, la tecnica e l’errore tipico. Scegline uno.</p><div id="ch" role="group" aria-label="Esercizi"></div></div>
+<div id="sta"><div id="fig"></div><div id="mus" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+#dentro ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,64px)}
+#dentro li{border-top:1px solid var(--ol);padding:18px 0 22px}#dentro b{display:block;font:400 24px/1.2 var(--serif);margin-bottom:6px}#dentro span{color:var(--mu)}
+@media(max-width:680px){#dentro ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="dentro" class="band"><div class="in"><h2>Che cosa trovi dentro</h2>
+<ul>
+<li><b>Schede che si ricordano</b><span>Carichi, ripetizioni e timer di recupero, con la volta prima sempre sotto gli occhi.</span></li>
+<li><b>Circa 13.700 alimenti senza rete</b><span>Più la ricerca online e il lettore di codici a barre per i prodotti confezionati.</span></li>
+<li><b>Consiglia pasto</b><span>Propone alimenti e grammi per arrivare alla quota che ti manca.</span></li>
+<li><b>Liquidi e creatina</b><span>Segni quanto bevi e se l’hai presa, senza aprire un’altra app.</span></li>
+<li><b>Grafici da leggere col dito</b><span>Peso, misure, forza e dati di salute, dalla settimana a tutto lo storico.</span></li>
+<li><b>Una nuova scheda da un file</b><span>La prepari con l’AI che preferisci. Gymko la controlla prima di caricarla.</span></li>
+</ul></div></section>
+
+<style>
+#scarica{padding-top:0}#due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+#due article{border-radius:30px;padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--ol)}
+#due h3{font-size:clamp(32px,4vw,42px)}#due article>p{margin:10px 0 22px;color:var(--mu)}#due .btn{width:100%}
+ol{list-style:none;counter-reset:s;padding:0;margin:24px 0 0}ol li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--ol)}ol li:first-child{border:0}
+ol li::before{content:counter(s);width:32px;height:32px;border-radius:16px;background:var(--prc);color:var(--onprc);font-weight:600;display:grid;place-items:center}ol b{display:block;line-height:1.35;padding-top:4px}ol span span{color:var(--mu);font-size:15px}
+#msg{min-height:26px;margin-top:16px;font-weight:600;color:var(--pr)}
+#diff{margin-top:34px}#diff summary{cursor:pointer;font:400 24px/1.3 var(--serif);min-height:44px;color:var(--pr)}#diff ul{margin:12px 0 0;padding-left:20px;color:var(--mu);columns:2 300px;column-gap:48px}#diff li{break-inside:avoid;margin-bottom:10px}#diff li b{color:var(--tx);font-weight:600}
+@media(max-width:760px){#due{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="scarica" class="band"><div class="in"><h2>Scegli la tua versione</h2>
+<div id="due">
+<article><h3>Android</h3><p>L’app completa, con Health Connect e i widget nella schermata Home.</p><a class="btn" data-dl="android" href="#scarica">Android</a>
+<ol><li><span><b>Scarica il file</b><span>È un file .apk: Gymko non è sul Play Store.</span></span></li><li><span><b>Aprilo</b><span>Se Android lo chiede, consenti l’installazione da quel browser. Potrebbe comparire un avviso, perché l’app arriva da fuori dallo store.</span></span></li><li><span><b>Apri Gymko</b><span>Parte vuota: crei il profilo o carichi un file.</span></span></li></ol></article>
+<article><h3>Web/iPhone</h3><p>Si apre nel browser e si aggiunge alla schermata Home. Poi funziona anche senza rete.</p><a class="btn" data-dl="web" href="#scarica">Web/iPhone</a>
+<ol><li><span><b>Apri il link con Safari</b><span>Se arrivi da WhatsApp o Instagram, scegli prima «Apri in Safari».</span></span></li><li><span><b>Tocca Condividi, poi Aggiungi alla schermata Home</b><span>Se vedi «Apri come app web», lascialo attivo.</span></span></li><li><span><b>Apri Gymko dalla Home</b><span>Fallo prima di inserire i dati: quelli scritti nel browser non passano nell’app installata.</span></span></li></ol></article>
+</div>
+<p id="msg" role="status"></p>
+<details id="diff"><summary>Che cosa manca nella versione Web/iPhone</summary><ul>
+<li><b>Dati di Health Connect.</b> Peso, misure, pressione, temperatura, esami e liquidi si inseriscono a mano.</li>
+<li><b>Widget nella schermata Home.</b> C’è solo l’icona dell’app.</li>
+<li><b>Promemoria della creatina.</b> La segni aprendo l’app.</li>
+<li><b>Avviso del recupero ad app chiusa.</b> Il timer suona solo con l’app aperta.</li>
+<li><b>Vibrazione.</b> Resta il suono.</li>
+<li><b>Colori presi dal telefono.</b> L’app usa il suo arancio.</li>
+<li><b>Backup automatico.</b> Lo salvi tu in File o iCloud Drive: se togli l’icona dalla Home, i dati spariscono.</li></ul></details>
+</div></section>
+
+<style>footer{background:var(--dk);color:var(--cr);text-align:center;padding:34px 20px}footer p{margin-inline:auto}</style>
+<footer><p>Designed by Davide Baccichetto</p></footer>
+
+<script>
+{
+/* ===== DA COMPILARE ALLA PUBBLICAZIONE ===== */
+const VER='V5.4', /* versione scritta nei pulsanti */
+LINK={android:'Gymko.apk',web:'app/'}; /* APK e versione iPhone stanno accanto a questa pagina, nell'archivio pubblico gymko-app */
+
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ===== INKO: motore delle figure di Gymko, vista di lato ===== */
+const exFig=(()=>{
+const TO=34,UA=17,FA=16,TH=23,SH=23,R=Math.PI/180,n1=v=>Math.round(v*10)/10,dv=(a,l)=>[Math.sin(a*R)*l,Math.cos(a*R)*l],ez=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,mix=(a,b,u)=>a+(b-a)*u;
+function ik(ax,ay,bx,by,l1,l2,sg){let dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy)||.01;const m=l1+l2-.05;if(d>m){dx*=m/d;dy*=m/d;d=m;bx=ax+dx;by=ay+dy}
+ const a=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-a*a));let ex=ax+dx*a/d-dy*h/d,ey=ay+dy*a/d+dx*h/d;if(((ex-ax)*(by-ey)-(ey-ay)*(bx-ex))*sg<0){ex=ax+dx*a/d+dy*h/d;ey=ay+dy*a/d-dx*h/d}return [ex,ey,bx,by]}
+/* curva chiusa morbida, coordinate locali, segmento con sagoma, fuso del muscolo */
+const sm=q=>{const n=q.length;let s='M'+n1(q[0][0])+' '+n1(q[0][1]);for(let i=0;i<n;i++){const a=q[(i+n-1)%n],b=q[i],c=q[(i+1)%n],d=q[(i+2)%n];s+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6,c[0],c[1]].map(n1).join(' ')}return s+'z'};
+const loc=(x,y,ux,uy,vx,vy,P)=>P.map(q=>[x+ux*q[0]+vx*q[1],y+uy*q[0]+vy*q[1]]);
+const seg=(x,y,X,Y,f)=>{const l=Math.hypot(X-x,Y-y)||1,u=(X-x)/l,v=(Y-y)/l;return sm(loc(x,y,u,v,v,-u,f(l)))};
+const lens=(a,b,o,w)=>l=>{const c=(a+b)/2*l,h=(b-a)/2*l;return [[c-h,o],[c-h*.55,o-w*.8],[c,o-w],[c+h*.55,o-w*.7],[c+h,o],[c+h*.55,o+w*.7],[c,o+w],[c-h*.55,o+w*.8]]};
+const S_TH=l=>[[-4,0],[0,-5],[l*.36,-5],[l*.8,-3],[l+1,-2.7],[l+2.9,0],[l,3.1],[l*.72,4.1],[l*.35,5.2],[0,4.6]],S_SN=l=>[[-2.8,0],[0,-2.9],[l*.28,-4.7],[l*.6,-2.9],[l,-1.7],[l+1.6,0],[l,1.8],[l*.45,2.7],[0,3.1]],S_UA=l=>[[-3.6,0],[0,-3.7],[l*.5,-3.5],[l*.9,-2],[l+2,0],[l*.9,2],[l*.55,3.7],[l*.2,3.9],[0,3.7]],S_FA=l=>[[-2,0],[0,-2.3],[l*.3,-3],[l*.8,-1.6],[l+.6,-1.3],[l+1,0],[l+.6,1.3],[l*.8,1.6],[l*.3,2.8],[0,2.3]];
+const TORSO=[[-5,-1.5],[-2.4,-6.4],[4,-6],[12,-4.2],[23,-6.4],[31,-6.2],[36,-2.6],[37,1],[33.5,5],[26,7.2],[16,4.8],[6,4.9],[-2.5,4.2]];
+const MSC={qu:['th',.1,.88,2,2.4],fe:['th',.1,.88,-2.3,2.1],po:['sn',.04,.62,-2.2,1.9],bi:['ua',.18,.95,1.5,1.8],tr:['ua',.1,.95,-1.6,1.6],av:['fa',0,.75,0,2.1],sp:['ua',-.22,.36,.1,3],pe:['to',.6,.95,3.4,2.9],do:['to',.36,.86,-2.9,2.5],lo:['to',.02,.36,-3.2,2.1],gl:['to',-.15,.18,-3,3.4],tz:['to',.82,1.14,-2,2]};
+const F0={p:[80,104]},BK={w:[-55,106]},HANG=[0,3],GB={w:[12,150]},std=(x,y,t,a,o)=>({h:[x,y],t,a,l:F0,...o}),bar='<circle class="eqf" cx="82" cy="-6" r="3.6"/><path class="fx" d="M82-10V-24M70-24H94"/>';
+const P={
+SQ:()=>({k:[std(78,59,3,BK),std(61,83,33,BK)],on:'sh'}),
+DL:()=>({k:[std(60,80,54,[-6,-4]),std(78,59,-1,[8,10])],big:1}),
+OP:()=>({k:[std(78,59,0,[38,194]),std(78,59,-1,[174,180])]}),
+CU:()=>({k:[std(78,59,0,[-3,6]),std(78,59,0,[-3,140])],two:1}),
+PD:()=>({k:[{h:[78,61],t:0,a:{p:[81,-6]},l:[8,-26]},{h:[80,40],t:-11,a:{p:[84,-6]},l:[12,-34]}],pr:bar}),
+LU:()=>({k:[{h:[73,64],t:2,a:HANG,l:{p:[96,104]},m:{p:[50,101]}},{h:[72,83],t:3,a:HANG,l:{p:[96,104]},m:{p:[50,101]}}],two:1}),
+RN:()=>({k:[{h:[76,57],t:9,a:[-48,40],b:[38,128],l:[42,-14],m:[-16,-84]},{h:[76,55],t:9,a:[-4,84],b:[-4,84],l:[4,-24],m:[20,-70]},{h:[76,57],t:9,a:[38,128],b:[-48,40],l:[-16,-84],m:[42,-14]},{h:[76,55],t:9,a:[-4,84],b:[-4,84],l:[20,-70],m:[4,-24]}],loop:1})};
+function limb(s,x,y,t,l1,l2,sg){if(s.p)return ik(x,y,s.p[0],s.p[1],l1,l2,sg);const a=s.w?[s.w[0]-t,s.w[1]-t]:s,e=dv(a[0],l1),h=dv(a[1],l2);return [x+e[0],y+e[1],x+e[0]+h[0],y+e[1]+h[1]]}
+function joints(p,D){const [x,y]=p.h,T=p.t||0,t=T*R,sx=x+TO*Math.sin(t),sy=y-TO*Math.cos(t),ht=t-(T>20?Math.min(30,.45*(T-20)):0)*R,J={x,y,t:T,sx,sy,ht:ht/R,hx:sx+12.4*Math.sin(ht)+Math.cos(ht),hy:sy-12.4*Math.cos(ht)+Math.sin(ht)};
+ J.A=limb(p.a,sx,sy,T,UA,FA,-1);J.L=limb(p.l,x,y,T,TH,SH,1);const b=p.b||(D.two?p.a:null);J.s2=p.b?[sx,sy]:[sx+4.5,sy-1.5];if(b)J.A2=limb(b,J.s2[0],J.s2[1],T,UA,FA,-1);if(p.m)J.L2=limb(p.m,x,y,T,TH,SH,1);return J}
+const lerp=(a,b,u)=>{const o={h:[mix(a.h[0],b.h[0],u),mix(a.h[1],b.h[1],u)],t:mix(a.t,b.t,u)};for(const k of 'ablm'){const p=a[k],q=b[k];if(!p)continue;const z=p.p?'p':p.w?'w':'';const v=[0,1].map(i=>mix(z?p[z][i]:p[i],z?q[z][i]:q[i],u));o[k]=z?{[z]:v}:v}return o};
+const pose=(D,u)=>{const n=D.k.length-1,x=u*n,i=Math.min(n-1,Math.floor(x));return lerp(D.k[i],D.k[i+1],x-i)};
+function frames(D){const S=[];if(D.loop){const n=D.k.length;for(let i=0;i<n;i++)for(let j=0;j<5;j++)S.push(joints(lerp(D.k[i],D.k[(i+1)%n],j/5),D));S.push(joints(D.k[0],D));return S}
+ for(let i=0;i<=14;i++)S.push(joints(pose(D,ez(i/14)),D));return [...S,S[14],S[14],...S.slice(0,14).reverse(),S[0]]}
+function parts(J,mus,sec){const o={};
+ const leg=(l,k)=>{o['th'+k]=seg(J.x,J.y,l[0],l[1],S_TH);o['sn'+k]=seg(l[0],l[1],l[2],l[3],S_SN);const ex=l[2]-l[0],ey=l[3]-l[1],e=Math.hypot(ex,ey)||1,tt=l[3]>98?[l[2]+8,Math.min(106,l[3]+3)]:[l[2]+ey/e*7+ex/e*2,l[3]-ex/e*7+ey/e*2];
+  let dx=tt[0]-l[2],dy=tt[1]-l[3];const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;let fx=-dy,fy=dx;if(fx*-ex+fy*-ey>0){fx=-fx;fy=-fy}o['ft'+k]=sm(loc(l[2],l[3],dx,dy,fx,fy,[[-3.4,1.4],[-1.8,-1.8],[1.6,-2.2],[5.5,.2],[9.2,1.2],[10.6,3],[8.5,4.1],[3,3.9],[-2.2,4.1]]))};
+ const arm=(a,s,k)=>{o['ua'+k]=seg(s[0],s[1],a[0],a[1],S_UA);o['fa'+k]=seg(a[0],a[1],a[2],a[3],S_FA);const d=Math.hypot(a[2]-a[0],a[3]-a[1])||1,dx=(a[2]-a[0])/d,dy=(a[3]-a[1])/d;o['hn'+k]=sm(loc(a[2],a[3],dx,dy,dy,-dx,[[-2.6,-1.3],[.4,-2.9],[3.3,-2],[4,.6],[2,2.9],[-.6,2.6],[-2.6,1.3]]))};
+ leg(J.L,'');arm(J.A,[J.sx,J.sy],'');if(J.L2)leg(J.L2,'2');if(J.A2)arm(J.A2,J.s2,'2');
+ const ux=(J.sx-J.x)/TO,uy=(J.sy-J.y)/TO,hr=J.ht*R,vx=Math.sin(hr),vy=-Math.cos(hr);o.to=sm(loc(J.x,J.y,ux,uy,-uy,ux,TORSO));
+ o.nk=sm([...loc(J.sx,J.sy,ux,uy,-uy,ux,[[-2,-3.6],[2,-2.6]]),...loc(J.hx,J.hy,vx,vy,-vy,vx,[[-6.5,-2.5],[-3,-1.5],[-3,1.5],[-6.5,1.7]]),...loc(J.sx,J.sy,ux,uy,-uy,ux,[[2,2.3],[-2,3.6]])]);
+ const Q={th:[J.x,J.y,J.L[0],J.L[1]],sn:J.L,ua:[J.sx,J.sy,J.A[0],J.A[1]],fa:J.A,to:[J.x,J.y,J.sx,J.sy]},mu=m=>{const M=MSC[m];return seg(...Q[M[0]],lens(M[1],M[2],M[3]*(M[0]==='to'?-1:1),M[4]))};
+ o.mu=mu(mus);sec.forEach((m,i)=>o['m'+i]=mu(m));return o}
+const HDP='M-7.3.4C-7.5-4.7-4.3-7.9.3-7.9 5-7.9 7.8-4.6 7.7-.2 7.6 4.3 4.7 7.3.6 7.4-3.9 7.5-7.1 4.7-7.3.4z';
+function head(ef,an,dur){const on=v=>an&&ef?'<animate attributeName="opacity" dur="'+dur+'s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.28;0.62" values="'+v+'"/>':'',c0='M-7.3 1.5C-8.6-2.2-10.6-4.6-14.6-6.4-9.6-8.2-3.6-9.2 1.6-7.8z',c1='M-7.3 1.5C-9-1.4-11-2.6-15.2-3.2-10.8-6.6-4.6-9.4 1.6-7.8z';
+ const sh=c=>'<path class="'+c+'" d="'+c0+'">'+(an?'<animate attributeName="d" dur="1.9s" repeatCount="indefinite" values="'+[c0,c1,c0].join(';')+'" calcMode="spline" keyTimes="0;0.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/>':'')+'</path><path class="'+c+'" d="'+HDP+'"/>',hide=an?' opacity="0"':'';
+ return {o:sh('ot'),f:sh('bd')+'<g>'+on('1;0;1')+'<ellipse class="ey" cx="1.7" cy="-.6" rx="1.25" ry="2.1"/><ellipse class="ey" cx="5.5" cy="-.7" rx="1" ry="1.9"/></g>'+(ef&&an?'<g'+hide+'>'+on('0;1;0')+'<ellipse class="ey" cx="1.7" cy="-.3" rx="1.7" ry=".75"/><ellipse class="ey" cx="5.6" cy="-.4" rx="1.3" ry=".7"/><path class="d2" d="M-.4-2.1l3.5.5M4.6-1.7l2.4-.5"/><path class="hi" d="M-13-11.5q2 1.9.5 3.2-1.6.7-2-.9-.1-1.3 1.5-2.3z"/><circle class="hi" cx="-8.8" cy="-11.8" r="1"/><circle class="hi" cx="-16.8" cy="-9.2" r=".8"/></g>':'')}}
+const plate=r=>'<circle r="'+r+'" class="eqf"/><circle r="'+n1(r*.62)+'" class="eq3"/><circle r="2.6" class="eq2"/>',DB='<circle r="6.4" class="eqf"/><circle r="3.8" class="eq3"/><circle r="1.5" class="eq2"/>';
+return (code,eq,mus,sec,an)=>{const D=P[code](),fr=an?frames(D):[joints(pose(D,1),D)],dur=D.loop?1.5:3.4,PT=fr.map(J=>parts(J,mus,sec));
+ const A=(k,v)=>an?'<animate attributeName="'+k+'" dur="'+dur+'s" repeatCount="indefinite" values="'+v.join(';')+'"/>':'',pt=(k,c)=>PT[0][k]?'<path class="'+c+'" d="'+PT[0][k]+'">'+A('d',PT.map(o=>o[k]))+'</path>':'',all=(L,c)=>L.map(k=>pt(k,c)).join(''),
+ mv=(g,v,t)=>'<g transform="'+t+'('+v[0]+')">'+(an?'<animateTransform attributeName="transform" type="'+t+'" dur="'+dur+'s" repeatCount="indefinite" values="'+v.join(';')+'"/>':'')+g+'</g>',mvp=(g,f)=>mv(g,fr.map(J=>f(J).map(n1).join(' ')),'translate'),
+ mu=S=>sec.map((m,i)=>S.includes(MSC[m][0])?pt('m'+i,'hi2'):'').join('')+(S.includes(MSC[mus][0])?pt('mu','hi'):'');
+ let a=1e3,b=-1e3,t=1e3;[...fr,joints(pose(D,0),D),joints(pose(D,1),D)].forEach(J=>[[J.hx,J.hy-3],[J.x,J.y],J.A,J.A.slice(2),J.L,J.L.slice(2),...(J.L2?[J.L2.slice(2)]:[]),...(J.A2?[J.A2.slice(2)]:[])].forEach(z=>{a=Math.min(a,z[0]);b=Math.max(b,z[0]);t=Math.min(t,z[1])}));
+ a-=17;b+=18;t-=17;if(D.pr)t=Math.min(t,-28);let h=Math.max(112-t,86),w=b-a;if(w<h*1.25){a-=(h*1.25-w)/2;w=h*1.25}else h=w/1.25;
+ const H0=head(!D.loop,an,dur),H=k=>mvp(mv(H0[k],fr.map(J=>n1(J.ht)),'rotate'),J=>[J.hx,J.hy]),E=eq==='b'?plate(D.big?14:11):eq==='d'?DB:'',hold=k=>E?mvp(E,J=>{const q=J[k],d=Math.atan2(q[2]-q[0],q[3]-q[1]);return [q[2]+Math.sin(d)*1.5,q[3]+Math.cos(d)*1.5]}):'';
+ let s='<svg viewBox="'+[a,112-h,w,h].map(n1).join(' ')+'" class="exf" aria-hidden="true">'+(D.pr||'')+'<path class="gr" d="M-60 110H260"/>';
+ if(an&&!D.loop){const J=joints(pose(D,0),D),g=parts(J,mus,[]);s+='<g class="gh">'+['to','th','sn','ua','fa'].map(k=>'<path d="'+g[k]+'"/>').join('')+'<circle cx="'+n1(J.hx)+'" cy="'+n1(J.hy)+'" r="7.6"/></g>'}
+ const F1=['ua2','fa2','hn2'],F2=['th2','sn2','ft2'],B=['nk','to','th','sn','ft'],A3=['ua','fa','hn'];
+ s+='<g class="far">'+all(F1,'ot')+all(F1,'bd')+(PT[0].ua2?hold('A2'):'')+all(F2,'ot')+all(F2,'bd')+'</g>'+all(B,'ot')+H('o')+all(B,'bd')+mu(['to','th','sn'])+H('f')+all(A3,'ot')+mvp('<circle r="3" class="bd"/>',J=>[J.sx,J.sy])+all(A3,'bd')+mu(['ua','fa']);
+ s+=D.on==='sh'?mvp(E,J=>{const c=Math.cos(J.t*R),n=Math.sin(J.t*R);return [J.sx-c*5.5+n*2,J.sy-n*5.5-c*2]}):hold('A');return s+'</svg>'}})();
+
+/* ===== PANNELLI INIZIALI: disegni e testi dell'app ===== */
+const sv=x=>'<svg viewBox="0 0 240 170" aria-hidden="true">'+x+'</svg>';
+const OIL={
+diet:()=>sv('<g class="ofl"><circle class="of" cx="96" cy="88" r="56"/><circle class="ol" cx="96" cy="88" r="42" opacity=".5"/><path class="oh" d="M96 88V46a42 42 0 0 1 38 60z"/><path class="of" style="fill-opacity:.9" d="M96 88l38 18a42 42 0 0 1-62 15z"/><path class="ol" d="M96 88L72 121M84 64q-10 4-14 14M106 60q6 3 9 9M100 112q8 3 16-2"/></g><path class="o2" d="M22 58v20q0 8 6 8t6-8V58M28 58v72M164 58q-10 12-2 30v42"/>'+[46,62,38,54].map((h,i)=>'<rect class="of" x="'+(182+i*13)+'" y="'+(120-h)+'" width="9" height="'+h+'" rx="4"/>').join('')+'<path class="o2" d="M178 124h54"/>'),
+sug:()=>{const ic=['<path class="oh" d="M22 40c4-8 16-9 22-2l6-5-1 7 1 7-6-5c-6 7-18 6-22-2z"/><circle cx="28" cy="38.500" r="1.200" style="fill:var(--pr)"/>','<path class="oh" d="M26 96V84c-5-2-4-10 3-10 2-3 12-3 14 0 7 0 8 8 3 10v12z"/><path class="ol" d="M32 82v8M37 82v8" opacity=".6"/>','<path class="oh" d="M27 125a6 6 0 0 1 5-9 7 7 0 0 1 11 1 6 6 0 0 1 3 9z"/><path class="of" d="M33 126.500l1.500 4v7h5v-7l1.500-4"/>'];
+ return sv([0,1,2].map(i=>{const y=20+i*44;return '<rect class="of" x="12" y="'+y+'" width="112" height="36" rx="10"/>'+ic[i]+'<path class="o2" d="M60 '+(y+14)+'h'+[44,34,48][i]+'M60 '+(y+23)+'h'+[24,28,20][i]+'"/>'}).join('')+'<path class="ol odr" pathLength="1" d="M133 82h16"/><path class="ol" d="M144 76l6 6-6 6"/>'+[62,44,74].map((h,i)=>{const x=164+i*23;return '<rect class="of" x="'+x+'" y="'+(146-h)+'" width="15" height="'+h+'" rx="3"/><rect class="oh" x="'+x+'" y="38" width="15" height="'+(108-h)+'" rx="3"/>'}).join('')+'<path class="o2" d="M156 146h76"/><path class="ol" stroke-dasharray="4 4" d="M156 32h76"/>')},
+body:()=>sv('<path class="of" d="M20 128q24-6 40-22t34-10 34-18 36-8 36-20 22-6v84H20z" style="stroke:none" opacity=".7"/><path class="ol odr" pathLength="1" d="M20 128q24-6 40-22t34-10 34-18 36-8 36-20 22-6"/><g class="opl"><path class="oh" d="M70 62c-16-12-24-20-24-30a13 13 0 0 1 24-7 13 13 0 0 1 24 7c0 10-8 18-24 30z"/><path class="ol" style="stroke:var(--sf)" d="M52 36h9l4-9 6 17 4-8h12"/></g><g class="ofl"><path class="of" d="M168 14a26 26 0 1 0 22 40 22 22 0 0 1-22-40z"/><path class="o2" d="M204 18h10l-10 11h10M190 8h6l-6 7h6"/></g>'),
+ai:()=>sv('<g class="ofl"><path class="of" d="M34 26h50l18 18v84H34z"/><path class="ol" d="M84 26v18h18"/><path class="o2" d="M46 60h40M46 74h44M46 88h30M46 102h38"/></g><path class="ol odr" pathLength="1" d="M112 82q18-18 36 0"/><path class="ol" d="M141 72l8 11-13 3"/><rect class="of" x="158" y="24" width="56" height="106" rx="11"/><path class="oh opl" d="M186 56l5 13 14 2-11 9 4 14-12-8-12 8 4-14-11-9 14-2z"/><path class="o2" d="M172 112h28"/>')};
+const PAN=[
+[()=>exFig('DL','b','gl',['fe','lo','tz'],!RM),'Allenamento, dieta e corpo in un posto solo','Tutto resta sul tuo telefono: nessun account, nessuna pubblicità. Io sono Inko: ti mostro in un minuto che cosa puoi fare.'],
+[()=>exFig('SQ','b','qu',['gl','fe'],!RM),'Le schede sanno che cosa hai fatto','Segni carico e ripetizioni, l’app ricorda la volta prima, ti dice quando salire e fa partire il recupero. In ogni esercizio Inko ti fa vedere il movimento e i muscoli che lavorano.'],
+[OIL.diet,'Pasti pesati, senza conti a mano','Scegli un’opzione del menu o componi il tuo pasto: calorie, proteine, carboidrati, grassi e fibre si calcolano dagli ingredienti. Ci sono anche liquidi e creatina.'],
+[OIL.sug,'Non sai cosa mangiare? Consiglia pasto','L’app guarda quanto ti manca e propone alimenti e grammi per arrivare alla quota. Puoi filtrare per gusto, tempo e dieta; se un alimento non ti va, lo escludi e arriva un’altra proposta.'],
+[OIL.body,'Peso, sonno, cuore e misure','Con Health Connect, su Android, arrivano i dati dell’orologio. L’app li mostra spiegando da dove vengono e come leggerli: conta la media, non il singolo giorno.'],
+[OIL.ai,'Si aggiorna con un file','Esporti le istruzioni, le dai all’AI che preferisci e carichi la risposta: una nuova scheda, la dieta o anche una sola correzione. L’app controlla tutto prima di cambiare qualcosa e tiene lo storico.']];
+const pan=$('#pan');pan.innerHTML=PAN.map(p=>'<article><div class="oil">'+p[0]()+'</div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></article>').join('');
+$('#dots').innerHTML=PAN.map(()=>'<i></i>').join('');
+const cards=[...pan.children],step=()=>cards[1].offsetLeft-cards[0].offsetLeft,end=()=>pan.scrollLeft>=pan.scrollWidth-pan.clientWidth-4,cur=()=>end()?cards.length-1:Math.round(pan.scrollLeft/step());
+const upd=()=>{const i=cur();[...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('#prev').disabled=pan.scrollLeft<4;$('#next').disabled=end()};
+const go=d=>pan.scrollBy({left:d*step(),behavior:RM?'auto':'smooth'});
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);pan.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+pan.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});upd();
+
+/* ===== PROVA DEGLI ESERCIZI ===== */
+const MN={qu:'Quadricipiti',gl:'Glutei',fe:'Femorali',lo:'Lombari',tz:'Trapezi',sp:'Spalle',tr:'Tricipiti',bi:'Bicipiti',av:'Avambracci',do:'Dorsali',po:'Polpacci'};
+const EX=[['Trazioni','PD','c','do',['bi','av']],['Squat','SQ','b','qu',['gl','fe']],['Stacco','DL','b','gl',['fe','lo','tz']],['Military press','OP','b','sp',['tr','tz']],['Curl con manubri','CU','d','bi',['av']],['Affondi','LU','d','qu',['gl','fe']],['Corsa','RN','c','qu',['fe','po']]];
+$('#ch').innerHTML=EX.map((e,i)=>'<button id="ex'+i+'" aria-pressed="false">'+e[0]+'</button>').join('');
+const show=i=>{const e=EX[i];$('#fig').innerHTML=exFig(e[1],e[2],e[3],e[4],!RM);$('#mus').innerHTML='<span><i></i>'+MN[e[3]]+'</span><span><i></i>'+e[4].map(m=>MN[m]).join(', ')+'</span>';[...$('#ch').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+[...$('#ch').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
+
+/* ===== INKO IN APERTURA E DOWNLOAD ===== */
+const ink=$('#inko'),lift=()=>{ink.classList.remove('up');void ink.offsetWidth;ink.classList.add('up')};ink.onclick=lift;setTimeout(lift,700);
+document.querySelectorAll('[data-dl]').forEach(a=>{const u=LINK[a.dataset.dl],n=a.textContent;a.insertAdjacentHTML('beforeend','<small>'+VER+'</small>');if(u){a.href=u;if(/\.apk$/.test(u))a.download=''}else a.addEventListener('click',()=>{$('#msg').textContent='Anteprima: il pulsante «'+n+'» si attiva quando il sito viene pubblicato.'})});
+/* il numero di versione si legge da versione.txt, aggiornato insieme all'app */
+fetch('versione.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+(\.\d+)+$/.test(t))document.querySelectorAll('[data-dl] small').forEach(e=>e.textContent='V'+t)}).catch(()=>{});
+}
+</script>
+</body>
+</html>
