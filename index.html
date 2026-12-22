@@ -6,7 +6,8 @@
 <meta name="claude:search" content="Sito di presentazione di Gymko, app per allenamento e dieta. Mostra la mascotte Inko su fondo arancio, i pannelli introduttivi da scorrere, una prova animata degli esercizi e i pulsanti per la versione Android e per quella Web/iPhone, con le istruzioni di installazione.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Gymko: Allenamento e dieta, a modo tuo. Per Android e, dal browser, per iPhone.">
-<meta name="theme-color" content="#C15F3C">
+<meta name="theme-color" content="#F5F4EE" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#262624" media="(prefers-color-scheme:dark)">
 <link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
 <link rel="apple-touch-icon" href="app/icon-180.png">
 <link rel="canonical" href="https://gymko-app.github.io/">
@@ -34,6 +35,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;text-
 .band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,20px)}.in{max-width:1120px;margin-inline:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:26px;font:600 17px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--pr);color:var(--onpr)}
 [data-dl]{flex-direction:column;gap:1px;min-height:60px;border-radius:30px;white-space:nowrap}.btn small{font-size:13px;font-weight:500}.btn.tn{background:var(--prc);color:var(--onprc)}.btn:disabled{opacity:.4;cursor:default}
+a{color:var(--pr);text-underline-offset:3px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 /* illustrazioni dell'app */
 .oil .ol{fill:none;stroke:var(--pr);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.oil .of{fill:color-mix(in srgb,var(--pr) 13%,var(--sf));stroke:var(--pr);stroke-width:2;stroke-linejoin:round}.oil .oh{fill:color-mix(in srgb,var(--pr) 50%,var(--sf));stroke:var(--pr);stroke-width:2}.oil .o2{fill:none;stroke:color-mix(in srgb,var(--pr) 45%,var(--mu));stroke-width:2;stroke-linecap:round}
@@ -50,24 +52,65 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;text-
 <body>
 
 <style>
-#top{background:var(--or);color:var(--cr);padding-block:clamp(28px,4vw,56px)}
-#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;min-height:min(78vh,620px)}
-#top h1{font-size:clamp(72px,12vw,148px);line-height:.95;letter-spacing:-.02em}
-#top p{font-size:clamp(24px,2.8vw,32px);line-height:1.25;font-family:var(--serif);margin:18px 0 30px}
-#top .go{display:flex;flex-wrap:wrap;gap:12px}#top .btn{background:var(--cr);color:var(--dk)}
-#inko{display:block;width:100%;padding:0;border:0;background:none;color:var(--cr);cursor:pointer;-webkit-tap-highlight-color:transparent}#inko svg{display:block;width:100%;height:auto;overflow:visible}
+#top{padding-block:clamp(28px,4vw,60px) clamp(32px,4vw,60px)}
+#top .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,6vw,88px);align-items:center}
+#top h1{font-size:clamp(60px,8vw,104px);line-height:1;letter-spacing:-.015em}
+#top p{font-size:clamp(20px,2.1vw,25px);line-height:1.35;font-family:var(--serif);color:var(--mu);margin:12px 0 28px}
+#top .go{display:flex;flex-wrap:wrap;gap:12px}#top .btn{background:none;color:var(--tx);border:1px solid color-mix(in srgb,var(--tx) 28%,transparent);min-width:158px}#top .btn small{color:var(--mu)}
+#via{display:flex;align-items:center;gap:14px;margin-top:26px;max-width:460px;color:inherit;text-decoration:none}#via b{display:block;font:400 20px/1.3 var(--serif);color:var(--pr);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}#via small{font-size:15px;line-height:1.45;color:var(--mu)}#via svg{flex:none;width:44px;height:44px}
+#inko{display:block;width:100%;max-width:380px;justify-self:end;padding:0;border:0;background:none;color:var(--pr);cursor:pointer;-webkit-tap-highlight-color:transparent}#inko svg{display:block;width:100%;height:auto;overflow:visible}
+#inko .k{fill:none;stroke:var(--pr);stroke-width:var(--w);stroke-linecap:round;stroke-linejoin:round}#inko{--w:.27}#inko .g .k{stroke-width:calc(var(--w)/1.9)}#inko .a{fill:var(--sf)}#inko .b{fill:color-mix(in srgb,var(--pr) 14%,var(--sf))}#inko .ey{fill:var(--pr)}
 @media(prefers-reduced-motion:no-preference){#inko .ey{transform-box:fill-box;transform-origin:center;animation:bl 4.6s infinite}@keyframes bl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
-#inko.up .all{animation:up 1.1s cubic-bezier(.3,.9,.3,1)}@keyframes up{30%{transform:translateY(2px)}60%{transform:translateY(-9px)}72%{transform:translateY(-9px)}}}
-@media(max-width:760px){#top .in{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0}#inko{order:-1}#top .btn{flex:1 1 140px}}
+#inko.up .all{animation:up 1.1s cubic-bezier(.3,.9,.3,1)}@keyframes up{30%{transform:translateY(1px)}60%{transform:translateY(-5px)}72%{transform:translateY(-5px)}}}
+@media(max-width:760px){#top .in{grid-template-columns:minmax(0,1fr);gap:16px}#inko{--w:.38;order:-1;max-width:212px;justify-self:start;margin-left:-4px}#top .btn{flex:1 1 140px;min-width:0}}
 </style>
 <header id="top" class="band"><div class="in">
 <div><h1>Gymko</h1><p>Allenamento e dieta, a modo tuo.</p>
-<div class="go"><a class="btn" data-dl="android" href="#scarica">Android</a><a class="btn" data-dl="web" href="#scarica">Web/iPhone</a></div></div>
+<div class="go"><a class="btn" data-dl="android" href="#scarica">Android</a><a class="btn" data-dl="web" href="#scarica">Web/iPhone</a></div>
+<a id="via" href="#carica"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="var(--pr)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="21"/><path d="M22 14v16M15.500 23.500L22 30l6.500-6.500"/></svg><span><b>Scheda e dieta le prepara un’AI</b><small>Tu carichi il file, in tre passaggi. Guarda come si fa.</small></span></a></div>
 <button id="inko" aria-label="Inko, la mascotte, con il bilanciere: tocca per fargli fare un’alzata">
-<svg viewBox="20 26 68 54" aria-hidden="true"><g class="all"><path d="M23.5 60H84.5" stroke="#7A3218" stroke-width="3.6" stroke-linecap="round"/>
-<g stroke="#7A3218" stroke-width="1.8"><g fill="#EDB9A2"><rect x="30.200" y="45.500" width="5.600" height="29" rx="2.400"/><rect x="72.200" y="45.500" width="5.600" height="29" rx="2.400"/></g><g fill="#FBF3EC"><rect x="25" y="50.200" width="4.600" height="19.600" rx="2.300"/><rect x="78.400" y="50.200" width="4.600" height="19.600" rx="2.300"/></g></g>
-<g transform="translate(54 57.500) scale(1.900)"><path d="M-7.400.6C-7.900-5.200-4.600-9.800 1.200-14.600.3-10.900 1.900-9.200 4.400-6.600 6.600-4.400 7.600-2.300 7.500.4 7.300 4.600 4.100 7.600 0 7.600-4.200 7.600-7.200 4.700-7.400.6z" fill="#FBF3EC" stroke="#7A3218" stroke-width="1.160" stroke-linejoin="round"/><g fill="#7A3218"><ellipse class="ey" cx="-2.800" cy=".6" rx="1.350" ry="1.700"/><ellipse class="ey" cx="2.800" cy=".6" rx="1.350" ry="1.700"/></g><path d="M-4.900-2.700L-1.300-1.600M4.900-2.700L1.300-1.600" stroke="#7A3218" stroke-width="1.150" fill="none" stroke-linecap="round"/></g></g></svg></button>
+<svg viewBox="22 28 64 50" aria-hidden="true"><g class="all"><path class="k" d="M35.800 59.200H72.200M35.800 60.800H72.200M23.200 60H25M83 60H84.800"/>
+<g class="k"><rect class="b" x="30.200" y="45.500" width="5.600" height="29" rx="2.400"/><rect class="b" x="72.200" y="45.500" width="5.600" height="29" rx="2.400"/><rect class="a" x="25" y="50.200" width="5.200" height="19.600" rx="2.300"/><rect class="a" x="77.800" y="50.200" width="5.200" height="19.600" rx="2.300"/></g>
+<g class="g" transform="translate(54 57.500) scale(1.900)"><path class="k a" d="M-7.400.6C-7.900-5.200-4.600-9.800 1.200-14.600.3-10.900 1.900-9.200 4.400-6.600 6.600-4.400 7.600-2.300 7.500.4 7.300 4.600 4.100 7.600 0 7.600-4.200 7.600-7.200 4.700-7.400.6z"/><ellipse class="ey" cx="-2.800" cy=".6" rx=".85" ry="1.250"/><ellipse class="ey" cx="2.800" cy=".6" rx=".85" ry="1.250"/><path class="k" d="M-4.500-2.500L-1.500-1.600M4.500-2.500L1.500-1.600"/></g></g></svg></button>
 </div></header>
+
+<style>
+#carica{--v:clamp(90px,12vw,170px);background:linear-gradient(var(--bg),var(--prc) var(--v),var(--prc) calc(100% - var(--v)),var(--bg));color:var(--onprc)}
+#carica .lead{font-size:clamp(18px,1.7vw,21px);margin-top:16px}
+#passi{list-style:none;counter-reset:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,32px)}
+#passi>li{display:flex;flex-direction:column;border:0;padding:0;gap:0}#passi>li::before{display:none}
+#passi h3{font-size:26px;margin:22px 0 8px}#passi p+p{margin-top:10px}#passi .dove{font-size:15px}#passi .dove b{display:inline;padding:0;line-height:inherit}
+.ms{background:var(--bg);color:var(--tx);border:1px solid color-mix(in srgb,var(--onprc) 16%,transparent);border-radius:26px;padding:20px 18px;min-height:348px;display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.4}
+.ms .t{font:400 21px/1.2 var(--serif)}.ms .m{color:var(--mu);font-size:13px}.ms .c{background:var(--sf);border:1px solid var(--ol);border-radius:14px;padding:11px 13px}.ms .c b,.ms .ok b{display:block;font-size:14px}.ms .c.on{border-color:var(--pr)}
+.ms .bt{border-radius:13px;padding:11px;text-align:center;font-weight:600;background:var(--prc);color:var(--onprc)}.ms .bt.p{background:var(--pr);color:var(--onpr)}.ms .rg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.ms .bt.n{background:var(--sf);color:var(--tx);border:1px solid var(--ol)}
+.ms .ok{display:grid;grid-template-columns:18px 1fr;gap:8px;border-top:1px solid var(--ol);padding-top:9px}.ms .ok svg{width:14px;margin-top:4px}
+.ms .q{align-self:flex-end;max-width:90%;background:var(--prc);color:var(--onprc);border-radius:16px 16px 4px 16px;padding:10px 13px}.ms .w{align-self:flex-start;max-width:92%;background:var(--sf);border:1px solid var(--ol);border-radius:16px 16px 16px 4px;padding:10px 13px}.ms .f{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ol);background:var(--sf);color:var(--tx);border-radius:10px;padding:7px 10px;font-size:13px;overflow-wrap:anywhere}.ms .f svg{flex:none;width:14px}
+#scrivi{margin-top:clamp(36px,5vw,60px);background:var(--sf);color:var(--tx);border-radius:26px;padding:clamp(22px,3vw,36px)}
+#sc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#sc button{min-height:44px;padding:0 17px;border-radius:22px;border:1px solid var(--ol);background:none;color:inherit;font:600 15px system-ui,sans-serif;cursor:pointer}#sc button[aria-pressed=true]{background:var(--prc);color:var(--onprc);border-color:var(--prc)}
+#testo{font-size:18px;line-height:1.55;max-width:66ch;min-height:8.6em}#scrivi .btn{margin-top:18px}
+#sapere{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:clamp(36px,5vw,60px)}#sapere ul{list-style:none;padding:0;margin:14px 0 0}#sapere li{border-top:1px solid color-mix(in srgb,var(--onprc) 20%,transparent);padding:12px 0}
+#carica .fine{margin-top:26px;font-size:15px;opacity:.9;max-width:74ch}
+@media(max-width:860px){#passi{grid-template-columns:minmax(0,1fr);gap:44px}.ms{min-height:0}.ms .rg{margin-top:6px}#passi .ms{max-width:420px;width:100%;margin-bottom:16px}#passi h3{order:-1;margin:0 0 14px}}
+@media(max-width:680px){#sapere{grid-template-columns:minmax(0,1fr)}#testo{min-height:10.900em}}
+</style>
+<section id="carica" class="band"><div class="in">
+<h2>Scheda e dieta, senza scriverle a mano</h2>
+<p class="lead">Le chiedi a un’AI come ChatGPT, Claude o Gemini e carichi in Gymko il file che ti prepara. Non serve saperne di computer: sono tre passaggi.</p>
+<ol id="passi">
+<li><div class="ms" role="img" aria-label="Schermata di Gymko: Esporta le istruzioni, con la scelta tra solo istruzioni e istruzioni con i tuoi dati"><span class="t">Istruzioni per l’AI</span><span class="m">Vuoi includere anche i tuoi dati attuali?</span><span class="c"><b>Istruzioni + i miei dati attuali</b><span class="m">Scheda, dieta, carichi e misure: l’AI può continuare il percorso.</span></span><span class="c on"><b>Solo istruzioni</b><span class="m">Nessun dato personale.</span></span></div>
+<h3>1. Prendi le istruzioni</h3><p>Gymko ti dà un file che spiega all’AI come deve scrivere la risposta. Tu non devi leggerlo.</p><p class="dove">In Gymko: <b>Home › Dati › Aggiornamenti e AI</b>, poi <b>Esporta le istruzioni</b>. Se inizi da zero scegli «Solo istruzioni».</p></li>
+<li><div class="ms" role="img" aria-label="Chat con un’AI: alleghi il file delle istruzioni, scrivi che cosa vuoi e ricevi il file da caricare"><span class="q"><span class="f"><svg viewBox="0 0 14 18" fill="none" stroke="var(--pr)" stroke-width="1.300" aria-hidden="true"><path d="M1 1h8l4 4v12H1zM9 1v4h4"/></svg>Gymko_istruzioni_AI.md</span><br>Preparami una scheda di 3 giorni.</span><span class="w">Quanto tempo hai per ogni allenamento? Hai dolori o esercizi da evitare?</span><span class="q">Un’ora, nessun dolore.</span><span class="w">Ecco la tua scheda.<br><span class="f" style="margin-top:7px"><svg viewBox="0 0 14 18" fill="none" stroke="var(--pr)" stroke-width="1.300" aria-hidden="true"><path d="M1 1h8l4 4v12H1zM9 1v4h4"/></svg>scheda.json</span></span></div>
+<h3>2. Dallo a un’AI e chiedi</h3><p>Apri la chat dell’AI che usi, allega il file e scrivi che cosa vuoi, con parole tue. Se le manca qualcosa, te lo chiede lei.</p><p class="dove">Non sai come scriverlo? <b>Più sotto trovi i messaggi già pronti da copiare.</b></p></li>
+<li><div class="ms" role="img" aria-label="Schermata di Gymko: controllo superato, elenco di che cosa cambia e pulsante Carica"><span class="t">La mia scheda</span><span class="m">Controllo superato. Cambia solo ciò che vedi qui, il resto non viene toccato.</span><span class="ok"><svg viewBox="0 0 14 12" fill="none" stroke="var(--pr)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 6.500l4 4 7-9"/></svg><span><b>Programma</b><span class="m">3 sedute, 18 esercizi, 8 settimane</span></span></span><span class="ok"><svg viewBox="0 0 14 12" fill="none" stroke="var(--pr)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 6.500l4 4 7-9"/></svg><span><b>Dieta</b><span class="m">Obiettivi e 4 pasti</span></span></span><span class="rg"><span class="bt n">Annulla</span><span class="bt p">Carica</span></span></div>
+<h3>3. Carica la risposta</h3><p>Gymko controlla tutto e ti mostra che cosa cambia. Se ti va bene, tocchi «Carica» e trovi scheda e dieta al loro posto.</p><p class="dove">Nella stessa pagina: <b>Apri un file</b>. L’AI ti ha risposto solo con del testo? Copialo e usa <b>Incolla il testo dell’AI</b>.</p></li>
+</ol>
+<div id="scrivi"><h3>Che cosa scrivere all’AI</h3><div id="sc" role="group" aria-label="Messaggi pronti"></div><p id="testo" aria-live="polite"></p><button class="btn" id="copia">Copia il messaggio</button></div>
+<div id="sapere">
+<div><h3>Che cosa puoi caricare</h3><ul><li>Una scheda nuova o la correzione di quella che segui</li><li>La dieta, con i pasti e le quantità</li><li>Profilo, obiettivi e attrezzatura che hai</li><li>Peso e misure che avevi segnato altrove</li><li>Anche una cosa sola: il resto resta com’è</li></ul></div>
+<div><h3>Se qualcosa non va</h3><ul><li><b>C’è un errore nel file?</b> Gymko non carica nulla. Copi l’elenco degli errori, lo dai all’AI e lei corregge.</li><li><b>Hai cambiato idea?</b> Torni a com’era prima da Impostazioni › Avanzate.</li><li><b>Avevi già una scheda?</b> Se ne inizi una nuova, quella vecchia va nello storico con i tuoi carichi.</li></ul></div>
+</div>
+<p class="fine">Un’AI può sbagliare: leggi sempre che cosa ti propone. Se hai dolori, patologie o prendi farmaci, parlane prima con un medico. Se scegli di includere i tuoi dati, li vede anche l’AI a cui dai il file.</p>
+</div></section>
 
 <style>
 #giro h2{margin-bottom:28px}
@@ -84,11 +127,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;text-
 </div></section>
 
 <style>
-#prova{background:var(--prc);color:var(--onprc)}
+#prova{padding-top:0}
 #prova .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,64px);align-items:center}
 #prova p{margin:14px 0 22px}#ch{display:flex;flex-wrap:wrap;gap:8px}
-#ch button{min-height:44px;padding:0 17px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--onprc) 35%,transparent);background:none;color:inherit;font:600 15px system-ui,sans-serif;cursor:pointer}#ch button[aria-pressed=true]{background:var(--onprc);color:var(--prc);border-color:var(--onprc)}
-#sta{background:var(--sf);color:var(--tx);border-radius:30px;padding:20px 20px 22px}#fig svg{display:block;width:100%;height:auto;aspect-ratio:5/4}
+#ch button{min-height:44px;padding:0 17px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--tx) 22%,transparent);background:none;color:inherit;font:600 15px system-ui,sans-serif;cursor:pointer}#ch button[aria-pressed=true]{background:var(--prc);color:var(--onprc);border-color:var(--prc)}
+#sta{background:var(--sf);color:var(--tx);border:1px solid var(--ol);border-radius:30px;padding:20px 20px 22px}#fig svg{display:block;width:100%;height:auto;aspect-ratio:5/4}
 #mus{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-top:10px}#mus span{display:flex;align-items:center;gap:8px}#mus i{width:14px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--pr) 80%,var(--sf))}#mus span+span i{background:color-mix(in srgb,var(--pr) 38%,var(--sf))}
 @media(max-width:760px){#prova .in{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -109,7 +152,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;text-
 <li><b>Consiglia pasto</b><span>Propone alimenti e grammi per arrivare alla quota che ti manca.</span></li>
 <li><b>Liquidi e creatina</b><span>Segni quanto bevi e se l’hai presa, senza aprire un’altra app.</span></li>
 <li><b>Grafici da leggere col dito</b><span>Peso, misure, forza e dati di salute, dalla settimana a tutto lo storico.</span></li>
-<li><b>Una nuova scheda da un file</b><span>La prepari con l’AI che preferisci. Gymko la controlla prima di caricarla.</span></li>
+<li><b>Una nuova scheda da un file</b><span>La prepari con l’AI che preferisci. <a href="#carica">Guarda come si fa.</a></span></li>
 </ul></div></section>
 
 <style>
@@ -125,9 +168,9 @@ ol li::before{content:counter(s);width:32px;height:32px;border-radius:16px;backg
 <section id="scarica" class="band"><div class="in"><h2>Scegli la tua versione</h2>
 <div id="due">
 <article><h3>Android</h3><p>L’app completa, con Health Connect e i widget nella schermata Home.</p><a class="btn" data-dl="android" href="#scarica">Android</a>
-<ol><li><span><b>Scarica il file</b><span>È un file .apk: Gymko non è sul Play Store.</span></span></li><li><span><b>Aprilo</b><span>Se Android lo chiede, consenti l’installazione da quel browser. Potrebbe comparire un avviso, perché l’app arriva da fuori dallo store.</span></span></li><li><span><b>Apri Gymko</b><span>Parte vuota: crei il profilo o carichi un file.</span></span></li></ol></article>
+<ol><li><span><b>Scarica il file</b><span>È un file .apk: Gymko non è sul Play Store.</span></span></li><li><span><b>Aprilo</b><span>Se Android lo chiede, consenti l’installazione da quel browser. Potrebbe comparire un avviso, perché l’app arriva da fuori dallo store.</span></span></li><li><span><b>Apri Gymko</b><span>Parte vuota: <a href="#carica">carica scheda e dieta in tre passaggi</a>, o compila tutto a mano.</span></span></li></ol></article>
 <article><h3>Web/iPhone</h3><p>Si apre nel browser e si aggiunge alla schermata Home. Poi funziona anche senza rete.</p><a class="btn" data-dl="web" href="#scarica">Web/iPhone</a>
-<ol><li><span><b>Apri il link con Safari</b><span>Se arrivi da WhatsApp o Instagram, scegli prima «Apri in Safari».</span></span></li><li><span><b>Tocca Condividi, poi Aggiungi alla schermata Home</b><span>Se vedi «Apri come app web», lascialo attivo.</span></span></li><li><span><b>Apri Gymko dalla Home</b><span>Fallo prima di inserire i dati: quelli scritti nel browser non passano nell’app installata.</span></span></li></ol></article>
+<ol><li><span><b>Apri il link con Safari</b><span>Se arrivi da WhatsApp o Instagram, scegli prima «Apri in Safari».</span></span></li><li><span><b>Tocca Condividi, poi Aggiungi alla schermata Home</b><span>Se vedi «Apri come app web», lascialo attivo.</span></span></li><li><span><b>Apri Gymko dalla Home</b><span>Fallo prima di inserire i dati: quelli scritti nel browser non passano nell’app installata. Poi <a href="#carica">carica scheda e dieta</a>.</span></span></li></ol></article>
 </div>
 <p id="msg" role="status"></p>
 <details id="diff"><summary>Che cosa manca nella versione Web/iPhone</summary><ul>
@@ -140,7 +183,7 @@ ol li::before{content:counter(s);width:32px;height:32px;border-radius:16px;backg
 <li><b>Backup automatico.</b> Lo salvi tu in File o iCloud Drive: se togli l’icona dalla Home, i dati spariscono.</li></ul></details>
 </div></section>
 
-<style>footer{background:var(--dk);color:var(--cr);text-align:center;padding:34px 20px}footer p{margin-inline:auto}</style>
+<style>footer{color:var(--mu);text-align:center;padding:34px 20px}footer p{margin-inline:auto}</style>
 <footer><p>Designed by Davide Baccichetto</p></footer>
 
 <script>
@@ -221,7 +264,7 @@ const PAN=[
 [OIL.diet,'Pasti pesati, senza conti a mano','Scegli un’opzione del menu o componi il tuo pasto: calorie, proteine, carboidrati, grassi e fibre si calcolano dagli ingredienti. Ci sono anche liquidi e creatina.'],
 [OIL.sug,'Non sai cosa mangiare? Consiglia pasto','L’app guarda quanto ti manca e propone alimenti e grammi per arrivare alla quota. Puoi filtrare per gusto, tempo e dieta; se un alimento non ti va, lo escludi e arriva un’altra proposta.'],
 [OIL.body,'Peso, sonno, cuore e misure','Con Health Connect, su Android, arrivano i dati dell’orologio. L’app li mostra spiegando da dove vengono e come leggerli: conta la media, non il singolo giorno.'],
-[OIL.ai,'Si aggiorna con un file','Esporti le istruzioni, le dai all’AI che preferisci e carichi la risposta: una nuova scheda, la dieta o anche una sola correzione. L’app controlla tutto prima di cambiare qualcosa e tiene lo storico.']];
+[OIL.ai,'Si aggiorna con un file','Esporti le istruzioni, le dai all’AI che preferisci e carichi la risposta: una nuova scheda, la dieta o anche una sola correzione. L’app controlla tutto prima di cambiare qualcosa e tiene lo storico. <a href="#carica">Guarda come si fa.</a>']];
 const pan=$('#pan');pan.innerHTML=PAN.map(p=>'<article><div class="oil">'+p[0]()+'</div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></article>').join('');
 $('#dots').innerHTML=PAN.map(()=>'<i></i>').join('');
 const cards=[...pan.children],step=()=>cards[1].offsetLeft-cards[0].offsetLeft,end=()=>pan.scrollLeft>=pan.scrollWidth-pan.clientWidth-4,cur=()=>end()?cards.length-1:Math.round(pan.scrollLeft/step());
@@ -236,6 +279,15 @@ const EX=[['Trazioni','PD','c','do',['bi','av']],['Squat','SQ','b','qu',['gl','f
 $('#ch').innerHTML=EX.map((e,i)=>'<button id="ex'+i+'" aria-pressed="false">'+e[0]+'</button>').join('');
 const show=i=>{const e=EX[i];$('#fig').innerHTML=exFig(e[1],e[2],e[3],e[4],!RM);$('#mus').innerHTML='<span><i></i>'+MN[e[3]]+'</span><span><i></i>'+e[4].map(m=>MN[m]).join(', ')+'</span>';[...$('#ch').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 [...$('#ch').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
+
+/* ===== MESSAGGI PRONTI PER L'AI ===== */
+const MSG=[['Una scheda nuova','Leggi il file allegato: sono le istruzioni dell’app Gymko. Preparami una scheda di allenamento nuova. Mi alleno 3 giorni a settimana, per un’ora, in palestra, e voglio aumentare la massa muscolare. Prima fammi tutte le domande che ti servono, poi dammi il file da caricare nell’app.'],
+['Una dieta','Leggi il file allegato: sono le istruzioni dell’app Gymko. Preparami una dieta con colazione, pranzo, spuntino e cena, con più scelte per ogni pasto. Il mio obiettivo è perdere un po’ di grasso senza patire la fame. Prima chiedimi peso, altezza, abitudini e alimenti che non mangio, poi dammi il file da caricare nell’app.'],
+['Una correzione','Leggi il file allegato: ci sono le istruzioni dell’app Gymko e i miei dati attuali. Tieni la mia scheda com’è, ma cambia la panca piana con un esercizio che posso fare con i manubri. Dammi il file da caricare nell’app solo con questa correzione.']];
+$('#sc').innerHTML=MSG.map(m=>'<button aria-pressed="false">'+m[0]+'</button>').join('');
+const cp=$('#copia'),scr=i=>{$('#testo').textContent=MSG[i][1];cp.textContent='Copia il messaggio';[...$('#sc').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+[...$('#sc').children].forEach((b,i)=>b.onclick=()=>scr(i));scr(0);
+cp.onclick=async()=>{const t=$('#testo');try{await navigator.clipboard.writeText(t.textContent);cp.textContent='Copiato'}catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents(t);s.removeAllRanges();s.addRange(r);cp.textContent='Testo selezionato: tienilo premuto e copia'}};
 
 /* ===== INKO IN APERTURA E DOWNLOAD ===== */
 const ink=$('#inko'),lift=()=>{ink.classList.remove('up');void ink.offsetWidth;ink.classList.add('up')};ink.onclick=lift;setTimeout(lift,700);
