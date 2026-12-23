@@ -656,7 +656,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='5.7',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='5.8',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -752,7 +752,17 @@ function load(){
   if(tp&&tp.sid&&sessById(tp.sid))S.sel=tp.sid;
   else if(tp&&!tp.sid&&isCardioPlan(tp))S.sel='c:'+tp.id;
 }
+/* cancella tutto e riapre l'app da zero; WIPED blocca ogni salvataggio fino al ricaricamento */
+var WIPED=false;
+function wipeAll(){
+  stopTimer();try{wgTakeW();if(AB&&AB.creaExt)AB.creaExt()}catch(e){}
+  WIPED=true;clearTimeout(saveT);saveT=null;
+  try{if(AB&&AB.hcdSave)AB.hcdSave('{}')}catch(e){}
+  try{Object.keys(localStorage).filter(function(k){return k.indexOf('meso4_')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+  location.reload();
+}
 function saveNow(touch){
+  if(WIPED)return;
   clearTimeout(saveT);saveT=null;
   if(touch!==false)S.savedAt=new Date().toISOString();
   try{localStorage.setItem('meso4_state',stateJSON());localStorage.setItem('meso4_theme',S.theme);localStorage.setItem('meso4_pal',S.pal||'sys')}catch(e){webQuota()}
@@ -768,7 +778,7 @@ function snapshotPrev(){try{localStorage.setItem('meso4_prev',stateJSON())}catch
 /* i dati di Health Connect stanno in un file a parte (hcd.json): possono pesare diversi MB e non devono mai impedire il salvataggio del resto */
 var HCD_DIRTY=0,HCD_T=0;
 function stateJSON(){return JSON.stringify(S,function(k,v){return this===S&&k==='hcd'?undefined:v})}
-function hcdPersist(){HCD_DIRTY=0;var j=JSON.stringify(S.hcd||{});try{if(AB&&AB.hcdSave){AB.hcdSave(j);return}}catch(e){}try{localStorage.setItem('meso4_hcd',j)}catch(e){}}
+function hcdPersist(){if(WIPED)return;HCD_DIRTY=0;var j=JSON.stringify(S.hcd||{});try{if(AB&&AB.hcdSave){AB.hcdSave(j);return}}catch(e){}try{localStorage.setItem('meso4_hcd',j)}catch(e){}}
 function hcdMark(){HCD_DIRTY=1;clearTimeout(HCD_T);HCD_T=setTimeout(hcdPersist,1500)}
 function hcdAttach(){if(S.hcd&&Object.keys(S.hcd).length){HCD_DIRTY=1;setTimeout(function(){hcdPersist();saveNow(false)},800);return}
   var j='';try{if(AB&&AB.hcdLoad)j=AB.hcdLoad()}catch(e){}if(!j){try{j=localStorage.getItem('meso4_hcd')||''}catch(e){}}
@@ -5190,6 +5200,9 @@ var A={
   reset:function(){var B=S.base||(S.cfg.legacy&&window.LEGACY?(function(){var q=window.LEGACY.seed();return {sessions:q.sessions,plan:q.plan}})():null);if(!B)return toast('Nessuna scheda di partenza da ripristinare');
     confirmBox('Ripristinare schede e settimana tipo come all’inizio di «'+blkN()+'»? Le modifiche alle schede e il registro del blocco (carichi, note, spunte) verranno sostituiti. Prima salvo una copia annullabile; pesate, misure e dieta non vengono toccate.','Ripristina',function(){
       snapshotPrev();hcKeep();B=JSON.parse(JSON.stringify(B));S.sessions=B.sessions;S.plan=B.plan;S.log={};S.tm={};S.snotes={};S.enotes={};S.done={};S.clog={};S.planOrder={};S.exOld=[];S.week=1;S=norm(S);saveNow(true);toast('Schede ripristinate');render()},true)},
+  wipe:function(){var hc=S.hc&&S.hc.on;
+    openModal('<div class="frm"><h3>Azzerare tutti i dati?</h3><p>L’app torna come appena installata. <b>Non si può annullare</b>: si cancella anche la copia di «Ripristina i dati precedenti».</p><p class="nt">'+(S.lastBackup?'Ultimo backup: '+fmtDate(S.lastBackup)+'.':'Non hai ancora fatto un backup.')+' I file di backup già salvati restano'+(hc?', e così i dati già inviati a Health Connect':'')+'.</p><button class="btn tn blk" data-a="export" style="margin:12px 0">'+ic('save',20)+'Salva prima un backup</button><div class="fld"><label for="wipew">Per confermare scrivi AZZERA</label><input id="wipew" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="row"><button class="btn" data-a="mclose">Annulla</button><button class="btn dng" data-a="wipego">Cancella tutto</button></div></div>')},
+  wipego:function(){var e=$('#wipew');if(!e||e.value.trim().toUpperCase()!=='AZZERA'){toast('Scrivi AZZERA per confermare');if(e)e.focus();return}wipeAll()},
   undo:function(){confirmBox('Tornare ai dati precedenti all’ultima importazione o azzeramento?','Ripristina',function(){
     try{var p=JSON.parse(localStorage.getItem('meso4_prev'));if(p){S=norm(p);saveNow(true);localStorage.removeItem('meso4_prev');applyTheme();toast('Dati ripristinati');render()}}catch(e){toast('Copia non disponibile')}})}
 };
@@ -5871,7 +5884,7 @@ function setCats(){var n=nset(),hc=S.hc&&S.hc.on;return [
   ['web','Versione web',WX.stand?'Installata · aggiornamenti e funzioni che mancano':'Come installarla e che cosa manca'],
   ['die','Dieta e liquidi','Obiettivi del giorno, liquidi, priorità di Consiglia pasto'],
   ['gui','Presentazione','Rivedi il giro delle funzioni'],
-  ['adv','Avanzate','Annulla l’ultima importazione, azzera il registro, ripristina le schede']]}
+  ['adv','Avanzate','Annulla l’ultima importazione, azzera il registro, ripristina le schede, cancella tutto']]}
 var SETIC={web:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',bk:'M12 4v10M8 10l4 4 4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3',asp:'M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10zM7.500 11h.01M11 7.500h.01M15.500 8.500h.01',not:'M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4',hc:'M12 20C6 15.500 3.500 12.500 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 3.500-2.500 6.500-8.500 11z',die:'M5 3v6a2.500 2.500 0 0 0 5 0V3M7.500 11.500V21M17 3c-2 2-3 5-2.500 9H17v9',gui:'M4 5h16v11H4zM9 20h6M12 16v4M10.500 8.500l4 2-4 2z',adv:'M5 7h9M18 7h1M5 17h1M10 17h9M16 5v4M8 15v4'};
 function setIc(k,s){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+SETIC[k]+'"/></svg>'}
 function setHTML(){
@@ -5891,7 +5904,7 @@ function setHTML(){
   if(setSec==='gui')return h+'<div class="card emp">'+(window.exFig?exFig('OP','b','sp',{ghost:1}):'')+'<b>Il giro delle funzioni</b><p class="nt">Le stesse schermate della prima apertura. I tuoi dati non cambiano.</p><button class="btn pri blk" data-a="onbshow">Rivedi la presentazione</button></div>';
   var hq=false;try{hq=!!localStorage.getItem('meso4_prev')}catch(e){}
   if(hq)h+='<div class="card"><div class="cd">Annulla</div><p class="nt" style="margin:4px 0 10px">Torna a com’era prima dell’ultima importazione, aggiornamento o azzeramento.</p><button class="btn blk" data-a="undo">Ripristina i dati precedenti</button></div>';
-  return h+'<div class="card"><div class="cd">Azzera il registro</div><p class="nt" style="margin:4px 0 10px">Cancella carichi, note e spunte del blocco e torna alla settimana 1. Schede, peso, misure e dieta restano.</p><button class="btn blk" data-a="clearlog">Azzera il registro</button></div><div class="card"><div class="cd">Ripristina le schede</div><p class="nt" style="margin:4px 0 10px">Rimette le schede e la settimana tipo com’erano all’inizio del blocco e azzera il registro.</p><button class="btn dng blk" data-a="reset">Ripristina le schede di partenza</button></div>';
+  return h+'<div class="card"><div class="cd">Azzera il registro</div><p class="nt" style="margin:4px 0 10px">Cancella carichi, note e spunte del blocco e torna alla settimana 1. Schede, peso, misure e dieta restano.</p><button class="btn blk" data-a="clearlog">Azzera il registro</button></div><div class="card"><div class="cd">Ripristina le schede</div><p class="nt" style="margin:4px 0 10px">Rimette le schede e la settimana tipo com’erano all’inizio del blocco e azzera il registro.</p><button class="btn dng blk" data-a="reset">Ripristina le schede di partenza</button></div><div class="card"><div class="cd">Azzera tutti i dati</div><p class="nt" style="margin:4px 0 10px">Cancella tutto quello che c’è nell’app: profilo, schede, dieta, diario, peso, misure, esami, storico e impostazioni. Si riparte come alla prima apertura.</p><button class="btn dng blk" data-a="wipe">Azzera tutti i dati</button></div>';
 }
 
 /* ================= RASSEGNA DELLE ANIMAZIONI (solo versione di prova) ================= */
