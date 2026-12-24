@@ -93,12 +93,12 @@ a{color:var(--pr);text-underline-offset:3px}
 .ms .q{align-self:flex-end;max-width:90%;background:var(--prc);color:var(--onprc);border-radius:16px 16px 4px 16px;padding:10px 13px}.ms .w{align-self:flex-start;max-width:92%;background:var(--sf);border:1px solid var(--ol);border-radius:16px 16px 16px 4px;padding:10px 13px}.ms .f{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ol);background:var(--sf);color:var(--tx);border-radius:10px;padding:7px 10px;font-size:13px;overflow-wrap:anywhere}.ms .f svg{flex:none;width:14px}
 #scrivi{margin-top:clamp(36px,5vw,60px);background:var(--sf);color:var(--tx);border-radius:26px;padding:clamp(22px,3vw,36px)}
 #sc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#sc button{min-height:44px;padding:0 17px;border-radius:22px;border:1px solid var(--ol);background:none;color:inherit;font:600 15px system-ui,sans-serif;cursor:pointer}#sc button[aria-pressed=true]{background:var(--prc);color:var(--onprc);border-color:var(--prc)}
-#testo{font-size:18px;line-height:1.55;max-width:66ch;min-height:8.6em}#scrivi .btn{margin-top:18px}
+#testo{font-size:18px;line-height:1.55;max-width:66ch;min-height:5em}#scrivi .btn{margin-top:18px}
 #sapere{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:clamp(36px,5vw,60px)}#sapere ul{list-style:none;padding:0;margin:14px 0 0}#sapere li{border-top:1px solid color-mix(in srgb,var(--onprc) 20%,transparent);padding:12px 0}
 #carica .fine{margin-top:26px;font-size:15px;opacity:.9;max-width:74ch}
 @media(max-width:560px){#guida .tre{flex-direction:column;gap:4px}}
 @media(max-width:860px){#passi{grid-template-columns:minmax(0,1fr);gap:44px}.ms{min-height:0}.ms .rg{margin-top:6px}#passi .ms{max-width:420px;width:100%;margin-bottom:16px}#passi h3{order:-1;margin:0 0 14px}}
-@media(max-width:680px){#sapere{grid-template-columns:minmax(0,1fr)}#testo{min-height:10.900em}}
+@media(max-width:680px){#sapere{grid-template-columns:minmax(0,1fr)}#testo{min-height:9.4em}}
 </style>
 <section id="carica" class="band"><div class="in"><details id="guida"><summary>
 <h2>Scheda e dieta, senza scriverle a mano</h2>
@@ -292,8 +292,7 @@ const show=i=>{const e=EX[i];$('#fig').innerHTML=exFig(e[1],e[2],e[3],e[4],!RM);
 [...$('#ch').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
 
 /* ===== MESSAGGI PRONTI PER L'AI ===== */
-const MSG=[['Una scheda nuova','Leggi il file allegato: sono le istruzioni dell’app Gymko. Preparami una scheda di allenamento nuova. Mi alleno 3 giorni a settimana, per un’ora, in palestra, e voglio aumentare la massa muscolare. Prima fammi tutte le domande che ti servono, poi dammi il file da caricare nell’app.'],
-['Una dieta','Leggi il file allegato: sono le istruzioni dell’app Gymko. Preparami una dieta con colazione, pranzo, spuntino e cena, con più scelte per ogni pasto. Il mio obiettivo è perdere un po’ di grasso senza patire la fame. Prima chiedimi peso, altezza, abitudini e alimenti che non mangio, poi dammi il file da caricare nell’app.'],
+const MSG=[['Quella che ho già','Leggi il file allegato: sono le istruzioni dell’app Gymko. Metti in un file da caricare nell’app la scheda e la dieta che abbiamo creato insieme, senza cambiare nulla. Se ti manca qualcosa, chiedimelo prima.'],
 ['Una correzione','Leggi il file allegato: ci sono le istruzioni dell’app Gymko e i miei dati attuali. Tieni la mia scheda com’è, ma cambia la panca piana con un esercizio che posso fare con i manubri. Dammi il file da caricare nell’app solo con questa correzione.']];
 $('#sc').innerHTML=MSG.map(m=>'<button aria-pressed="false">'+m[0]+'</button>').join('');
 const cp=$('#copia'),scr=i=>{$('#testo').textContent=MSG[i][1];cp.textContent='Copia il messaggio';[...$('#sc').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
