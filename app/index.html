@@ -88,7 +88,7 @@ textarea{resize:vertical;min-height:72px;line-height:1.45}
 .sgm .mill{margin-left:auto;flex:none;opacity:.8}.sgm button:not(.on) .mill{opacity:.35}
 .sgos{display:grid;gap:8px}.sgo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border:1.5px solid var(--ol);border-radius:16px;background:var(--sf);color:var(--tx);font:inherit;box-sizing:border-box}.sgo.on{border-color:var(--pr);background:color-mix(in srgb,var(--prc) 45%,var(--sf))}.sgo>span{flex:1;min-width:0}.sgo b{display:block;font-size:15px;font-weight:600;line-height:1.3}.sgo small b{display:inline;font-size:inherit}.sgo em{display:block;font-style:normal;font-size:18px;font-weight:600;color:var(--pr);margin:2px 0}.sgo small{display:block;font-size:12.5px;color:var(--mu);line-height:1.4}
 .sgil{flex:none;width:136px;height:82px;overflow:visible}.sgil text{font-size:9.5px;fill:var(--mu);font-family:inherit}.sgil text.on{fill:var(--tx);font-weight:600}.sgil text.dd{font-size:9px;font-weight:600}.sgil text.dd.on{fill:var(--pr);font-size:10px}.sgil .db{stroke:var(--ol);stroke-width:1}.de{fill:var(--mu);opacity:.5}.sgil .dp{fill:var(--pr)}.sgil .dl{fill:var(--pr);opacity:.3}.sgil .dt{fill:none;stroke:var(--tx);stroke-width:1;stroke-dasharray:3 2.5;opacity:.55}.sgil .pl{fill:var(--sf2);stroke:var(--mu);stroke-width:1.4}.sgil .pl.no{fill:none;stroke-dasharray:3 3;opacity:.6}.sgil .f1{fill:var(--pr)}.sgil .f2{fill:var(--pr);opacity:.55}.sgil .f3{fill:var(--pr);opacity:.3}
-.sglg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px 0;font-size:12px;color:var(--mu)}.sglg span{display:flex;align-items:center;gap:5px}.sglg i{width:11px;height:11px;border-radius:3px;display:inline-block;box-sizing:border-box}.sglg .de,.sgday .de{background:var(--mu);opacity:.5}.sglg .dp,.sgday .dp{background:var(--pr)}.sglg .dl{background:var(--pr);opacity:.3}.sglg .dt{border:1px dashed var(--tx);opacity:.6}
+.sgo small.sgmc{color:var(--tx);font-weight:500;margin-bottom:3px}.sglg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px 0;font-size:12px;color:var(--mu)}.sglg span{display:flex;align-items:center;gap:5px}.sglg i{width:11px;height:11px;border-radius:3px;display:inline-block;box-sizing:border-box}.sglg .de,.sgday .de{background:var(--mu);opacity:.5}.sglg .dp,.sgday .dp{background:var(--pr)}.sglg .dl{background:var(--pr);opacity:.3}.sglg .dt{border:1px dashed var(--tx);opacity:.6}
 .sgsum{display:flex;align-items:center;gap:10px;background:var(--sf2);border-radius:14px;padding:10px 12px;margin-top:4px}.sgsum span{flex:1;min-width:0}.sgsum b{display:block;font-size:15px}.sgsum small{font-size:12.5px;color:var(--mu)}.sgsum .btn{min-height:40px;font-size:13.5px;padding:0 12px;flex:none}
 .sgsb{font-size:13px;font-weight:600;color:var(--pr);min-height:40px;padding:0 2px}.sgday{margin:14px 2px 12px}.sgday .l{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.sgday .l b{white-space:nowrap}.sgday .t{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--sf3);margin:6px 0 4px}.sgday small{font-size:12.5px;color:var(--mu)}
 .sgpn{width:100%;text-align:left;margin:0 0 22px;pointer-events:none}.sgpn .sgo{margin-bottom:8px}.sgpn .sgp{padding:6px 16px}
@@ -680,7 +680,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='5.11',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='5.13',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -2363,6 +2363,8 @@ function sugUnit(o){
 }
 /* tetti assoluti che non crescono neanche con "Tutto il resto della giornata" */
 var SUG_HARD={'seitan':125};
+/* porzione massima: cresce con le kcal del pasto e, per i carboidrati, con quanti ne servono */
+function sugBig(Q,role){var b=Math.max(1,Q[4]/750);return role==='C'?Math.max(b,Math.min(1.7,Q[1]/100)):b}
 function sugMxB(o,role,big){var u=sugUnit(o);if(u)return u[0]*u[3];if(SUG_HARD[o.id])return SUG_HARD[o.id];return sugMx(o,role)*(big||1)}
 function sugMx(x,role){
   if(SUG_MAX[x.id])return SUG_MAX[x.id];
@@ -3420,14 +3422,11 @@ function sugCtx(t,r){
   var nEmpty=E.length+(inE?0:1),share=1;
   if(F.share!=='all'&&nEmpty>=2&&tot>0&&me>0)share=me/tot;
   if(F.share!=='all'&&mode==='new'&&nEmpty>=1&&tot>0)share=Math.min(1,me/tot);
-  if(F.share==='all'&&F._sh)share=F._sh;
   /* "Completa il pasto": target del pasto meno quello che c'è già dentro (se personalizzato) */
   var mq=null;
-  if(F.share==='meal'||F.share==='rec'){
-    var rc=F.share==='rec',rd=rc&&F._rd||{k:0,p:0,c:0,g:0,f:0},zr={k:0,p:0,c:0,g:0,f:0};
+  if(F.share==='meal'){
     var mo=sugSlotObj(slot,r),tg=mo&&!mo.x?mealTg(mo):mealTg(mealByK('s')||MENU[0]),cur=mode==='add'?mealVal(mo,r):{k:0,p:0,c:0,g:0,f:0};
-    if(rc&&(!mo||mo.x))tg=zr;
-    if(tg)mq={k:Math.max(0,tg.k-cur.k+rd.k),p:Math.max(0,tg.p-cur.p+rd.p),c:Math.max(0,tg.c-cur.c+rd.c),g:Math.max(0,tg.g-cur.g+rd.g),f:Math.max(0,tg.f-cur.f+rd.f),tk:tg.k,ck:cur.k};
+    if(tg)mq={k:Math.max(0,tg.k-cur.k),p:Math.max(0,tg.p-cur.p),c:Math.max(0,tg.c-cur.c),g:Math.max(0,tg.g-cur.g),f:Math.max(0,tg.f-cur.f),tk:tg.k,ck:cur.k};
   }
   if(F._mq)mq=F._mq;
   return {F:F,slot:slot,ty:ty,mode:mode,t:tt,sw:sw,vk:vk,share:share,nEmpty:nEmpty,fw:fw,mq:mq};
@@ -3442,35 +3441,64 @@ function sugSel(r){var F=sugF(),sl=sugSlots(r),L=F.sd===curDate()&&Array.isArray
 function sugWith(o,fn){var b=cpy(sugF()),old=SUG_OVR;for(var k in o)b[k]=o[k];SUG_OVR=b;try{return fn()}finally{SUG_OVR=old}}
 function sugPlan(r){var F=sugF(),L=sugSel(r),r0=cpy(r||{p:{},x:{}}),md={},Q={},sh=0,me={};r0.p=r0.p||{};
   L.forEach(function(k){var v=k==='x'?'':r0.p[k];md[k]=k==='x'?'new':!v?'fill':v==='cust'?'add':'repl';if(md[k]==='repl')delete r0.p[k]});
-  var t0=dayTot(r0),tk=function(k){var m=sugSlotObj(k,r0),g=m&&!m.x?mealTg(m):mealTg(mealByK('s')||MENU[0]);return g&&g.k||400};
-  L.forEach(function(k){me[k]=tk(k);sh+=me[k]});
-  var pl={L:L,r0:r0,t0:t0,md:md,Q:Q,sh:{},un:L.length>1&&!!F.un,F:F};
-  /* differenza fra dieta e mangiato, pasto per pasto (positiva = manca): «Recupera qui» la porta nei pasti scelti */
-  pl.df=[];pl.rd={k:0,p:0,c:0,g:0,f:0};allMeals(r0).forEach(function(m){if(L.indexOf(m.k)>=0||!r0.p[m.k])return;var v=mealVal(m,r0),g=m.x?null:mealTg(m),d={};if(!m.x&&!g)return;['k','p','c','g','f'].forEach(function(q){d[q]=(g?g[q]:0)-v[q]});if(Math.abs(d.k)<15&&Math.abs(d.p)<4&&Math.abs(d.c)<8&&Math.abs(d.g)<4)return;pl.df.push({k:m.k,n:sugLab(m,r0),d:d,no:r0.p[m.k]==='none'})});
-  pl.dk=0;pl.df.forEach(function(x){pl.dk+=x.d.k;if(F.rx[0]===curDate()&&F.rx.indexOf(x.k)>0)return;x.on=1;for(var q in pl.rd)pl.rd[q]+=x.d[q]});
-  pl.rk=function(k){var o={};for(var q in pl.rd)o[q]=pl.rd[q]*pl.sh[k];return o};
-  L.forEach(function(k){pl.sh[k]=me[k]/sh;Q[k]=sugWith({slot:k,_sh:pl.sh[k],_rd:pl.rk(k)},function(){return sugQ(sugCtx(t0,r0))})});
-  pl.T=[0,0,0,0,0];L.forEach(function(k){Q[k].forEach(function(v,i){pl.T[i]+=v})});
+  /* Ogni pasto da fare ha un fabbisogno per kcal e per ogni macro (target meno quello che contiene già), con il segno.
+     Un pasto è «fatto» se viene prima di uno di quelli scelti, oppure se è almeno a metà del target; altrimenti è iniziato e si finirà dopo.
+     La differenza dei pasti fatti, anche solo nei macro, è ciò che si può recuperare. */
+  var t0=dayTot(r0),V=['k','p','c','g','f'],sp=mealTg(mealByK('s')||MENU[0])||{k:300,p:15,c:35,g:10,f:3},zero=function(){return {k:0,p:0,c:0,g:0,f:0}},add=function(a,b,h){V.forEach(function(q){a[q]+=(b[q]||0)*(h==null?1:h)});return a},
+    tgO=function(m){var g=m&&!m.x?mealTg(m):null;return g?{k:g.k,p:g.p,c:g.c,g:g.g,f:g.f}:null},ix=function(k){for(var i=0;i<MENU.length;i++)if(MENU[i].k===k)return i;return -1},last=-1;
+  L.forEach(function(k){last=Math.max(last,ix(k))});
+  var pl={L:L,r0:r0,t0:t0,md:md,Q:Q,N:{},W:{},open:[],df:[],un:L.length>1&&!!F.un,F:F},all=zero(),sel=zero(),wL=0,wO=0,nL=zero(),nO=zero(),hx=0,S1={};
+  allMeals(r0).concat(L.indexOf('x')>=0?[{k:'x',x:1,nw:1}]:[]).forEach(function(m){var k=m.k,on=L.indexOf(k)>=0,has=!m.nw&&r0.p[k],v=has?mealVal(m,r0):zero(),g=tgO(m),d=zero();
+    if(g)add(d,g);add(d,v,-1);
+    if(on){if(m.x){hx=1;add(all,v,-1);pl.N[k]=zero();pl.W[k]=sp.k}else{pl.N[k]=d;pl.W[k]=Math.max(0,d.k);add(nL,d)}wL+=pl.W[k];return}
+    if(!m.x&&(!has||(ix(k)>last&&has==='cust'&&v.k<g.k*.5))){pl.open.push({m:m,k:k,n:d,v:v.k,has:!!has});wO+=Math.max(0,d.k);add(nO,d);return}
+    if(!m.x&&!g)return;if(Math.abs(d.k)<15&&Math.abs(d.p)<4&&Math.abs(d.c)<8&&Math.abs(d.g)<4)return;
+    var on2=!(F.rx[0]===curDate()&&F.rx.indexOf(k)>0);pl.df.push({k:k,n:sugLab(m,r0),d:d,no:has==='none',on:on2?1:0});add(all,d);if(on2)add(sel,d)});
+  if(!wL)L.forEach(function(k){pl.W[k]=1;wL++});
+  pl.dv=all;pl.line=Math.abs(all.k)<25&&Math.abs(all.p)<8&&Math.abs(all.c)<12&&Math.abs(all.g)<5;pl.x=hx;pl.wO=wO;
+  L.forEach(function(k){var h=pl.W[k]/wL,o=add(zero(),pl.N[k]),x=hx&&(k==='x'||isEx(k)),sh=F.share;
+    if(sh==='meal'){if(x)add(o,sp)}
+    else if(sh==='rec')add(o,sel,h);
+    else if(sh==='all'){add(o,all,h);add(o,nO,h)}
+    else if(hx){o=add(zero(),all,pl.W[k]/(wL+wO));add(o,nL,pl.W[k]/(wL+wO));add(o,nO,pl.W[k]/(wL+wO))}
+    else add(o,all,pl.W[k]/((wL+wO)||1));
+    S1[k]=o;Q[k]=sugFin(o,md[k]==='add'&&L.length>0&&!(k==='x'))});
+  if(pl.un){var su=zero();L.forEach(function(k){add(su,S1[k])});pl.T=sugFin(su)}else{pl.T=[0,0,0,0,0];L.forEach(function(k){Q[k].forEach(function(v,i){pl.T[i]+=v})})}
   pl.dst=pl.un?(L.indexOf(F.dst)>=0?F.dst:L[0]):'';
   pl.D=pl.un?[pl.dst]:L.filter(function(k){return !sugLow(Q[k])});return pl}
-/* le scelte possibili sulla grandezza, solo quelle che oggi danno un risultato diverso; per ognuna, come diventa la giornata */
-function sugOpts(r){var F=sugF(),O=[],cur=null,all=['auto','rec','meal','all'].map(function(sh){var pl=sugWith({share:sh},function(){return sugPlan(r)}),later=MENU.filter(function(m){return pl.L.indexOf(m.k)<0&&!pl.r0.p[m.k]}),lt=0,rest,cols=[],end;
-    later.forEach(function(m){lt+=(mealTg(m)||{k:0}).k});rest=sh==='all'?0:sh==='auto'?Math.max(0,TG.k-pl.t0.k-pl.T[4]):lt;end=pl.t0.k+pl.T[4]+rest;
-    allMeals(pl.r0).concat(pl.L.indexOf('x')>=0?[{k:'x',n:'Extra',x:1}]:[]).forEach(function(m){var on=pl.L.indexOf(m.k)>=0,tg=m.x?0:(mealTg(m)||{k:0}).k,v=m.k!=='x'&&pl.r0.p[m.k]?mealVal(m,pl.r0).k:0,q=0;
-      if(on)q=pl.un?(m.k===pl.dst?pl.T[4]:0):pl.Q[m.k][4];else if(!pl.r0.p[m.k])q=lt?rest*tg/lt:0;cols.push({n:m.x?'Extra':m.n,t:tg,e:v,q:q,s:on?'p':pl.r0.p[m.k]?'e':'l'})});
-    return {s:sh,pl:pl,T:pl.T,later:later,cols:cols,end:end}});
-  all.forEach(function(o){var same=O.filter(function(z){return Math.abs(z.T[4]-o.T[4])<15&&Math.abs(z.end-o.end)<15})[0];if(same){if(o.s===F.share)cur=same}else{O.push(o);if(o.s===F.share)cur=o}});
-  /* se sei in linea con la dieta resta la voce più semplice */
-  if(Math.abs(all[0].pl.dk)<25)O.forEach(function(o){if(o.s==='auto')o.line=1});
-  /* se la risposta cambia il pasto la sceglie la persona, ogni volta */
-  var ask=!F.share&&O.length>1&&Math.abs(all[0].pl.dk)>=25;
-  return {O:O,ask:ask,cur:ask?null:cur||O[0],dk:all[0].pl.dk,df:all[0].pl.df}}
+/* dai valori con segno alla quota [proteine, carboidrati, grassi, fibre, kcal]: un macro già superato non si può togliere, quindi vale zero.
+   own = completare un pasto già iniziato: si aggiunge comunque ciò che manca, anche se le kcal sono già giuste; altrimenti comandano le kcal. */
+function sugFin(o,own){var p=Math.max(0,o.p),c=Math.max(0,o.c),g=Math.max(0,o.g),f=Math.max(0,o.f),pk=4*p+4*c+9*g,k=Math.max(0,o.k),h;if(own&&k<pk*.6)return [p,c,g,f,pk];h=pk>0&&k<pk?k/pk:1;return [p*h,c*h,g*h,f,k]}
+/* stato di un pasto, detto con precisione: kcal, poi i singoli macro */
+var SUGMN=[['c','carboidrati',12],['p','proteine',8],['g','grassi',5]];
+function sugMt(d,max){return SUGMN.filter(function(x){return Math.abs(d[x[0]])>=x[2]}).sort(function(a,b){return Math.abs(d[b[0]])/b[2]-Math.abs(d[a[0]])/a[2]}).slice(0,max||3).map(function(x){return (d[x[0]]>0?'−':'+')+Math.round(Math.abs(d[x[0]]))+' g di '+x[1]})}
+function sugState(m,r,on){var v=m.nw?'':r&&r.p&&r.p[m.k],g=m.x?null:mealTg(m);if(m.nw)return 'un pasto in più';if(!v)return 'da fare';if(v==='none')return on?'era saltato':'saltato';
+  if(v==='cust'&&((r.x&&r.x[m.k])||[]).some(function(i){return !(num(i.g)>0)}))return on?'peso gli alimenti':'mancano i grammi';
+  if(on&&v!=='cust')return 'lo sostituisco';if(!g)return 'registrato';var x=mealVal(m,r),d={k:g.k-x.k,p:g.p-x.p,c:g.c-x.c,g:g.g-x.g},M=sugMt(d,1);
+  if(on)return 'lo completo';
+  if(Math.abs(d.k)>=Math.max(40,g.k*.08))return d.k>0?(x.k<g.k*.5?'iniziato: ':'')+'−'+Math.round(d.k)+' kcal':'+'+Math.round(-d.k)+' kcal';
+  return M.length?M[0]:'completo'}
 function sugLow(q){return q[4]<25&&q[0]<3&&q[1]<6&&q[2]<3}
+/* le scelte possibili sulla grandezza, solo quelle che oggi danno un risultato diverso; per ognuna, come diventa la giornata */
+function sugOpts(r){var F=sugF(),O=[],cur=null,b0=sugWith({share:'meal'},function(){return sugPlan(r)}),line=b0.line,dv=b0.dv,met='k';
+  /* kcal giuste ma macro no: i disegni passano al macro più lontano */
+  if(!line&&Math.abs(dv.k)<25){var bs=0;SUGMN.forEach(function(x){var q=Math.abs(dv[x[0]])/x[2];if(q>bs){bs=q;met=x[0]}})}
+  var mi={k:4,p:0,c:1,g:2}[met];
+  (line&&!b0.x?['meal','all']:line?['auto','meal','all']:['auto','rec','meal','all']).forEach(function(sh){var pl=sugWith({share:sh},function(){return sugPlan(r)}),cols=[],end=pl.t0[met]+pl.T[mi],ek=pl.t0.k+pl.T[4],LQ={};
+    pl.open.forEach(function(o){var q=sh==='all'?0:Math.max(0,o.n[met]),w=pl.wO?Math.max(0,o.n.k)/(pl.wO+pl.L.reduce(function(a,k){return a+pl.W[k]},0)):0,qk=sh==='all'?0:Math.max(0,o.n.k);
+      if(sh==='auto'){if(pl.x){var R=pl.dv[met]+pl.open.reduce(function(a,z){return a+z.n[met]},0)+pl.L.reduce(function(a,k){return a+pl.N[k][met]},0),Rk=pl.dv.k+pl.open.reduce(function(a,z){return a+z.n.k},0)+pl.L.reduce(function(a,k){return a+pl.N[k].k},0);q=Math.max(0,R*w);qk=Math.max(0,Rk*w)}else{q=Math.max(0,o.n[met]+pl.dv[met]*w);qk=Math.max(0,o.n.k+pl.dv.k*w)}}
+      LQ[o.k]=q;end+=q;ek+=qk});
+    allMeals(pl.r0).concat(pl.L.indexOf('x')>=0?[{k:'x',x:1}]:[]).forEach(function(m){var on=pl.L.indexOf(m.k)>=0,tg=m.x?0:(mealTg(m)||{})[met]||0,v=m.k!=='x'&&pl.r0.p[m.k]?mealVal(m,pl.r0)[met]:0,q=on?(pl.un?(m.k===pl.dst?pl.T[mi]:0):pl.Q[m.k][mi]):LQ[m.k]||0;cols.push({n:m.x?'Extra':m.n,t:tg,e:v,q:q,s:on?'p':LQ[m.k]!=null?'l':'e'})});
+    var o={s:sh,pl:pl,T:pl.T,later:pl.open.map(function(z){return z.m}),cols:cols,end:end,ek:ek},same=O.filter(function(z){return Math.abs(z.T[4]-o.T[4])<15&&Math.abs(z.T[0]-o.T[0])<5&&Math.abs(z.T[1]-o.T[1])<8&&Math.abs(z.T[2]-o.T[2])<4&&Math.abs(z.ek-o.ek)<15})[0];
+    if(same){if(sh===F.share)cur=same}else{O.push(o);if(sh===F.share)cur=o}});
+  /* se la risposta cambia il pasto la sceglie la persona, ogni volta */
+  var ask=!F.share&&O.length>1&&!line;
+  return {O:O,ask:ask,line:line,met:met,dv:dv,x:b0.x,cur:ask?null:cur||O[0],df:b0.df}}
 /* gli alimenti scelti da me vanno in un solo pasto: il primo dello stesso gusto */
 function sugFixOf(pl,k){var F=pl.F;if(pl.D.length<2)return F.fix;return F.fix.filter(function(f){var o=sugFixObj(f.id),w=o&&SUG_W[sugCls(o)],D=pl.D.filter(function(q){return !w||(w==='d'?q!=='l'&&q!=='d':q==='l'||q==='d')});return (D[0]||pl.D[0])===k})}
 /* proposta per un pasto; dagli altri pasti già proposti non si ripetono proteine e carboidrati */
-function sugPart(pl,k,oth,opt){var o={slot:k,_sh:pl.sh[k],_rd:pl.rk(k),fix:sugFixOf(pl,k)},T=pl.T,ex=(sugF().ex||[]).slice();
-  if(pl.un)o._mq={p:T[0],c:T[1],g:T[2],f:T[3],k:T[4],tk:Math.round(T[4]),ck:0};
+function sugPart(pl,k,oth,opt){var o={slot:k,fix:sugFixOf(pl,k)},T=pl.un?pl.T:pl.Q[k],ex=(sugF().ex||[]).slice();
+  o._mq={p:T[0],c:T[1],g:T[2],f:T[3],k:T[4],tk:Math.round(T[4]),ck:0};
   var mk=function(E){o.ex=E;return sugWith(o,function(){var s=sugMake(pl.t0,pl.r0,opt);if(s.rank)sugPick(s);else s.items=[];return s})};
   var av=[];(oth||[]).forEach(function(s){(s.items||[]).forEach(function(it){if(it.role==='P'||it.role==='C')av.push({id:it.o.id,n:it.o.n,fam:sugFam(it.o.n)})})});
   var s=mk(ex.concat(av));if(av.length&&!(s.items||[]).length)s=mk(ex);s.k=k;return s}
@@ -3503,7 +3531,7 @@ function sugMake(t0,r,opt){
   /* se un alimento è nel pasto senza grammi, è obbligatorio: l'app propone i grammi */
   if(ctx.mode==='add'&&r&&r.x)(r.x[ctx.slot]||[]).forEach(function(it){var o=sugFixObj(it.f);if(!o||FX[o.id])return;FX[o.id]=1;o.roles.forEach(function(x){cov[x]=1});if(num(it.g)>0)ctxO.push(o);else{o.inMeal=1;fixA.push(o)}});
   /* se un alimento scelto da me copre già un ruolo, ne aggiungo un altro solo se, anche al massimo, non basta */
-  var bigQ=Math.max(1,Q[4]/750),capR={P:0,C:0,G:0};fixA.forEach(function(o){var m=sugMacro(o,sugMxB(o,o.roles[0]||'P',bigQ));capR.P+=m[0];capR.C+=m[1];capR.G+=m[2]});
+  var bigQ=Math.max(1,Q[4]/750),capR={P:0,C:0,G:0};fixA.forEach(function(o){var m=sugMacro(o,sugMxB(o,o.roles[0]||'P',sugBig(Q,o.roles[0])));capR.P+=m[0];capR.C+=m[1];capR.G+=m[2]});
   var gap={P:b[0]-capR.P,C:b[1]-capR.C,G:b[2]-capR.G};
   if(b[0]>=4&&(!cov.P||gap.P>=4)){if(P.P.length)need.push(['P',cov.P?0:1]);else if(!cov.P)miss.push('P')}
   if(b[1]>=8&&(!cov.C||gap.C>=8)){if(P.C.length)need.push(['C',cov.C?0:1]);else if(!cov.C)miss.push('C')}
@@ -3530,7 +3558,7 @@ function sugMake(t0,r,opt){
       var hm=0,hf=0;pick.concat(fixAll.map(function(o){return [0,o]})).forEach(function(q){var c=sugCls(q[1]);if(c==='MEAT'||c==='CURED')hm=1;if(c==='FISH')hf=1});
       if(!(worldRule&&wd&&ws)&&!(mfRule&&hm&&hf)){
         var cols=pick.map(function(q){return sugMacro(q[1],1)});
-        var mx=pick.map(function(q){return sugMxB(q[1],q[0],big)}),mn=pick.map(function(q,j){var u0=sugUnit(q[1]);var m0=u0?u0[0]*0.5:sugMn(q[1],q[0],Math.min(mx[j],sugMx(q[1],q[0])),ctx.ty);if(q[2]&&pick.some(function(z){return !z[2]&&q[1].roles.indexOf(z[0])>=0}))m0=Math.max(m0,mx[j]*0.85);return m0});
+        var mx=pick.map(function(q){return sugMxB(q[1],q[0],sugBig(Q,q[0]))}),mn=pick.map(function(q,j){var u0=sugUnit(q[1]);var m0=u0?u0[0]*0.5:sugMn(q[1],q[0],Math.min(mx[j],sugMx(q[1],q[0])),ctx.ty);if(q[2]&&pick.some(function(z){return !z[2]&&q[1].roles.indexOf(z[0])>=0}))m0=Math.max(m0,mx[j]*0.85);return m0});
         /* se serve un secondo alimento nello stesso ruolo, quello scelto da me viene usato quasi al massimo */
         var fit=pick.length?sugFit(cols,b,w,mx,mn):{x:[],cost:(function(){var c=0;for(var i=0;i<5;i++)c+=w[i]*b[i]*b[i];return c})()},sc=0,sw={d:0,s:0};
         /* pezzi interi: arrotondo uova e scatolette e ricalcolo gli altri alimenti */
@@ -3575,7 +3603,7 @@ function sugPick(s){
   var c=s.rank[s.i];if(!c){s.items=[];return s}
   var fx=(s.fixG||[]).map(function(x){return {f:x.o.id,g:String(Math.round(x.g*10)/10),role:'X',o:x.o}});
   s.items=fx.concat(c.p.map(function(q,j){
-    var u=sugUnit(q[1]),mx=sugMxB(q[1],q[0],Math.max(1,s.Q[4]/750)),g=c.x[j],stp=g>=60?5:(q[0]==='G'?1:5);if(u)g=Math.max(1,Math.round(g/u[0]))*u[0];else{g=Math.round(g/stp)*stp;g=Math.min(g,Math.max(mx,stp))}
+    var u=sugUnit(q[1]),mx=sugMxB(q[1],q[0],sugBig(s.Q,q[0])),g=c.x[j],stp=g>=60?5:(q[0]==='G'?1:5);if(u)g=Math.max(1,Math.round(g/u[0]))*u[0];else{g=Math.round(g/stp)*stp;g=Math.min(g,Math.max(mx,stp))}
     return {f:q[1].id,g:String(g),role:q[2]?'X':q[0],o:q[1],auto:!!q[2],inMeal:!!q[1].inMeal};
   }).filter(function(it){return num(it.g)>=3||it.auto}));
   s.tot=sugTot(s.items);
@@ -3614,7 +3642,7 @@ function sgDay(C,mx){var n=C.length,g=n>5?5:8,w=(136-g*(n-1))/n,B=66,H=52,h='';m
     h+=R('de',0,e);
     if(q>.4)h+=R(c.s==='p'?'dp':'dl',e,q,'--a:'+(c.t>c.e?Math.min(3,Math.max(.15,(c.t-c.e)/c.q)).toFixed(2):'.1'));
     if(c.t)h+='<rect class="dt" x="'+(x+.6).toFixed(1)+'" y="'+(B-t).toFixed(1)+'" width="'+(w-1.2).toFixed(1)+'" height="'+t.toFixed(1)+'" rx="3"/>';
-    var dl=Math.round(c.e+c.q-c.t),top=Math.max(t,e+q);if(c.t&&Math.abs(dl)>=15&&c.e+c.q>1)h+='<text class="dd'+(c.s==='p'?' on':'')+'" x="'+cx.toFixed(1)+'" y="'+(B-top-3).toFixed(1)+'" text-anchor="middle">'+(dl>0?'+':'−')+Math.abs(dl)+'</text>';
+    var dl=Math.round(c.e+c.q-c.t),top=Math.max(t,e+q);if(c.t&&Math.abs(dl)>=(mx<400?4:15)&&c.e+c.q>1)h+='<text class="dd'+(c.s==='p'?' on':'')+'" x="'+cx.toFixed(1)+'" y="'+(B-top-3).toFixed(1)+'" text-anchor="middle">'+(dl>0?'+':'−')+Math.abs(dl)+'</text>';
     h+='<text class="'+(c.s==='p'?'on':'')+'" x="'+cx.toFixed(1)+'" y="78" text-anchor="middle">'+esc(c.n.slice(0,n>5?3:4))+'</text>'});
   return '<svg class="sgil" viewBox="0 0 136 82" aria-hidden="true"><path class="db" d="M0 66.500h136"/>'+h+'</svg>'}
 /* un piatto per pasto o piatto unico; i nomi sono quelli dei pasti scelti */
@@ -3647,23 +3675,27 @@ function sugAnd(L){return L.length<2?L.join(''):L.slice(0,-1).join(', ')+' e '+L
 function sugLow1(k,r){return k==='x'?'fuori orario':sugLab(mealByK(k),r).toLowerCase()}
 function sugKn(k,r){return k==='x'?'un pasto in più':sugLab(mealByK(k),r).toLowerCase()}
 /* domanda e risposte sulla grandezza, con i numeri del giorno */
-function sugSizeHTML(X,pl,r){var O=X.O,dk=Math.round(X.dk),un=dk>0,ab=k0(Math.abs(dk)),one=X.df.length===1?X.df[0]:null,L=pl.un?[pl.dst]:pl.L,here=sugAnd(L.map(function(k){return sugKn(k,r)})),mx=1,h='',q;
+function sugSizeHTML(X,pl,r){var O=X.O,line=X.line,mc=X.met!=='k',dk=Math.round(X.dv.k),un=mc?X.dv[X.met]>0:dk>0,ab=k0(Math.abs(dk)),one=X.df.length===1?X.df[0]:null,L=pl.un?[pl.dst]:pl.L,here=sugAnd(L.map(function(k){return sugKn(k,r)})),mx=1,h='',q,MT=sugMt(X.dv);
   O.forEach(function(o){if(o.s!=='all')o.cols.forEach(function(c){mx=Math.max(mx,c.t,c.e+c.q)})});
-  var line=Math.abs(dk)<25,lat=O[0].later.map(function(m){return m.n.toLowerCase()}),lt=sugAnd(lat),pv=lat.length>1;
-  if(line)q=X.df.length?'Finora sei in linea con la dieta.':'Quanto dev’essere grande?';
-  else q=(one?(one.no?'Hai saltato '+one.n.toLowerCase()+': '+ab+' kcal in meno.':(one.k.charAt(0)==='e'?'Fuori orario':'A '+one.n.toLowerCase())+' hai mangiato '+ab+' kcal in '+(un?'meno':'più')+' del previsto.'):'Finora hai mangiato '+ab+' kcal in '+(un?'meno':'più')+' del previsto.')+(O.length>1?(un?' Dove le recuperi?':' Da dove le togli?'):'');
-  if(O.length<2){var o0=O[0];return {q:q,h:'<p class="nt" style="margin:0 2px">'+(line?'Preparo '+esc(here)+' come da dieta.':un?'Le recuperi qui: è l’ultimo pasto che resta.':'Le togli qui: è l’ultimo pasto che resta.')+'</p>',s:line?'come da dieta':un?'con il recupero di '+ab+' kcal':'con '+ab+' kcal in meno'}}
-  function tx(o){var e=' La giornata chiude a <b>'+k0(Math.round(o.end))+'</b> kcal.';
-    if(o.s==='all')return ['Oggi non mangio altro','Metto qui tutto quello che manca.'+(lat.length?' '+esc(lt.charAt(0).toUpperCase()+lt.slice(1))+(pv?' restano vuoti.':' resta vuoto.'):'')];
-    if(line||o.s==='meal'&&line)return ['Come da dieta',(lat.length?'Il resto lo mangi a '+esc(lt)+'.':'')+e];
-    if(o.s==='auto')return lat.length?[un?'Un po’ in ogni pasto che resta':'Un po’ da ogni pasto che resta','Anche '+esc(lt)+(un?(pv?' crescono':' cresce'):(pv?' si riducono':' si riduce'))+' un po’.'+e]:[un?'Le recupero qui':'Le tolgo qui',e];
-    if(o.s==='rec')return [o.pl.df.some(function(x){return !x.on})?'Solo quelle che scelgo':un?'Tutte qui':'Tutte da qui',(lat.length?esc(lt.charAt(0).toUpperCase()+lt.slice(1))+(pv?' restano':' resta')+' come da dieta.':'')+e];
-    return [un?'Non le recupero':'Non le tolgo','Tutto come da dieta.'+e]}
-  h='<div class="sgos">'+O.map(function(o){var t=tx(o),on=o===X.cur;return '<button class="sgo'+(on?' on':'')+'" data-a="sgf" data-k="share" data-v="'+(line&&o.s==='auto'?'auto':o.s)+'" aria-pressed="'+on+'"><span><b>'+t[0]+'</b><em>'+k0(Math.round(o.T[4]))+' kcal</em><small>'+t[1].trim()+'</small></span>'+sgDay(o.cols,o.s==='all'?Math.max.apply(null,o.cols.map(function(c){return Math.max(c.t,c.e+c.q)})):mx)+'</button>'}).join('')+'</div><p class="sglg"><span><i class="de"></i>mangiato</span><span><i class="dp"></i>proposta</span><span><i class="dl"></i>per dopo</span><span><i class="dt"></i>dieta</span></p>';
+  var lat=O[0].later.map(function(m){return m.n.toLowerCase()}),lt=sugAnd(lat),pv=lat.length>1,LT=lt.charAt(0).toUpperCase()+lt.slice(1),wh=one?(one.k.charAt(0)==='e'?'Fuori orario':'A '+one.n.toLowerCase()):'Finora',mn={c:'carboidrati',p:'proteine',g:'grassi'}[X.met];
+  if(line)q=X.df.length?'Finora sei in linea con la dieta. Quanto preparo?':'Quanto dev’essere grande?';
+  else if(mc)q=wh+' le kcal tornano, i macro no: '+sugAnd(MT)+'.'+(O.length>1?' Dove li sistemi?':'');
+  else q=(one&&one.no?'Hai saltato '+one.n.toLowerCase()+': '+ab+' kcal in meno.':wh+' hai mangiato '+ab+' kcal in '+(un?'meno':'più')+' del previsto.')+(O.length>1?(un?' Dove le recuperi?':' Da dove le togli?'):'');
+  var det=!line&&!mc&&MT.length?'<p class="nt" style="margin:-4px 2px 10px">Nel dettaglio: '+esc(MT.join(', '))+'.</p>':'';
+  if(O.length<2)return {q:q,h:det+'<p class="nt" style="margin:0 2px">'+(line?'Preparo '+esc(here)+' come da dieta.':'È l’ultimo pasto che resta: '+(mc?'li sistemi':un?'le recuperi':'le togli')+' qui.')+'</p>',s:line?'come da dieta':'con la correzione di oggi'};
+  function tx(o){var e=mc?' A fine giornata: <b>'+Math.round(o.end)+'</b> g di '+mn+' su '+Math.round(TG[X.met])+'.':' La giornata chiude a <b>'+k0(Math.round(o.ek))+'</b> kcal.',rs=lat.length?esc(LT)+(pv?' restano':' resta')+' come da dieta.':'';
+    if(o.s==='all')return ['Oggi non mangio altro','Metto qui tutto quello che manca.'+(lat.length?' '+esc(LT)+(pv?' non si fanno.':' non si fa.'):'')];
+    if(X.x&&o.s==='meal')return ['Uno spuntino in più','Non tolgo niente agli altri pasti.'+e];
+    if(X.x&&line)return ['Al posto di una parte degli altri',lat.length?esc(LT)+(pv?' si riducono':' si riduce')+' un po’.'+e:e];
+    if(line)return ['Come da dieta',(lat.length?'Il resto lo mangi a '+esc(lt)+'.':'')+e];
+    if(o.s==='auto')return lat.length?[mc||un?'Un po’ in ogni pasto che resta':'Un po’ da ogni pasto che resta',(mc?'Correggo anche '+esc(lt)+'.':'Anche '+esc(lt)+(un?(pv?' crescono':' cresce'):(pv?' si riducono':' si riduce'))+' un po’.')+e]:[mc?'Li sistemo qui':un?'Le recupero qui':'Le tolgo qui',e];
+    if(o.s==='rec')return [o.pl.df.some(function(x){return !x.on})?'Solo i pasti che scelgo':mc?'Tutto qui':un?'Tutte qui':'Tutte da qui',rs+e];
+    return [mc?'Lascio così':un?'Non le recupero':'Non le tolgo','Tutto come da dieta.'+e]}
+  h=det+'<div class="sgos">'+O.map(function(o){var t=tx(o),on=o===X.cur;return '<button class="sgo'+(on?' on':'')+'" data-a="sgf" data-k="share" data-v="'+o.s+'" aria-pressed="'+on+'"><span><b>'+t[0]+'</b><em>'+k0(Math.round(o.T[4]))+' kcal</em><small class="sgmc">P '+Math.round(o.T[0])+' · C '+Math.round(o.T[1])+' · G '+Math.round(o.T[2])+' g</small><small>'+t[1].trim()+'</small></span>'+sgDay(o.cols,o.s==='all'?Math.max.apply(null,o.cols.map(function(c){return Math.max(c.t,c.e+c.q)})):mx)+'</button>'}).join('')+'</div><p class="sglg">'+(mc?'<span><b>'+mn.charAt(0).toUpperCase()+mn.slice(1)+' (g)</b></span>':'')+'<span><i class="de"></i>mangiato</span><span><i class="dp"></i>proposta</span><span><i class="dl"></i>per dopo</span><span><i class="dt"></i>dieta</span></p>';
   if(X.ask)return {q:q,h:h,s:''};
-  if((X.cur.s==='rec'||X.cur.s==='auto'&&!lat.length&&!line)&&X.df.length>1)h+='<div class="sgr" style="margin-top:8px"><span>Quali pasti sistemo qui?</span><div class="cc">'+X.df.map(function(x){var d=Math.round(x.d.k),on=X.cur.pl.df.some(function(z){return z.k===x.k&&z.on});return '<button class="'+(on?'on':'')+'" data-a="sgrx" data-v="'+esc(x.k)+'" aria-pressed="'+on+'">'+esc(x.n)+' '+(d>0?'+':'−')+k0(Math.abs(d))+'</button>'}).join('')+'</div></div>';
+  if((X.cur.s==='rec'||X.cur.s==='auto'&&!lat.length&&!line)&&X.df.length>1)h+='<div class="sgr" style="margin-top:8px"><span>Quali pasti sistemo qui?</span><div class="cc">'+X.df.map(function(x){var d=Math.round(x.d[X.met]),on=X.cur.pl.df.some(function(z){return z.k===x.k&&z.on});return '<button class="'+(on?'on':'')+'" data-a="sgrx" data-v="'+esc(x.k)+'" aria-pressed="'+on+'">'+esc(x.n)+' '+(d>0?'+':'−')+k0(Math.abs(d))+(mc?' g':' kcal')+'</button>'}).join('')+'</div></div>';
   var tgt=0;pl.L.forEach(function(k){var m=k==='x'?null:mealByK(k),g=m&&!m.x?mealTg(m):null;if(g)tgt+=g.k});
-  if(!un&&!line&&X.cur.s==='rec'&&tgt&&X.cur.T[4]<tgt*.5)h+='<div class="sgwarn"><div><span>Diventa un pasto molto piccolo</span><span>Meno di metà del previsto: conviene dividere la differenza fra i pasti che restano, oppure lasciarla. Conta la media della settimana.</span></div></div>';
+  if(!mc&&!un&&!line&&X.cur.s==='rec'&&tgt&&X.cur.T[4]<tgt*.5)h+='<div class="sgwarn"><div><span>Diventa un pasto molto piccolo</span><span>Meno di metà del previsto: conviene dividere la differenza fra i pasti che restano, oppure lasciarla. Conta la media della settimana.</span></div></div>';
   return {q:q,h:h,s:tx(X.cur)[0].replace(/^./,function(c){return c.toLowerCase()})}}
 function sugHTML(t0,r){
   var F=sugF(),pl=sugPlan(r),X=sugOpts(r),live=SUG&&SUG.sig===sugSig(t0),n=0,h='<div class="card sgc"><div class="sgct"><span class="sgci">'+ic('dice',20)+'</span><div><b>Consiglia pasto</b><small>Che cosa mangiare e quanto</small></div><button class="sgq1" data-a="sghow">Come funziona</button></div>';
@@ -3672,8 +3704,7 @@ function sugHTML(t0,r){
   if(live){
     h+='<div class="sgsum"><span><b>'+esc(sugAnd(pl.L.map(nm)))+'</b><small>'+esc((pl.un?'un piatto unico a '+nm(pl.dst).toLowerCase()+' · ':'')+Z.s)+' · '+k0(Math.round(pl.T[4]))+' kcal</small></span><button class="btn" data-a="sgedit">Cambia scelte</button></div>';
   }else{
-    h+=step('Quali pasti ti preparo?')+'<div class="sgm">'+sugSlots(r).map(function(m){var on=pl.L.indexOf(m.k)>=0,v=m.nw?'':r&&r.p&&r.p[m.k],tg=m.x?null:mealTg(m),c=v==='cust'?mealVal(m,r):null,st;
-      if(m.nw)st='un pasto in più';else if(!v)st='da fare';else if(v==='none')st=on?'era saltato':'saltato';else if(v==='cust')st=tg&&tg.k-c.k>25?(on?'lo completo':'iniziato, −'+Math.round(tg.k-c.k)+' kcal'):'fatto';else st=on?'lo sostituisco':'già scelto';
+    h+=step('Quali pasti ti preparo?')+'<div class="sgm">'+sugSlots(r).map(function(m){var on=pl.L.indexOf(m.k)>=0,st=sugState(m,r,on);
       return '<button class="'+(on?'on':'')+'" data-a="sgm" data-v="'+esc(m.k)+'" aria-pressed="'+on+'"><i>'+(on?ic('chk',15):'')+'</i><span><b>'+esc(m.nw?'Fuori orario':sugLab(m,r))+'</b><small>'+esc(st)+'</small></span>'+(m.x?'':mealIll(m.k,44))+'</button>'}).join('')+'</div>';
     if(pl.L.length>1){var oth=pl.L.filter(function(k){return k!==pl.dst&&pl.md[k]!=='add'&&k!=='x'}),pn=pl.un?[pl.dst].concat(pl.L.filter(function(k){return k!==pl.dst})):pl.L;
       h+=step('Li mangi separati o tutti insieme?')+'<div class="sgos">'+[[0,'Un piatto per ogni pasto','Una proposta diversa per '+esc(sugAnd(pl.L.map(function(k){return sugKn(k,r)})))+'.'],[1,'Tutto in un piatto solo','Unisco le quantità: mangi una volta sola.']].map(function(o){var on=pl.un===!!o[0];return '<button class="sgo'+(on?' on':'')+'" data-a="sgf" data-k="un" data-v="'+o[0]+'" aria-pressed="'+on+'"><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span>'+sgPlates(o[0],pn.map(nm))+'</button>'}).join('')+'</div>';
@@ -6414,7 +6445,7 @@ document.addEventListener('input',function(ev){var t=ev.target;if(t.dataset&&t.d
 
 /* ================= CREDITI E RICHIESTE =================
    Gli indirizzi sono codificati e non compaiono nell'app; l'app di posta li mostra comunque tra i destinatari. */
-var VERD='24/12/2026',REQT='',REQTO='=02bj5CbpFWbnB0b0RXZoNWajNWYiVGZpZXYkxCdp5yav9Gb0V3bA9Gd0VGajl2YjFmYlRWa2FGZ';
+var VERD='24/12/2026',REQT='',REQTO='=02bj5CbpFWbnB0bm5Wau82atl3Z';
 
 var AVU='https://gymko-app.github.io/',AVWEB=!!(window.MESO&&MESO.web);
 function verGt(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0}return false}

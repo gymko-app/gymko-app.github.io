@@ -1,1 +1,9 @@
-{}
+{
+ "versione": "5.13",
+ "titolo": "Consiglia pasto è più preciso e più semplice da capire.",
+ "novita": [
+  "Ti chiede dove recuperare ciò che manca, o da dove togliere ciò che hai sforato, con i disegni della tua giornata.",
+  "Conta anche i macro: se a colazione mancano carboidrati, può metterli nel pranzo.",
+  "Prepara uno o più pasti, separati o in un piatto solo."
+ ]
+}
