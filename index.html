@@ -117,7 +117,7 @@ a{color:var(--pr);text-underline-offset:3px}
 </ol>
 <div id="scrivi"><h3>Che cosa scrivere all’AI</h3><div id="sc" role="group" aria-label="Messaggi pronti"></div><p id="testo" aria-live="polite"></p><button class="btn" id="copia">Copia il messaggio</button></div>
 <div id="sapere">
-<div><h3>Che cosa puoi caricare</h3><ul><li>Una scheda nuova o la correzione di quella che segui</li><li>La dieta, con i pasti e le quantità</li><li>Profilo, obiettivi e attrezzatura che hai</li><li>Peso e misure che avevi segnato altrove</li><li>Anche una cosa sola: il resto resta com’è</li></ul></div>
+<div><h3>Che cosa puoi caricare</h3><ul><li>Una scheda nuova o la correzione di quella che segui</li><li>La dieta, con i pasti e le quantità</li><li>Profilo, obiettivi e attrezzatura che hai</li><li><b>I dati passati</b>, anche di anni: peso, circonferenze, pasti, vecchie schede, pressione, temperatura, esami del sangue, liquidi e creatina. Entrano nei grafici con la loro data</li><li>Anche una cosa sola: il resto resta com’è</li></ul></div>
 <div><h3>Se qualcosa non va</h3><ul><li><b>C’è un errore nel file?</b> Gymko non carica nulla. Copi l’elenco degli errori, lo dai all’AI e lei corregge.</li><li><b>Hai cambiato idea?</b> Torni a com’era prima da Impostazioni › Avanzate.</li><li><b>Avevi già una scheda?</b> Se ne inizi una nuova, quella vecchia va nello storico con i tuoi carichi.</li></ul></div>
 </div>
 <p class="fine">Un’AI può sbagliare: leggi sempre che cosa ti propone. Se hai dolori, patologie o prendi farmaci, parlane prima con un medico. Se scegli di includere i tuoi dati, li vede anche l’AI a cui dai il file.</p>
@@ -232,7 +232,7 @@ footer .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;font-s
 <script>
 {
 /* ===== DA COMPILARE ALLA PUBBLICAZIONE ===== */
-const VER='V5.15', /* versione scritta nei pulsanti */
+const VER='V5.16', /* versione scritta nei pulsanti */
 LINK={android:'Gymko.apk',web:'app/'}; /* APK e versione iPhone stanno accanto a questa pagina, nell'archivio pubblico gymko-app */
 
 const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -335,6 +335,7 @@ tmp.innerHTML=TP.map(t=>'<button aria-pressed="false">'+t[0]+'</button>').join('
 
 /* ===== MESSAGGI PRONTI PER L'AI ===== */
 const MSG=[['Quella che ho già','Leggi il file allegato: sono le istruzioni dell’app Gymko. Metti in un file da caricare nell’app la scheda e la dieta che abbiamo creato insieme, senza cambiare nulla. Se ti manca qualcosa, chiedimelo prima.'],
+['I miei dati passati','Leggi il file allegato: sono le istruzioni dell’app Gymko. Ti do anche i miei dati passati (peso, misure e altro). Mettili tutti in un file da caricare nell’app, ognuno con la sua data, senza riassumere e senza inventare quelli che mancano. Non cambiare scheda e dieta. Se una data o un’unità non è chiara, chiedimelo prima.'],
 ['Una correzione','Leggi il file allegato: ci sono le istruzioni dell’app Gymko e i miei dati attuali. Tieni la mia scheda com’è, ma cambia la panca piana con un esercizio che posso fare con i manubri. Dammi il file da caricare nell’app solo con questa correzione.']];
 $('#sc').innerHTML=MSG.map(m=>'<button aria-pressed="false">'+m[0]+'</button>').join('');
 const cp=$('#copia'),scr=i=>{$('#testo').textContent=MSG[i][1];cp.textContent='Copia il messaggio';[...$('#sc').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
