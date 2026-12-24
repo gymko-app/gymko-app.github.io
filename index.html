@@ -194,8 +194,20 @@ ol li::before{content:counter(s);width:32px;height:32px;border-radius:16px;backg
 <li><b>Backup automatico.</b> Lo salvi tu in File o iCloud Drive: se togli l’icona dalla Home, i dati spariscono.</li></ul></details>
 </div></section>
 
-<style>footer{color:var(--mu);text-align:center;padding:34px 20px}footer p{margin-inline:auto}</style>
-<footer><p>Designed by Davide Baccichetto</p></footer>
+<style>footer{color:var(--mu);text-align:center;padding:34px 20px}footer p{margin-inline:auto}
+footer .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;font-size:15px;margin-bottom:10px}footer .leg a,footer .leg button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#cookie{position:fixed;z-index:9;left:max(12px,calc(50vw - 560px));bottom:calc(12px + env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));background:var(--sf);color:var(--tx);border:1px solid var(--ol);border-radius:26px;padding:18px 20px 20px;box-shadow:0 10px 34px rgb(31 30 29/.2)}#cookie[hidden]{display:none}
+#cookie h2{font-size:23px;line-height:1.2;padding-right:40px}#cookie p{font-size:15px;line-height:1.45;color:var(--mu);margin:8px 0 14px}#cookie p a{color:inherit}
+#cookie .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}#cookie .x svg{width:14px}
+#cookie .due{display:grid;grid-template-columns:1fr 1fr;gap:10px}#cookie .due .btn{min-height:48px;padding:0 12px;font-size:16px;background:var(--prc);color:var(--onprc)}
+</style>
+<footer><div class="leg"><a href="privacy.html">Privacy e cookie</a><button id="scelta">Cambia la scelta sui cookie</button></div><p>Designed by Davide Baccichetto</p></footer>
+<section id="cookie" aria-labelledby="ckt" tabindex="-1" hidden>
+<h2 id="ckt">Posso contare la tua visita?</h2>
+<p>Se accetti, Google Analytics usa dei cookie per contare le visite e i tocchi sui pulsanti. Se rifiuti, il sito funziona allo stesso modo. <a href="privacy.html">Privacy e cookie</a></p>
+<div class="due"><button class="btn" data-ck="no">Rifiuta</button><button class="btn" data-ck="si">Accetta</button></div>
+<button class="x" data-ck="no" aria-label="Chiudi senza accettare"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+</section>
 
 <script>
 {
@@ -310,6 +322,25 @@ const ink=$('#inko'),lift=()=>{ink.classList.remove('up');void ink.offsetWidth;i
 document.querySelectorAll('[data-dl]').forEach(a=>{const u=LINK[a.dataset.dl],n=a.textContent;a.insertAdjacentHTML('beforeend','<small>'+VER+'</small>');if(u){a.href=u;if(/\.apk$/.test(u))a.download=''}else a.addEventListener('click',()=>{$('#msg').textContent='Anteprima: il pulsante «'+n+'» si attiva quando il sito viene pubblicato.'})});
 /* il numero di versione si legge da versione.txt, aggiornato insieme all'app */
 fetch('versione.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+(\.\d+)+$/.test(t))document.querySelectorAll('[data-dl] small').forEach(e=>e.textContent='V'+t)}).catch(()=>{});
+
+/* ===== STATISTICHE: Google Analytics parte solo dopo «Accetta» =====
+   Prima della scelta, e dopo «Rifiuta» o la X, a Google non arriva nulla. La scelta vale 6 mesi.
+   La chiave non comincia con meso4_: quelle sono dell'app iPhone, che sta sullo stesso indirizzo. */
+const GA='G-6R1WB9BB07',CK='gymko_sito_cookie',SEI=182*864e5,box=$('#cookie'),off='ga-disable-'+GA;let on=false;
+const letta=()=>{try{const o=JSON.parse(localStorage.getItem(CK));return o&&Date.now()-o.t<SEI?o.v:''}catch(e){return ''}};
+window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
+const parti=()=>{window[off]=false;if(on)return;on=true;
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());
+gtag('config',GA,{cookie_domain:'none',cookie_expires:SEI/1000,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(s)};
+const ferma=()=>{window[off]=true;document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(/^_ga/.test(n))document.cookie=n+'=;path=/;max-age=0'})};
+const conta=n=>{if(on&&!window[off])gtag('event',n)};
+const mostra=v=>{box.hidden=!v;document.body.style.paddingBottom=v?box.offsetHeight+24+'px':''};
+box.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const v=b.dataset.ck;try{localStorage.setItem(CK,JSON.stringify({v,t:Date.now()}))}catch(e){}v==='si'?parti():ferma();mostra(false)});
+$('#scelta').onclick=()=>{mostra(true);box.focus()};
+document.querySelectorAll('[data-dl]').forEach(a=>a.addEventListener('click',()=>conta(a.dataset.dl==='android'?'scarica_android':'apri_web_iphone')));
+gui.addEventListener('toggle',()=>{if(gui.open)conta('leggi_guida')});cp.addEventListener('click',()=>conta('copia_messaggio'));
+if(letta()==='si')parti();if(!letta()||location.hash==='#cookie')mostra(true);
 }
 </script>
 </body>
