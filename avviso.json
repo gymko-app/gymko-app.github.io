@@ -1,8 +1,9 @@
 {
- "versione": "5.13",
- "titolo": "Consiglia pasto è più preciso e più semplice da capire.",
+ "versione": "5.14",
+ "titolo": "Consiglia pasto impara da quello che mangi.",
  "novita": [
-  "Ti chiede dove recuperare ciò che manca, o da dove togliere ciò che hai sforato, con i disegni della tua giornata.",
+  "Più pasti segni, più ti propone gli alimenti che scegli di solito, pasto per pasto.",
+  "In «Che cosa ha imparato» vedi i tuoi alimenti e abbinamenti più frequenti.",
   "Conta anche i macro: se a colazione mancano carboidrati, può metterli nel pranzo.",
   "Prepara uno o più pasti, separati o in un piatto solo."
  ]
