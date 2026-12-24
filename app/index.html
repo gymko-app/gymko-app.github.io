@@ -93,6 +93,7 @@ textarea{resize:vertical;min-height:72px;line-height:1.45}
 .sgsb{font-size:13px;font-weight:600;color:var(--pr);min-height:40px;padding:0 2px}.sgday{margin:14px 2px 12px}.sgday .l{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.sgday .l b{white-space:nowrap}.sgday .t{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--sf3);margin:6px 0 4px}.sgday small{font-size:12.5px;color:var(--mu)}
 .sgln{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:14px;padding:12px 2px 2px;border-top:1px solid var(--ol);min-height:52px}.sgln>svg:first-child{color:var(--pr)}.sgln span{flex:1}.sgln b{display:block;font-size:14px;font-weight:600}.sgln small{display:block;font-size:12.5px;color:var(--mu);line-height:1.4}.sglh{display:flex;align-items:center;gap:10px;margin:16px 0 6px}.sglh b{font-size:15px;font-weight:600}.sglh .mill{color:var(--pr)}
 .sglc{display:block}.sglc>b{margin-bottom:4px;color:var(--mu);font-size:13px}.sglc.on>b{color:var(--pr)}.sglc div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0}.sglc div span{font-size:15px;font-weight:500}.sglc div small{text-align:right}.sgar{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mu);font-size:13px;margin:4px 0 10px}.sgar svg{color:var(--pr)}
+@media(max-height:720px){.sgpn{margin-bottom:12px}.sgpn .sglc{padding:7px 12px;margin-bottom:4px}.sgpn .sglc div{padding:2px 0}.sgpn .sgar{margin:0 0 4px}}
 .sgfa{display:flex;gap:14px;align-items:flex-start;padding:9px 0}.sgfa i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--prc);color:var(--onprc);display:grid;place-items:center}.sgfa b{display:block;font-size:15px;font-weight:600;line-height:1.3}.sgfa small{display:block;font-size:13.5px;color:var(--mu);line-height:1.4;margin-top:2px}
 @media (prefers-reduced-motion:no-preference){.sglc.on div{animation:sgup .7s cubic-bezier(.2,.8,.2,1) backwards}.sglc.on div:nth-of-type(1){animation-delay:1.3s}.sglc.on div:nth-of-type(2){animation-delay:1s}.sglc.on div:nth-of-type(3){animation-delay:.7s}@keyframes sgup{from{opacity:0;transform:translateY(26px)}}.sgar svg{animation:ofl2 1.8s ease-in-out infinite}@keyframes ofl2{50%{transform:translateY(4px)}}}
 .sgpn{width:100%;text-align:left;margin:0 0 22px;pointer-events:none}.sgpn .sgo{margin-bottom:8px}.sgpn .sgp{padding:6px 16px}
@@ -684,7 +685,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='5.14',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='5.15',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -3746,12 +3747,14 @@ function sugLearnHTML(){var L=sugLearned(),nm=function(k){return esc(foodName(k)
   if(L.p.length)h+='<div class="sglh"><b>Li metti spesso insieme</b></div>'+L.p.map(function(q){return '<div class="wl" style="padding:7px 0"><span>'+nm(q[0])+' + '+nm(q[1])+'</span><span class="r">'+q[2]+'×</span></div>'}).join('');
   if(L.n&&!L.m.length)h+='<p class="nt">Nessun alimento si ripete ancora: serve qualche giorno in più.</p>';
   return h+'<p class="nt" style="margin-top:14px">Il conteggio resta sul telefono. In Impostazioni › Dieta e liquidi decidi quanto contano le tue scelte rispetto agli altri criteri.</p><div class="row"><button class="btn" data-a="sghow2">Come impara</button><button class="btn pri" data-a="mclose">Chiudi</button></div></div>'}
+/* esempio prima e dopo: presentazione iniziale e pannelli di Dieta */
+function sgBefore(){function prop(t,L,on){return '<div class="sgo sglc'+(on?' on':'')+'"><b>'+t+'</b>'+L.map(function(x){return '<div><span>'+x[0]+'</span><small>'+x[1]+'</small></div>'}).join('')+'</div>'}
+  return prop('Il primo giorno',[['Petto di pollo','dalla tua dieta'],['Riso','alimento comune'],['Zucchine','alimento comune']])+'<div class="sgar">'+ic('dn',24)+'<span>segni quello che mangi</span></div>'+prop('Dopo qualche settimana',[['Salmone','scelto 6 volte a pranzo'],['Patate','spesso insieme al salmone'],['Rucola','scelta 5 volte a pranzo']],1)}
 /* pannelli a tutto schermo: alla prima apertura di Dieta e da «Come funziona»; giornata d'esempio con 200 kcal in meno a colazione */
 function dietTour(only){var M=[['Cola',480],['Pran',700],['Spun',270],['Cena',750]],C=function(q){return sgDay(M.map(function(m,i){return {n:m[0],t:m[1],e:i?0:280,q:i?q[i-1]:0,s:i?(i===1?'p':'l'):'e'}}),960)};
   function b(t,x,svg,on){return '<div class="sgo'+(on?' on':'')+'"><span><b>'+t+'</b><small>'+x+'</small></span>'+svg+'</div>'}
   function tile(k,n,x,on){return '<button class="'+(on?'on':'')+'" tabindex="-1"><i>'+(on?ic('chk',15):'')+'</i><span><b>'+n+'</b><small>'+x+'</small></span>'+mealIll(k,44)+'</button>'}
   function food(a,g,x){return '<div class="sgi"><span><b>'+a+'</b><small>'+x+'</small></span><span class="sgq">'+g+'</span><span class="sgsb">Cambia</span></div>'}
-  function prop(t,L,on){return '<div class="sgo sglc'+(on?' on':'')+'"><b>'+t+'</b>'+L.map(function(x){return '<div><span>'+x[0]+'</span><small>'+x[1]+'</small></div>'}).join('')+'</div>'}
   function fact(i,t,x){return '<div class="sgfa"><i>'+ic(i,20)+'</i><span><b>'+t+'</b><small>'+x+'</small></span></div>'}
   var PG=[
    {f:OIL.sug,t:'Che cosa mangio? Te lo dico io',d:'In fondo alla giornata trovi Consiglia pasto. Guarda quanto ti manca oggi e propone alimenti e grammi per arrivare alla tua dieta.'},
@@ -3759,7 +3762,7 @@ function dietTour(only){var M=[['Cola',480],['Pran',700],['Spun',270],['Cena',75
    {w:1,f:function(){return b('Un piatto per ogni pasto','Una proposta per ciascuno.',sgPlates(0,['Pranzo','Cena']),1)+b('Tutto in un piatto solo','Mangi una volta sola, con le quantità unite.',sgPlates(1,['Pranzo','Spuntino']),1)},t:'Separati o tutti insieme',d:'Se scegli più pasti, decidi se tenerli divisi o unirli in un solo piatto.'},
    {w:1,f:function(){return b('Un po’ in ogni pasto','Pranzo, spuntino e cena crescono un po’.',C([781,302,837]),1)+b('Tutte qui','Il pranzo le prende tutte.',C([900,270,750]),1)+b('Non le recupero','Il pranzo resta come da dieta.',C([700,270,750]),1)},t:'Hai mangiato meno del previsto?',d:'Qui mancano 200 kcal a colazione: l’app ti chiede dove recuperarle. Se hai mangiato di più, ti chiede da dove toglierle. Se sei in linea, non chiede niente.'},
    {w:1,f:function(){return '<div class="sgp" style="margin:0">'+food('Petto di pollo','150 g','Proteine')+food('Riso','80 g','Carboidrati')+food('Olio EVO','12 g','Grassi')+'</div>'},t:'Non ti va? Cambialo',d:'«Cambia» sostituisce un solo alimento, «Proponi un altro piatto» rifà tutto. Quando ti piace, un tocco lo mette nella giornata.'},
-   {w:1,f:function(){return prop('Il primo giorno',[['Petto di pollo','dalla tua dieta'],['Riso','alimento comune'],['Zucchine','alimento comune']])+'<div class="sgar">'+ic('dn',24)+'<span>segni quello che mangi</span></div>'+prop('Dopo qualche settimana',[['Salmone','scelto 6 volte a pranzo'],['Patate','spesso insieme al salmone'],['Rucola','scelta 5 volte a pranzo']],1)},t:'Impara da quello che mangi',d:'Più pasti segni, più le proposte ti somigliano. Kcal e macro restano quelli della tua dieta: cambiano gli alimenti con cui ci arrivi.'},
+   {w:1,f:sgBefore,t:'Impara da quello che mangi',d:'Più pasti segni, più le proposte ti somigliano. Kcal e macro restano quelli della tua dieta: cambiano gli alimenti con cui ci arrivi.'},
    {w:1,f:function(){return fact('chk','Che cosa scegli, pasto per pasto','Conta gli alimenti degli ultimi 60 giorni. Quello che mangi a colazione pesa soprattutto a colazione.')+fact('add','Che cosa metti insieme','Se unisci spesso due alimenti, li ripropone in coppia. I pasti recenti contano di più.')+fact('del','Che cosa togli','Un alimento tolto con «Cambia» resta fuori finché non lo rimetti.')+fact('gear','Quanto conta, lo decidi tu','In Impostazioni › Dieta e liquidi ordini i criteri.')+fact('save','Resta sul tuo telefono','È un conteggio dei tuoi pasti: non esce niente.')},t:'Come fa',d:'Per farlo funzionare basta segnare i pasti. Che cosa ha imparato lo vedi in Consiglia pasto.'}];
   onbOpen(false,only?PG.slice(-2):PG)}
 window.__sugp=function(){return SUGP};
@@ -6380,7 +6383,8 @@ var ONBP=[
  {f:function(){return exFig('DL','b','gl',{anim:!RM(),ghost:RM(),sec:['fe','lo','tz']})},t:'Allenamento, dieta e corpo in un posto solo',d:'Tutto resta sul tuo telefono: nessun account, nessuna pubblicità. Io sono Inko: ti mostro in un minuto che cosa puoi fare.'},
  {f:function(){return exFig('SQ','b','qu',{anim:!RM(),ghost:RM(),sec:['gl','fe']})},t:'Le schede sanno che cosa hai fatto',d:'Segni carico e ripetizioni, l’app ricorda la volta prima, ti dice quando salire e fa partire il recupero. In ogni esercizio Inko ti fa vedere il movimento e i muscoli che lavorano.'},
  {f:OIL.diet,t:'Pasti pesati, senza conti a mano',d:'Scegli un’opzione del menu o componi il tuo pasto: calorie, proteine, carboidrati, grassi e fibre si calcolano dagli ingredienti. Ci sono anche liquidi e creatina.'},
- {f:OIL.sug,t:'Non sai cosa mangiare? Consiglia pasto',d:'L’app guarda quanto ti manca e propone alimenti e grammi per arrivare alla quota. Puoi filtrare per gusto, tempo e dieta; se un alimento non ti va, lo cambi. E impara dai pasti che segni: più lo usi, più ti propone quello che mangi di solito.'},
+ {f:OIL.sug,t:'Non sai cosa mangiare? Consiglia pasto',d:'L’app guarda quanto ti manca e propone alimenti e grammi per arrivare alla quota. Puoi filtrare per gusto, tempo e dieta; se un alimento non ti va, lo cambi.'},
+ {w:1,f:function(){return sgBefore()},t:'E impara da quello che mangi',d:'Più pasti segni, più le proposte ti somigliano: l’app conta che cosa scegli a ogni pasto e che cosa metti insieme. Il conteggio resta sul tuo telefono.'},
  {f:OIL.body,t:'Peso, sonno, cuore e misure',d:'Con Health Connect arrivano i dati dell’orologio. L’app li mostra spiegando da dove vengono e come leggerli: conta la media, non il singolo giorno.'},
  {f:OIL.ai,t:'Si aggiorna con un file',d:'Esporti le istruzioni, le dai all’AI che preferisci e carichi la risposta: una nuova scheda, la dieta o anche una sola correzione. L’app controlla tutto prima di cambiare qualcosa e tiene lo storico.'}];
 function onbDraw(){
@@ -6624,7 +6628,7 @@ function webPanels(){
   P.push({t:'Che cosa non c’è: telefono',d:'E nemmeno queste funzioni:',h:function(){return webNo(1)}});
   P.push({f:OIL.bak,t:'Salva un backup ogni tanto',d:'I dati stanno solo qui: se togli l’icona dalla Home o cancelli i dati di Safari, spariscono. In Impostazioni › Backup scegli «Salva su File», meglio in iCloud Drive. Se passano più di 14 giorni te lo ricordo in Home.'});
   return P}
-ONBP[4]={f:OIL.body,t:'Peso, misure ed esami',d:'Segni peso, circonferenze, pressione, temperatura ed esami del sangue: l’app fa le medie e i grafici e ti dice come leggerli. Conta la media, non il singolo giorno.'};
+ONBP[5]={f:OIL.body,t:'Peso, misure ed esami',d:'Segni peso, circonferenze, pressione, temperatura ed esami del sangue: l’app fa le medie e i grafici e ti dice come leggerli. Conta la media, non il singolo giorno.'};
 ONBP=webPanels().concat(ONBP);
 /* ---- impostazioni ---- */
 function webHTML(){
