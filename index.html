@@ -152,6 +152,25 @@ a{color:var(--pr);text-underline-offset:3px}
 </div></section>
 
 <style>
+#impara .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+#impara p{margin:12px 0 0}#tempo{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}#tempo button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ol);background:var(--sf);color:var(--tx);font:600 15px/1 var(--sans,inherit);font-family:inherit;cursor:pointer}#tempo button[aria-pressed=true]{background:var(--prc);border-color:var(--pr);color:var(--onprc)}
+#prop{background:var(--sf);border:1px solid var(--ol);border-radius:30px;padding:clamp(22px,3vw,34px)}#prop h3{font-size:24px}#prop .q{color:var(--mu);font-size:15px;margin:4px 0 12px}#prop ul{list-style:none;margin:0;padding:0}#prop li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid var(--ol)}#prop li b{font-weight:600}#prop li span{color:var(--mu);font-size:15px;text-align:right}#prop li.mio span{color:var(--pr);font-weight:600}#prop .n{color:var(--mu);font-size:14px;margin:14px 0 0}
+#come{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px clamp(18px,3vw,36px)}#come li{border-top:1px solid var(--ol);padding-top:16px}#come b{display:block;font:400 21px/1.25 var(--serif);margin-bottom:6px}#come span{color:var(--mu)}
+@media(max-width:900px){#come{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){#impara .in{grid-template-columns:minmax(0,1fr)}#come{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){#prop li{animation:pli .55s cubic-bezier(.2,.8,.2,1) backwards}#prop li:nth-child(2){animation-delay:.09s}#prop li:nth-child(3){animation-delay:.18s}#prop li:nth-child(4){animation-delay:.27s}@keyframes pli{from{opacity:0;transform:translateY(16px)}}}
+</style>
+<section id="impara" class="band"><div class="in">
+<div><h2>Consiglia pasto impara da te</h2><p>Non sai cosa mangiare? Gymko guarda quanto ti manca e propone alimenti e grammi. E più pasti segni, più le proposte ti somigliano.</p><p>Kcal e macro restano quelli della tua dieta: cambiano gli alimenti con cui ci arrivi. Guarda che cosa succede col tempo.</p><div id="tempo" role="group" aria-label="Da quanto usi Gymko"></div></div>
+<div id="prop" aria-live="polite"></div>
+<ul id="come">
+<li><b>Pasto per pasto</b><span>Conta gli alimenti che hai scelto negli ultimi 60 giorni. Quello che mangi a colazione pesa soprattutto a colazione.</span></li>
+<li><b>Anche gli abbinamenti</b><span>Se metti spesso insieme due alimenti, li ripropone in coppia. I pasti recenti contano di più.</span></li>
+<li><b>Decidi tu quanto conta</b><span>Nelle impostazioni metti in ordine i criteri: precisione, le tue scelte, qualità e altri. E se un alimento non ti va, lo cambi.</span></li>
+<li><b>Resta sul tuo telefono</b><span>È un conteggio dei tuoi pasti, fatto dall’app. Non viene inviato niente, e puoi vedere che cosa ha imparato.</span></li>
+</ul>
+</div></section>
+
+<style>
 #dentro ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,64px)}
 #dentro li{border-top:1px solid var(--ol);padding:18px 0 22px}#dentro b{display:block;font:400 24px/1.2 var(--serif);margin-bottom:6px}#dentro span{color:var(--mu)}
 @media(max-width:680px){#dentro ul{grid-template-columns:minmax(0,1fr)}}
@@ -160,7 +179,7 @@ a{color:var(--pr);text-underline-offset:3px}
 <ul>
 <li><b>Schede che si ricordano</b><span>Carichi, ripetizioni e timer di recupero, con la volta prima sempre sotto gli occhi.</span></li>
 <li><b>Circa 13.700 alimenti senza rete</b><span>Più la ricerca online e il lettore di codici a barre per i prodotti confezionati.</span></li>
-<li><b>Consiglia pasto</b><span>Propone alimenti e grammi per arrivare alla quota che ti manca.</span></li>
+<li><b>Consiglia pasto</b><span>Propone alimenti e grammi per arrivare alla quota che ti manca, e impara dai pasti che segni. <a href="#impara">Guarda come.</a></span></li>
 <li><b>Liquidi e creatina</b><span>Segni quanto bevi e se l’hai presa, senza aprire un’altra app.</span></li>
 <li><b>Grafici da leggere col dito</b><span>Peso, misure, forza e dati di salute, dalla settimana a tutto lo storico.</span></li>
 <li><b>Una nuova scheda da un file</b><span>La prepari con l’AI che preferisci. <a href="#carica">Guarda come si fa.</a></span></li>
@@ -212,7 +231,7 @@ footer .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;font-s
 <script>
 {
 /* ===== DA COMPILARE ALLA PUBBLICAZIONE ===== */
-const VER='V5.13', /* versione scritta nei pulsanti */
+const VER='V5.14', /* versione scritta nei pulsanti */
 LINK={android:'Gymko.apk',web:'app/'}; /* APK e versione iPhone stanno accanto a questa pagina, nell'archivio pubblico gymko-app */
 
 const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -285,7 +304,7 @@ const PAN=[
 [()=>exFig('DL','b','gl',['fe','lo','tz'],!RM),'Allenamento, dieta e corpo in un posto solo','Tutto resta sul tuo telefono: nessun account, nessuna pubblicità. Io sono Inko: ti mostro in un minuto che cosa puoi fare.'],
 [()=>exFig('SQ','b','qu',['gl','fe'],!RM),'Le schede sanno che cosa hai fatto','Segni carico e ripetizioni, l’app ricorda la volta prima, ti dice quando salire e fa partire il recupero. In ogni esercizio Inko ti fa vedere il movimento e i muscoli che lavorano.'],
 [OIL.diet,'Pasti pesati, senza conti a mano','Scegli un’opzione del menu o componi il tuo pasto: calorie, proteine, carboidrati, grassi e fibre si calcolano dagli ingredienti. Ci sono anche liquidi e creatina.'],
-[OIL.sug,'Non sai cosa mangiare? Consiglia pasto','L’app guarda quanto ti manca e propone alimenti e grammi per arrivare alla quota. Puoi filtrare per gusto, tempo e dieta; se un alimento non ti va, lo escludi e arriva un’altra proposta.'],
+[OIL.sug,'Non sai cosa mangiare? Consiglia pasto','L’app guarda quanto ti manca e propone alimenti e grammi per arrivare alla quota. Puoi filtrare per gusto, tempo e dieta; se un alimento non ti va, lo cambi. E impara dai pasti che segni. <a href="#impara">Guarda come.</a>'],
 [OIL.body,'Peso, sonno, cuore e misure','Con Health Connect, su Android, arrivano i dati dell’orologio. L’app li mostra spiegando da dove vengono e come leggerli: conta la media, non il singolo giorno.'],
 [OIL.ai,'Si aggiorna con un file','Esporti le istruzioni, le dai all’AI che preferisci e carichi la risposta: una nuova scheda, la dieta o anche una sola correzione. L’app controlla tutto prima di cambiare qualcosa e tiene lo storico. <a href="#carica">Guarda come si fa.</a>']];
 const pan=$('#pan');pan.innerHTML=PAN.map(p=>'<article><div class="oil">'+p[0]()+'</div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></article>').join('');
@@ -302,6 +321,13 @@ const EX=[['Trazioni','PD','c','do',['bi','av']],['Squat','SQ','b','qu',['gl','f
 $('#ch').innerHTML=EX.map((e,i)=>'<button id="ex'+i+'" aria-pressed="false">'+e[0]+'</button>').join('');
 const show=i=>{const e=EX[i];$('#fig').innerHTML=exFig(e[1],e[2],e[3],e[4],!RM);$('#mus').innerHTML='<span><i></i>'+MN[e[3]]+'</span><span><i></i>'+e[4].map(m=>MN[m]).join(', ')+'</span>';[...$('#ch').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 [...$('#ch').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
+
+/* ===== CONSIGLIA PASTO: ESEMPIO NEL TEMPO ===== */
+const TP=[['Primo giorno','Non ti conosce ancora: parte dalla tua dieta e da alimenti comuni.',[['Petto di pollo','dalla tua dieta'],['Riso','alimento comune'],['Olio EVO','alimento comune'],['Zucchine','alimento comune']]],
+['Dopo una settimana','Comincia a riconoscere quello che scegli a pranzo.',[['Salmone','scelto 2 volte a pranzo',1],['Riso','dalla tua dieta'],['Olio EVO','alimento comune'],['Rucola','scelta 2 volte a pranzo',1]]],
+['Dopo un mese','Propone i tuoi alimenti, nelle combinazioni che usi.',[['Salmone','scelto 6 volte a pranzo',1],['Patate','spesso insieme al salmone',1],['Olio EVO','scelto 9 volte a pranzo',1],['Rucola','scelta 5 volte a pranzo',1]]]];
+const tmp=$('#tempo'),tem=i=>{const t=TP[i];$('#prop').innerHTML='<h3>Proposta per il pranzo</h3><p class="q">'+t[1]+'</p><ul>'+t[2].map(x=>'<li'+(x[2]?' class="mio"':'')+'><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')+'</ul><p class="n">Esempio.</p>';[...tmp.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+tmp.innerHTML=TP.map(t=>'<button aria-pressed="false">'+t[0]+'</button>').join('');[...tmp.children].forEach((b,i)=>b.onclick=()=>tem(i));tem(0);
 
 /* ===== MESSAGGI PRONTI PER L'AI ===== */
 const MSG=[['Quella che ho già','Leggi il file allegato: sono le istruzioni dell’app Gymko. Metti in un file da caricare nell’app la scheda e la dieta che abbiamo creato insieme, senza cambiare nulla. Se ti manca qualcosa, chiedimelo prima.'],
