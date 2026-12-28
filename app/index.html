@@ -686,7 +686,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='5.16',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='5.17',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -6408,7 +6408,11 @@ var OIL={
    +[62,44,74].map(function(h,i){var x=164+i*23;return '<rect class="of" x="'+x+'" y="'+(146-h)+'" width="15" height="'+h+'" rx="3"/><rect class="oh ogr" style="animation-delay:'+(.9+i*.18)+'s" x="'+x+'" y="38" width="15" height="'+(108-h)+'" rx="3"/>'}).join('')
    +'<path class="o2" d="M156 146h76"/><path class="ol" stroke-dasharray="4 4" d="M156 32h76"/></svg>'},
  body:function(){return '<svg viewBox="0 0 240 170"><path class="of" d="M20 128q24-6 40-22t34-10 34-18 36-8 36-20 22-6v84H20z" stroke="none" opacity=".7"/><path class="ol odr" pathLength="1" d="M20 128q24-6 40-22t34-10 34-18 36-8 36-20 22-6"/><g class="opl"><path class="oh" d="M70 62c-16-12-24-20-24-30a13 13 0 0 1 24-7 13 13 0 0 1 24 7c0 10-8 18-24 30z"/><path class="ol" style="stroke:var(--sf)" d="M52 36h9l4-9 6 17 4-8h12"/></g><g class="ofl"><path class="of" d="M168 14a26 26 0 1 0 22 40 22 22 0 0 1-22-40z"/><path class="o2" d="M204 18h10l-10 11h10M190 8h6l-6 7h6"/></g></svg>'},
- ai:function(){return '<svg viewBox="0 0 240 170"><g class="ofl"><path class="of" d="M34 26h50l18 18v84H34z"/><path class="ol" d="M84 26v18h18"/><path class="o2" d="M46 60h40M46 74h44M46 88h30M46 102h38"/></g><path class="ol odr" pathLength="1" d="M112 82q18-18 36 0"/><path class="ol" d="M141 72l8 11-13 3"/><g><rect class="of" x="158" y="24" width="56" height="106" rx="11"/><path class="oh opl" d="M186 56l5 13 14 2-11 9 4 14-12-8-12 8 4-14-11-9 14-2z"/><path class="o2" d="M172 112h28"/></g></svg>'}};
+ ai:function(){return '<svg viewBox="0 0 240 170"><g class="ofl"><path class="of" d="M34 26h50l18 18v84H34z"/><path class="ol" d="M84 26v18h18"/><path class="o2" d="M46 60h40M46 74h44M46 88h30M46 102h38"/></g><path class="ol odr" pathLength="1" d="M112 82q18-18 36 0"/><path class="ol" d="M141 72l8 11-13 3"/><g><rect class="of" x="158" y="24" width="56" height="106" rx="11"/><path class="oh opl" d="M186 56l5 13 14 2-11 9 4 14-12-8-12 8 4-14-11-9 14-2z"/><path class="o2" d="M172 112h28"/></g></svg>'},
+ /* la casella in fondo alle Impostazioni: ingranaggio, voci, riquadro con il testo e il pulsante */
+ req:function(){return '<svg viewBox="0 0 240 170"><rect class="of" x="66" y="6" width="108" height="158" rx="15"/><text x="78" y="27" style="font:400 11px var(--serif);fill:var(--tx)">Impostazioni</text><g transform="translate(158 23)"><circle class="ol" r="4.500"/><path class="ol" d="M0-7.500v2M0 5.500v2M-7.500 0h2M5.500 0h2M-5.300-5.300l1.400 1.400M3.900 3.900l1.400 1.400M-5.300 5.300l1.400-1.400M3.900-3.900l1.400-1.400"/></g><path class="o2" d="M80 42h52M80 54h66"/>'
+  +'<g class="ofl"><rect x="48" y="66" width="144" height="82" rx="12" style="fill:var(--sf);stroke:var(--pr);stroke-width:2.500"/><text x="60" y="84" style="font:400 12.500px var(--serif);fill:var(--tx)">Manca qualcosa?</text><rect class="of" x="60" y="92" width="120" height="26" rx="6"/><path class="ol odr" pathLength="1" d="M68 101h72M68 110h40"/><rect class="oh" x="60" y="125" width="120" height="14" rx="7"/><path class="ol" style="stroke:var(--sf)" d="M102 132h36"/></g>'
+  +'<g class="opl"><path class="of" d="M196 78l12 12-30 30-15 4 4-15z"/><path class="ol" d="M189 85l12 12"/></g></svg>'}};
 var ONBP=[
  {f:function(){return exFig('DL','b','gl',{anim:!RM(),ghost:RM(),sec:['fe','lo','tz']})},t:'Allenamento, dieta e corpo in un posto solo',d:'Tutto resta sul tuo telefono: nessun account, nessuna pubblicità. Io sono Inko: ti mostro in un minuto che cosa puoi fare.'},
  {f:function(){return exFig('SQ','b','qu',{anim:!RM(),ghost:RM(),sec:['gl','fe']})},t:'Le schede sanno che cosa hai fatto',d:'Segni carico e ripetizioni, l’app ricorda la volta prima, ti dice quando salire e fa partire il recupero. In ogni esercizio Inko ti fa vedere il movimento e i muscoli che lavorano.'},
@@ -6416,7 +6420,8 @@ var ONBP=[
  {f:OIL.sug,t:'Non sai cosa mangiare? Consiglia pasto',d:'L’app guarda quanto ti manca e propone alimenti e grammi per arrivare alla quota. Puoi filtrare per gusto, tempo e dieta; se un alimento non ti va, lo cambi.'},
  {w:1,f:function(){return sgBefore()},t:'E impara da quello che mangi',d:'Più pasti segni, più le proposte ti somigliano: l’app conta che cosa scegli a ogni pasto e che cosa metti insieme. Il conteggio resta sul tuo telefono.'},
  {f:OIL.body,t:'Peso, sonno, cuore e misure',d:'Con Health Connect arrivano i dati dell’orologio. L’app li mostra spiegando da dove vengono e come leggerli: conta la media, non il singolo giorno.'},
- {f:OIL.ai,t:'Si aggiorna con un file',d:'Esporti le istruzioni, le dai all’AI che preferisci e carichi la risposta: una nuova scheda, la dieta o anche una sola correzione. L’app controlla tutto prima di cambiare qualcosa e tiene lo storico.'}];
+ {f:OIL.ai,t:'Si aggiorna con un file',d:'Esporti le istruzioni, le dai all’AI che preferisci e carichi la risposta: una nuova scheda, la dieta o anche una sola correzione. L’app controlla tutto prima di cambiare qualcosa e tiene lo storico.'},
+ {f:OIL.req,t:'Manca qualcosa?',d:'Hai in mente una nuova funzione? Apri le Impostazioni e scrivila nella casella in fondo alla pagina. Si apre un’email già pronta: la controlli e la invii tu.'}];
 function onbDraw(){
   var d=document.getElementById('onb'),h='',f='';if(!d)return;
   if(ONB.st==='tour'){var p=onbP()[ONB.i],last=ONB.i===onbP().length-1;
@@ -6500,7 +6505,7 @@ document.addEventListener('input',function(ev){var t=ev.target;if(t.dataset&&t.d
 
 /* ================= CREDITI E RICHIESTE =================
    Gli indirizzi sono codificati e non compaiono nell'app; l'app di posta li mostra comunque tra i destinatari. */
-var VERD='24/12/2026',REQT='',REQTO='=02bj5CbpFWbnB0bm5Wau82atl3Z';
+var VERD='28/12/2026',REQT='',REQTO='=02bj5CbpFWbnB0bm5Wau82atl3Z';
 
 var AVU='https://gymko-app.github.io/',AVWEB=!!(window.MESO&&MESO.web);
 function verGt(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0}return false}
@@ -6517,7 +6522,7 @@ function credHTML(){return avHTML()+'<p class="nt cred">'+(TEST?'Versione di pro
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='reqt')REQT=e.target.value});
 A.reqsend=function(){var e=document.getElementById('reqt');if(e)REQT=e.value;var t=REQT.trim();if(!t){toast('Scrivi prima la richiesta');if(e)e.focus();return}
   var to='';try{to=atob(REQTO.split('').reverse().join(''))}catch(x){}
-  var su='Gymko: richiesta di funzionalità',bo=t+'\n\n—\nGymko V'+VER+(window.MESO&&MESO.web?' web':' Android');
+  var su='Gymko: richiesta di funzionalità',bo=t+'\n\n—\nGymko V'+VER+(window.MESO&&MESO.iphone?' iPhone':window.MESO&&MESO.web?' web':' Android');
   try{if(AB&&AB.mail){if(!AB.mail(to,su,bo))toast('Nessuna app di posta trovata su questo telefono');return}}catch(x){}
   location.href='mailto:'+to+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(bo.replace(/\n/g,'\r\n'))};
 
@@ -6625,7 +6630,7 @@ var WX=window.WEBX;
 /* che cosa manca: una sola fonte per presentazione e impostazioni */
 var WEBNO=[
  ['Salute e orologio',[
-  ['Collegamento ad Apple Salute','Una pagina web non può leggerla né scriverci.'],
+  ['Collegamento ad Apple Salute','È in arrivo nella versione per iPhone: gymko-app.github.io/iphone/. Per passare i dati salva qui un backup e aprilo lì.'],
   ['Sonno, battito, HRV, ossigeno, respiro, VO₂max','I dati dell’orologio non arrivano. A mano si può segnare solo il battito prima di dormire.'],
   ['Passi, calorie attive e allenamenti di altre app','Il cardio puoi segnarlo a mano nella settimana.'],
   ['Pesate dalla bilancia','Peso, misure, pressione, temperatura, esami e liquidi si inseriscono a mano.']]],
@@ -6652,7 +6657,7 @@ OIL.web=function(){return '<svg viewBox="0 0 240 170"><g class="ofl"><rect class
 OIL.bak=function(){return '<svg viewBox="0 0 240 170"><g class="ofl"><path class="of" d="M34 30h46l18 18v80H34z"/><path class="ol" d="M80 30v18h18"/><path class="o2" d="M46 64h38M46 78h40M46 92h26"/></g><path class="ol odr" pathLength="1" d="M108 82q20-18 40 0"/><path class="ol" d="M141 72l8 11-13 3"/><path class="of" d="M156 62h22l7 9h33v55h-62z"/><path class="oh" d="M156 84h62v42h-62z"/><path class="ol opl" style="stroke:var(--sf);stroke-width:3" d="M177 105l8 8 14-16"/></svg>'};
 /* i pannelli della versione web aprono la presentazione: l'installazione va fatta prima di inserire i dati */
 function webPanels(){
-  var P=[{f:OIL.web,t:'Stai usando la versione web',d:WX.stand?'È installata e si apre dalla schermata Home, anche senza rete. Fa quasi tutto quello che fa l’app Android: fra poco trovi l’elenco di ciò che manca. I dati restano su questo telefono, senza account.':'È Gymko dentro il browser, per iPhone. Fa quasi tutto quello che fa l’app Android, senza passare dall’App Store e senza account: i dati restano su questo telefono.'}];
+  var P=[{f:OIL.web,t:'Stai usando la versione web',d:WX.stand?'È installata e si apre dalla schermata Home, anche senza rete. Fa quasi tutto quello che fa l’app Android: fra poco trovi l’elenco di ciò che manca. I dati restano su questo telefono, senza account.':'È Gymko dentro il browser, su qualsiasi dispositivo e senza account: i dati restano qui. Su iPhone conviene la versione dedicata, con i promemoria della creatina.'}];
   if(!WX.stand)P.push({t:'Prima installala come app',d:'Fallo prima di inserire i dati: quello che scrivi nel browser non passa nell’app installata.',h:webSteps});
   P.push({t:'Che cosa non c’è: salute',d:'In questa versione non sono disponibili:',h:function(){return webNo(0)}});
   P.push({t:'Che cosa non c’è: telefono',d:'E nemmeno queste funzioni:',h:function(){return webNo(1)}});

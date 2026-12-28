@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gymko</title>
-<meta name="claude:search" content="Sito di presentazione di Gymko, app per allenamento e dieta. Mostra la mascotte Inko su fondo arancio, i pannelli introduttivi da scorrere, una prova animata degli esercizi e i pulsanti per la versione Android e per quella Web/iPhone, con le istruzioni di installazione.">
+<meta name="claude:search" content="Sito di presentazione di Gymko, app per allenamento e dieta. Mostra la mascotte Inko su fondo arancio, i pannelli introduttivi da scorrere, una prova animata degli esercizi e i pulsanti per la versione Android e per quelle iPhone e web, con le istruzioni di installazione.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Gymko: Allenamento e dieta, a modo tuo. Per Android e, dal browser, per iPhone.">
 <meta name="theme-color" content="#F5F4EE" media="(prefers-color-scheme:light)">
@@ -71,7 +71,7 @@ a{color:var(--pr);text-underline-offset:3px}
 <g class="k"><rect class="b" x="30.200" y="45.500" width="5.600" height="29" rx="2.400"/><rect class="b" x="72.200" y="45.500" width="5.600" height="29" rx="2.400"/><rect class="a" x="25" y="50.200" width="5.200" height="19.600" rx="2.300"/><rect class="a" x="77.800" y="50.200" width="5.200" height="19.600" rx="2.300"/></g>
 <g class="g" transform="translate(54 57.500) scale(1.900)"><path class="k a" d="M-7.400.6C-7.900-5.200-4.600-9.800 1.200-14.600.3-10.900 1.900-9.200 4.400-6.600 6.600-4.400 7.600-2.300 7.500.4 7.300 4.600 4.100 7.600 0 7.600-4.200 7.600-7.200 4.700-7.400.6z"/><ellipse class="ey" cx="-2.800" cy=".6" rx=".85" ry="1.250"/><ellipse class="ey" cx="2.800" cy=".6" rx=".85" ry="1.250"/><path class="k br" d="M-4.500-2.500L-1.500-1.600M4.500-2.500L1.500-1.600"/></g></g></svg></button>
 <div><h1>Gymko</h1><p>Allenamento e dieta, a modo tuo.</p></div></div>
-<div class="go"><a class="btn" data-dl="android" href="#scarica">Android</a><a class="btn" data-dl="web" href="#scarica">Web/iPhone</a></div>
+<div class="go"><a class="btn" data-dl="android" href="#scarica">Android</a><a class="btn" data-dl="iphone" href="#scarica">iPhone web app</a><a class="btn" data-dl="web" href="#scarica">Web app</a></div>
 </div></header>
 
 <style>
@@ -187,27 +187,30 @@ a{color:var(--pr);text-underline-offset:3px}
 </ul></div></section>
 
 <style>
-#scarica{padding-top:0}#due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+#scarica{padding-top:0}#due{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 #due article{border-radius:30px;padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--ol)}
 #due h3{font-size:clamp(32px,4vw,42px)}#due article>p{margin:10px 0 22px;color:var(--mu)}#due .btn{width:100%}
 ol{list-style:none;counter-reset:s;padding:0;margin:24px 0 0}ol li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--ol)}ol li:first-child{border:0}
 ol li::before{content:counter(s);width:32px;height:32px;border-radius:16px;background:var(--prc);color:var(--onprc);font-weight:600;display:grid;place-items:center}ol b{display:block;line-height:1.35;padding-top:4px}ol span span{color:var(--mu);font-size:15px}
 #msg{min-height:26px;margin-top:16px;font-weight:600;color:var(--pr)}
 #diff{margin-top:34px}#diff summary{cursor:pointer;font:400 24px/1.3 var(--serif);min-height:44px;color:var(--pr)}#diff ul{margin:12px 0 0;padding-left:20px;color:var(--mu);columns:2 300px;column-gap:48px}#diff li{break-inside:avoid;margin-bottom:10px}#diff li b{color:var(--tx);font-weight:600}
-@media(max-width:760px){#due{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){#due{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="scarica" class="band"><div class="in"><h2>Scegli la tua versione</h2>
 <div id="due">
 <article><h3>Android</h3><p>L’app completa, con Health Connect e i widget nella schermata Home.</p><a class="btn" data-dl="android" href="#scarica">Android</a>
 <ol><li><span><b>Scarica il file</b><span>È un file .apk: Gymko non è sul Play Store.</span></span></li><li><span><b>Aprilo</b><span>Se Android lo chiede, consenti l’installazione da quel browser. Potrebbe comparire un avviso, perché l’app arriva da fuori dallo store.</span></span></li><li><span><b>Apri Gymko</b><span>Parte vuota: <a href="#carica">carica scheda e dieta in tre passaggi</a>, o compila tutto a mano.</span></span></li></ol></article>
-<article><h3>Web/iPhone</h3><p>Si apre nel browser e si aggiunge alla schermata Home. Poi funziona anche senza rete.</p><a class="btn" data-dl="web" href="#scarica">Web/iPhone</a>
-<ol><li><span><b>Apri il link con Safari</b><span>Se arrivi da WhatsApp o Instagram, scegli prima «Apri in Safari».</span></span></li><li><span><b>Tocca Condividi, poi Aggiungi alla schermata Home</b><span>Se vedi «Apri come app web», lascialo attivo.</span></span></li><li><span><b>Apri Gymko dalla Home</b><span>Fallo prima di inserire i dati: quelli scritti nel browser non passano nell’app installata. Poi <a href="#carica">carica scheda e dieta</a>.</span></span></li></ol></article>
+<article><h3>iPhone web app</h3><p>Si installa dal browser, funziona senza rete e ha i promemoria della creatina. Il collegamento ad Apple Salute è in arrivo.</p><a class="btn" data-dl="iphone" href="#scarica">iPhone web app</a>
+<ol><li><span><b>Apri il link con Safari</b><span>Se arrivi da WhatsApp o Instagram, scegli prima «Apri in Safari».</span></span></li><li><span><b>Tocca Condividi, poi Aggiungi alla schermata Home</b><span>Se vedi «Apri come app web», lascialo attivo.</span></span></li><li><span><b>Apri Gymko dalla Home</b><span>Fallo prima di inserire i dati. Poi <a href="#carica">carica scheda e dieta</a>.</span></span></li></ol></article>
+<article><h3>Web app</h3><p>Si apre in qualsiasi browser, anche sul computer, e funziona anche senza rete.</p><a class="btn" data-dl="web" href="#scarica">Web app</a>
+<ol><li><span><b>Apri il link</b><span>Non serve un account: i dati restano nel browser che usi.</span></span></li><li><span><b>Installala, se vuoi</b><span>Dal menu del browser, prima di inserire i dati.</span></span></li><li><span><b>Hai già la vecchia versione per iPhone?</b><span>È questa, e continua a funzionare. Per passare a quella nuova salva un backup qui e aprilo lì.</span></span></li></ol></article>
 </div>
 <p id="msg" role="status"></p>
-<details id="diff"><summary>Che cosa manca nella versione Web/iPhone</summary><ul>
-<li><b>Dati di Health Connect.</b> Peso, misure, pressione, temperatura, esami e liquidi si inseriscono a mano.</li>
+<details id="diff"><summary>Che cosa cambia rispetto ad Android</summary><ul>
+<li><b>Dati di salute.</b> Per ora si inseriscono a mano. Su iPhone è in arrivo il collegamento ad Apple Salute.</li>
+<li><b>Invio ad altre app.</b> Quello che segni resta in Gymko: solo Android lo scrive in Health Connect.</li>
+<li><b>Promemoria della creatina.</b> Su iPhone scegli quanti e a che ora, e li dà il Calendario. Nella web app non ci sono.</li>
 <li><b>Widget nella schermata Home.</b> C’è solo l’icona dell’app.</li>
-<li><b>Promemoria della creatina.</b> La segni aprendo l’app.</li>
 <li><b>Avviso del recupero ad app chiusa.</b> Il timer suona solo con l’app aperta.</li>
 <li><b>Vibrazione.</b> Resta il suono.</li>
 <li><b>Colori presi dal telefono.</b> L’app usa il suo arancio.</li>
@@ -232,8 +235,8 @@ footer .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;font-s
 <script>
 {
 /* ===== DA COMPILARE ALLA PUBBLICAZIONE ===== */
-const VER='V5.16', /* versione scritta nei pulsanti */
-LINK={android:'Gymko.apk',web:'app/'}; /* APK e versione iPhone stanno accanto a questa pagina, nell'archivio pubblico gymko-app */
+const VER='V5.17', /* versione scritta nei pulsanti */
+LINK={android:'Gymko.apk',web:'app/',iphone:'iphone/'}; /* APK, web app e iPhone web app stanno accanto a questa pagina, nell'archivio pubblico gymko-app */
 
 const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -356,7 +359,7 @@ fetch('versione.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{t=t.
 
 /* ===== STATISTICHE: Google Analytics parte solo dopo «Accetta» =====
    Prima della scelta, e dopo «Rifiuta» o la X, a Google non arriva nulla. La scelta vale 6 mesi.
-   La chiave non comincia con meso4_: quelle sono dell'app iPhone, che sta sullo stesso indirizzo. */
+   La chiave non comincia con meso4_: quelle sono della web app (gki_ quelle dell'iPhone), che sta sullo stesso indirizzo. */
 const GA='G-6R1WB9BB07',CK='gymko_sito_cookie',SEI=182*864e5,box=$('#cookie'),off='ga-disable-'+GA;let on=false;
 const letta=()=>{try{const o=JSON.parse(localStorage.getItem(CK));return o&&Date.now()-o.t<SEI?o.v:''}catch(e){return ''}};
 window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
@@ -369,7 +372,7 @@ const conta=n=>{if(on&&!window[off])gtag('event',n)};
 const mostra=v=>{box.hidden=!v;document.body.style.paddingBottom=v?box.offsetHeight+24+'px':''};
 box.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const v=b.dataset.ck;try{localStorage.setItem(CK,JSON.stringify({v,t:Date.now()}))}catch(e){}v==='si'?parti():ferma();mostra(false)});
 $('#scelta').onclick=()=>{mostra(true);box.focus()};
-document.querySelectorAll('[data-dl]').forEach(a=>a.addEventListener('click',()=>conta(a.dataset.dl==='android'?'scarica_android':'apri_web_iphone')));
+document.querySelectorAll('[data-dl]').forEach(a=>a.addEventListener('click',()=>conta({android:'scarica_android',iphone:'apri_iphone',web:'apri_web_iphone'}[a.dataset.dl])));
 gui.addEventListener('toggle',()=>{if(gui.open)conta('leggi_guida')});cp.addEventListener('click',()=>conta('copia_messaggio'));
 if(letta()==='si')parti();if(!letta()||location.hash==='#cookie')mostra(true);
 }
