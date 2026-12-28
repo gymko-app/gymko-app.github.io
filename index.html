@@ -200,20 +200,20 @@ ol li::before{content:counter(s);width:32px;height:32px;border-radius:16px;backg
 <div id="due">
 <article><h3>Android</h3><p>L’app completa, con Health Connect e i widget nella schermata Home.</p><a class="btn" data-dl="android" href="#scarica">Android</a>
 <ol><li><span><b>Scarica il file</b><span>È un file .apk: Gymko non è sul Play Store.</span></span></li><li><span><b>Aprilo</b><span>Se Android lo chiede, consenti l’installazione da quel browser. Potrebbe comparire un avviso, perché l’app arriva da fuori dallo store.</span></span></li><li><span><b>Apri Gymko</b><span>Parte vuota: <a href="#carica">carica scheda e dieta in tre passaggi</a>, o compila tutto a mano.</span></span></li></ol></article>
-<article><h3>iPhone web app</h3><p>Si installa dal browser, funziona senza rete e ha i promemoria della creatina. Il collegamento ad Apple Salute è in arrivo.</p><a class="btn" data-dl="iphone" href="#scarica">iPhone web app</a>
-<ol><li><span><b>Apri il link con Safari</b><span>Se arrivi da WhatsApp o Instagram, scegli prima «Apri in Safari».</span></span></li><li><span><b>Tocca Condividi, poi Aggiungi alla schermata Home</b><span>Se vedi «Apri come app web», lascialo attivo.</span></span></li><li><span><b>Apri Gymko dalla Home</b><span>Fallo prima di inserire i dati. Poi <a href="#carica">carica scheda e dieta</a>.</span></span></li></ol></article>
+<article><h3>iPhone web app</h3><p>Si installa dal browser, funziona senza rete e legge i dati di Apple Salute con Comandi Rapidi.</p><a class="btn" data-dl="iphone" href="#scarica">iPhone web app</a>
+<ol><li><span><b>Apri il link con Safari</b><span>Se arrivi da WhatsApp o Instagram, scegli prima «Apri in Safari».</span></span></li><li><span><b>Tocca Condividi, poi Aggiungi alla schermata Home</b><span>Se vedi «Apri come app web», lascialo attivo.</span></span></li><li><span><b>Apri Gymko dalla Home</b><span>Fallo prima di inserire i dati. Lì colleghi Apple Salute e <a href="#carica">carichi scheda e dieta</a>.</span></span></li></ol></article>
 <article><h3>Web app</h3><p>Si apre in qualsiasi browser, anche sul computer, e funziona anche senza rete.</p><a class="btn" data-dl="web" href="#scarica">Web app</a>
 <ol><li><span><b>Apri il link</b><span>Non serve un account: i dati restano nel browser che usi.</span></span></li><li><span><b>Installala, se vuoi</b><span>Dal menu del browser, prima di inserire i dati.</span></span></li><li><span><b>Hai già la vecchia versione per iPhone?</b><span>È questa, e continua a funzionare. Per passare a quella nuova salva un backup qui e aprilo lì.</span></span></li></ol></article>
 </div>
 <p id="msg" role="status"></p>
 <details id="diff"><summary>Che cosa cambia rispetto ad Android</summary><ul>
-<li><b>Dati di salute.</b> Per ora si inseriscono a mano. Su iPhone è in arrivo il collegamento ad Apple Salute.</li>
+<li><b>Dati di salute.</b> Su iPhone arrivano da Apple Salute quando tocchi «Sincronizza». Nella web app si inseriscono a mano.</li>
 <li><b>Invio ad altre app.</b> Quello che segni resta in Gymko: solo Android lo scrive in Health Connect.</li>
 <li><b>Promemoria della creatina.</b> Su iPhone scegli quanti e a che ora, e li dà il Calendario. Nella web app non ci sono.</li>
 <li><b>Widget nella schermata Home.</b> C’è solo l’icona dell’app.</li>
 <li><b>Avviso del recupero ad app chiusa.</b> Il timer suona solo con l’app aperta.</li>
 <li><b>Vibrazione.</b> Resta il suono.</li>
-<li><b>Colori presi dal telefono.</b> L’app usa il suo arancio.</li>
+<li><b>Colori presi dal telefono.</b> Il colore dell’app lo scegli tu.</li>
 <li><b>Backup automatico.</b> Lo salvi tu in File o iCloud Drive: se togli l’icona dalla Home, i dati spariscono.</li></ul></details>
 </div></section>
 
@@ -235,7 +235,7 @@ footer .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;font-s
 <script>
 {
 /* ===== DA COMPILARE ALLA PUBBLICAZIONE ===== */
-const VER='V5.17', /* versione scritta nei pulsanti */
+const VER='V5.18', /* versione scritta nei pulsanti */
 LINK={android:'Gymko.apk',web:'app/',iphone:'iphone/'}; /* APK, web app e iPhone web app stanno accanto a questa pagina, nell'archivio pubblico gymko-app */
 
 const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;

@@ -17,7 +17,24 @@
 <script>
 /* colori di sistema Android 12+ (Material You): scale tonali 0..1000 lette dal sistema e mappate sui ruoli dell'app */
 window.__palT=[0,10,50,100,200,300,400,500,600,700,800,900,1000];
-window.__palGet=function(){try{var A=window.AndroidBridge;if(A&&A.sysPalette){var j=A.sysPalette();if(j)return JSON.parse(j)}}catch(e){}return null};
+/* colore principale scelto dall'utente (solo web): dal colore nasce una palette con gli stessi toni di quella di Android 12+,
+   così app e grafici usano le regole che hanno già. Niente colore scelto = arancio originale. */
+window.__palMake=function(hex){
+  var m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex||'');if(!m)return null;
+  var l=[1,2,3].map(function(i){var v=parseInt(m[i],16)/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+  function g(t){return t>.008856?Math.cbrt(t):7.787*t+16/116}
+  var fx=g((.4124*l[0]+.3576*l[1]+.1805*l[2])/.95047),fy=g(.2126*l[0]+.7152*l[1]+.0722*l[2]),fz=g((.0193*l[0]+.1192*l[1]+.9505*l[2])/1.08883);
+  var A=500*(fx-fy),B=200*(fy-fz),C=Math.sqrt(A*A+B*B),h=Math.atan2(B,A);
+  function rgb(L,c,H){function f(t){return t>6/29?t*t*t:3*36/841*(t-4/29)}var y=(L+16)/116,X=.95047*f(y+c*Math.cos(H)/500),Y=f(y),Z=1.08883*f(y-c*Math.sin(H)/200);
+    return [3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z]}
+  /* fuori dallo schermo si abbassa la saturazione, non si cambia tinta */
+  function tone(L,c,H){var v;for(var i=0;i<40;i++){v=rgb(L,c,H);if(v.every(function(x){return x>-.002&&x<1.002}))break;c*=.93}
+    return '#'+v.map(function(x){x=Math.max(0,Math.min(1,x));x=Math.round(255*(x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055));return (x<16?'0':'')+x.toString(16)}).join('')}
+  var k=Math.min(1,C/30),a1=Math.min(C,64),Q={a1:[a1,h],a2:[Math.min(16,a1),h],a3:[Math.min(24,a1),h+Math.PI/3],n1:[4*k,h],n2:[8*k,h]},o={};
+  for(var n in Q)o[n]=window.__palT.map(function(t){var L=100-t/10;return tone(L,Q[n][0]*Math.min(1,Math.min(L,100-L)/20),Q[n][1])});return o};
+window.__palGet=function(){var c='';try{c=window.__palSeed!=null?window.__palSeed:localStorage.getItem('meso4_col')||''}catch(e){}if(!c)return null;
+  if(window.__palC!==c){window.__palC=c;window.__palV=window.__palMake(c)}return window.__palV};
+
 window.__palApply=function(dark,mode){
   var R=document.documentElement,V=['--bg','--sf','--sf2','--sf3','--tx','--mu','--ol','--pr','--onpr','--prc','--onprc'],P=mode==='orange'?null:window.__palGet();
   V.forEach(function(v){R.style.removeProperty(v)});
@@ -231,6 +248,8 @@ details ul{margin:0 0 6px;padding-left:18px}
 .st.o{background:var(--ok);color:var(--onok);border-color:transparent}
 .h2{font-size:13px;font-weight:600;margin:10px 2px 8px;color:var(--mu);text-transform:uppercase;letter-spacing:.6px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--bg);border-top:1px solid var(--ol);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+/* tablet e computer: colonna al centro, altrimenti i grafici si ingrandiscono con la pagina */
+@media(min-width:720px){#hdr,main,nav{padding-left:calc(50vw - 340px);padding-right:calc(50vw - 340px)}#modal .sheet,.mghost .sheet{max-width:680px;margin-inline:auto}}
 nav button{flex:1;font-size:11.5px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;padding:2px 0}
 nav button .pill{width:48px;height:28px;display:flex;align-items:center;justify-content:center}
 nav button.on{color:var(--pr);font-weight:600}
@@ -551,7 +570,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,v
 .fevl{display:flex;flex-direction:column;gap:6px;margin-top:4px}.fevr{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--sf2)}.fevr small{display:block;color:var(--mu);font-size:12px;margin-top:2px}.fevp{text-align:right;white-space:nowrap}
 .tsrg.tsr8{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tsrg.tsr8 button{flex:0 0 auto;min-width:42px;padding:4px 9px}
 .tsday{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 2px}.tsday b{font-size:13.5px;font-weight:600;text-align:center;flex:1}.tsday .ib{width:34px;height:34px}.tsrg.tsr8 button{padding-left:6px;padding-right:6px}
-.hcm{margin-top:10px;font-size:12.5px;color:var(--mu)}.hcm summary{cursor:pointer;font-weight:600;color:var(--pr);list-style:none}.hcm summary::-webkit-details-marker{display:none}.hcm summary:after{content:' ›'}.hcm[open] summary:after{content:' ⌄'}.hcm p{margin:6px 0 0;line-height:1.45}.hcm b{color:var(--tx)}
+.hcm{margin-top:10px;font-size:12.5px;color:var(--mu)}.hcm summary{cursor:pointer;font-weight:600;color:var(--pr);list-style:none}.hcm summary::-webkit-details-marker{display:none}.hcm p{margin:6px 0 0;line-height:1.45}.hcm b{color:var(--tx)}
 .hnav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--sf);border:1px solid var(--ol);border-radius:18px;padding:5px;margin:2px 0 14px}.hnav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--mu);border-radius:13px;padding:8px 2px 7px;font-size:12px;font-weight:600}.hnav button.on{background:var(--prc);color:var(--onprc)}
 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btile{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--sf);border:1px solid var(--ol);border-radius:18px;padding:12px 12px 10px;color:var(--tx);min-height:132px;overflow:hidden}.btile .bti{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--sf2);margin-bottom:8px}.btile .btn2{font-size:13px;color:var(--mu);font-weight:600}.btile b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin-top:2px}.btile small{font-size:11.5px;color:var(--mu)}.btile .spk{position:absolute;right:10px;top:16px;width:46%;height:26px;opacity:.9}
 .sech{margin:0 0 12px}.sech .bk{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--pr);font-weight:600;font-size:13.5px;padding:4px 0}.sech h2{display:flex;align-items:center;gap:10px;margin:4px 0 0;font-family:var(--serif);font-weight:400;font-size:28px}.sech h2 svg{color:var(--pr)}
@@ -605,6 +624,9 @@ html.web{-webkit-text-size-adjust:100%}html.web button,html.web summary,html.web
 .ows li{padding:11px 0}.ows i{width:42px;height:42px;background:var(--prc);color:var(--onprc)}.ows i svg{width:24px;height:24px}.ows span{font-size:15.5px;line-height:1.3;padding-top:1px}
 #onb p.ownt,.ownt{font-size:13px;line-height:1.4;color:var(--mu);margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--sf2)}
 #onb .oin.owx h2{font-size:25px;margin:4px 0 6px}#onb .oin.owx>p:not(.ownt){margin:0 0 8px;font-size:14.5px}#onb .odt{flex-wrap:wrap}
+.wcs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.wcs button,.wcs label{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 2px 7px;border:1.5px solid transparent;border-radius:16px;background:none;color:var(--mu);font:inherit;font-size:12.5px;cursor:pointer}.wcs i{width:38px;height:38px;border-radius:50%}.wcs .on{border-color:var(--pr);color:var(--tx);font-weight:600;background:var(--sf)}.wcs input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.wcf{height:min(24vh,170px);display:flex;justify-content:center;margin:0 0 10px}.wcf svg{height:100%}
+.salb{display:flex;align-items:center;gap:12px;padding:12px 14px}.salb span{flex:1;min-width:0;font-size:14.5px;font-weight:600}.salb small{display:block;font-size:12.5px;font-weight:400;color:var(--mu)}.salb .btn{flex:none}
+.sals{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 2px 8px;font-size:12px;color:var(--mu)}.sals button{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 6px;border:0;background:none;color:var(--pr);font:inherit;font-weight:600;cursor:pointer}.sals svg{width:14px;height:14px}
 </style>
 <script src="fdb_usav.js"></script>
 <script src="fdb_usda_sr.js"></script>
@@ -686,7 +708,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='5.17',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='5.18',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -2945,7 +2967,9 @@ function bioTile(k){hcInit();var D=S.hcd,t=todayKey(),v='–',sub='',sp=[],c='va
   if(k==='peso'){var cw=curWeight();if(cw){v=fmt(cw.v)+' kg';sub='media 7 giorni'}else sub='nessuna pesata';sp=wList().slice(-30).map(function(q){return [dms(q[0]),q[1]]});c='var(--s1)'}
   else if(k==='circ'){var o=lastMeas('omb'),pe=lastMeas('petto');v=pe?fmt(pe.v)+' cm':'–';sub=pe?'petto'+(o?' · ombelico '+fmt(o.v):''):'nessuna misura';sp=circPts('petto').map(function(p){return [p[0],p[1]]});c='var(--s2)'}
   else if(k==='sonno'){var K=slKeys(),lk=K[K.length-1],sl=lk&&sleepVal(D.sleep[lk]);v=sl?hm2(sl.a):'–';sub=sl?(lk>=addDays(t,-1)?'ultima notte':'notte del '+dshort(lk)):'nessun dato';sp=dayPts(D.sleep,function(x){x=sleepVal(x);return x&&x.a>60?x.a:null});c='var(--s3)'}
-  else if(k==='cuore'){var RS=Object.keys(D.rhra||{}).length?D.rhra:D.rhr,rk=Object.keys(RS||{}).filter(function(d){return RS[d]>0}).sort(),rl=rk[rk.length-1],r=rl?RS[rl]:null;v=r!=null?r+' bpm':'–';sub=r!=null?(RS===D.rhra?'FC a riposo':'a riposo nel sonno')+(rl>=addDays(t,-2)?'':' · '+dshort(rl)):'nessun dato';sp=dayPts(RS);c='var(--s4)'}
+  else if(k==='cuore'){var RS=Object.keys(D.rhra||{}).length?D.rhra:D.rhr,rk=Object.keys(RS||{}).filter(function(d){return RS[d]>0}).sort(),rl=rk[rk.length-1],r=rl?RS[rl]:null;v=r!=null?r+' bpm':'–';sub=r!=null?(RS===D.rhra?'FC a riposo':'a riposo nel sonno')+(rl>=addDays(t,-2)?'':' · '+dshort(rl)):'nessun dato';sp=dayPts(RS);
+    /* senza FC a riposo: la media del giorno, poi la saturazione */
+    if(r==null){var ha=dayPts(D.hr,function(x){return x&&x[0]>0?x[0]:null}),so=dayPts(D.spo2),lh=ha.length?ha:so,q=lh[lh.length-1];if(q){var qd=dkey(new Date(q[0]));v=ha.length?q[1]+' bpm':f1(q[1])+' %';sub=(ha.length?'media del giorno':'ossigeno')+(qd>=addDays(t,-2)?'':' · '+dshort(qd));sp=lh}}c='var(--s4)'}
   else if(k==='att'){v=D.steps[t]!=null?Math.round(D.steps[t]).toLocaleString('it-IT'):'–';sub=D.steps[t]!=null?'passi oggi':'nessun dato';sp=dayPts(D.steps);c='var(--s5)'}
   else if(k==='vita'){var EV=fevEpisodes(),op=EV.filter(function(e){return e.open})[0],TR=trPts('btemp'),lt=TR[TR.length-1];v=op?(op.feb?'Febbre':'Alterazione'):lt?f1(lt[1])+' °C':(EV.length?String(EV.length):'–');sub=op?'in corso · picco '+f1(op.max)+' °C':lt?'ultima temperatura':(EV.length?'episodi di febbre':'nessuna misura');sp=dayPts(S.hcd.x&&S.hcd.x.btemp);c='var(--s2)'}
   else if(k==='alim'){var hy=D.x&&D.x.hydr&&D.x.hydr[t];v=hy!=null?f1(hy)+' L':'–';sub='acqua oggi';sp=dayPts(D.x&&D.x.hydr);c='var(--s1)'}
@@ -3034,7 +3058,10 @@ function bioSonno(){
 }
 /* ===== Cuore: grafico a periodi come Google Health (G/S/M/3M/A, frecce, media del periodo) ===== */
 var GH_R=[['G','G'],['S','S'],['M','M'],['3M','3 M'],['A','A']],GH_M=[['rhra','A riposo'],['rhr','Riposo nel sonno'],['hrbs','Prima di dormire'],['avg','Media del giorno'],['slp','Media nel sonno']];
-function ghCfg(){S.gh=S.gh||{r:'S',off:0,m:'rhra'};if(!S.gh.v2){S.gh.v2=1;S.gh.m='rhra'}return S.gh}
+function ghCfg(){S.gh=S.gh||{r:'S',off:0,m:'rhra'};if(!S.gh.v2){S.gh.v2=1;S.gh.m='rhra'}
+  /* senza FC a riposo si apre sulla media del giorno, e torna a riposo quando arriva il dato */
+  if(!S.gh.u&&(S.gh.m==='rhra'||S.gh.au)){var H=S.hcd||{},hv=function(o){return Object.keys(o||{}).length>0},na=!hv(H.rhra)&&hv(H.hr);if(na){if(S.gh.m==='rhra'){S.gh.m='avg';S.gh.au=1}}else if(S.gh.au){if(S.gh.m==='avg')S.gh.m='rhra';delete S.gh.au}}
+  return S.gh}
 function ghSeries(m){var D=S.hcd,o={};if(m==='rhra'){for(var d in D.rhra||{})if(D.rhra[d]>0)o[d]=D.rhra[d]}else if(m==='hrbs'){o=hrbsAll()}else if(m==='rhr'){for(d in D.rhr||{})if(D.rhr[d]>0)o[d]=D.rhr[d]}else if(m==='avg'){for(d in D.hr||{})if(D.hr[d]&&D.hr[d][0]>0)o[d]=D.hr[d][0]}else{for(d in D.hrs||{})if(D.hrs[d]&&D.hrs[d][0]>0)o[d]=D.hrs[d][0]}return o}
 function ghPeriod(g){var t=todayKey(),r=g.r,off=g.off,P={pts:[]},SR=ghSeries(g.m);
   function avgOf(ks){var a=ks.map(function(k){return SR[k]}).filter(function(v){return v>0});return a.length?hcAvg(a):null}
@@ -5273,7 +5300,7 @@ var A={
   ghp:function(){ghCfg().off++;ghUpd('slp')},
   ghn:function(){var g=ghCfg();if(g.off>0){g.off--;ghUpd('sln')}},
   ghz:function(){ghCfg().off=0;ghUpd('sln')},
-  ghm:function(t){ghCfg().m=t.dataset.m;ghUpd('chsw')},
+  ghm:function(t){var g=ghCfg();g.m=t.dataset.m;g.u=1;ghUpd('chsw')},
   slmode:function(t){S.slMode=t.dataset.m;saveSoon();render();var c=$('.slst');if(c&&!RM()){c.classList.add('chsw');setTimeout(function(){c.classList.remove('chsw')},800)}},
   slr:function(t){var o=['7','30','90','365'],zo=o.indexOf(t.dataset.r)>o.indexOf(S.slR||'7');S.slR=t.dataset.r;saveSoon();render();var e=$('#slstk');if(e&&!RM()){e.classList.remove('chsw');e.classList.add(zo?'zout':'zin');setTimeout(function(){e.classList.remove('zin','zout')},750)}},
   tmpadd:function(){openModal(tmpForm())},
@@ -6464,7 +6491,7 @@ function setHTML(){
     h+='<div class="st '+(d?'w':'o')+'"><div>'+(d?'<b>Modifiche non ancora salvate in un backup.</b>':'<b>Backup aggiornato.</b>')+'<br>Ultimo backup: '+fmtDate(S.lastBackup)+'</div></div><button class="btn pri blk" data-a="export" style="margin-bottom:10px">'+ic('save',20)+'Salva backup HTML</button><button class="btn tn blk" data-a="import">'+ic('open',20)+'Importa backup o aggiornamento</button><input type="file" id="fin" accept=".html,.json,.txt,.md,text/html,application/json,text/plain" style="display:none">';
     h+='<p class="nt" style="margin:14px 4px">Il backup è un file HTML completo: contiene schede, carichi, note, peso, misure e diario della dieta. Si apre con qualsiasi browser oppure si reimporta qui. I dati restano comunque nell’app, ma spariscono se la disinstalli: salva un backup prima di aggiornare o cambiare telefono.</p>';
     if(hp)h+='<button class="btn blk" data-a="undo">Annulla l’ultima importazione</button>';return h}
-  if(setSec==='asp')return h+'<div class="h2">Tema</div>'+seg([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto','theme')+''+cpalHTML()+'<div class="h2" style="margin:18px 4px 8px">Panoramica</div><button class="btn blk" data-a="ovedit">Personalizza la Panoramica</button>';
+  if(setSec==='asp')return h+'<div class="h2">Tema</div>'+seg([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto','theme')+webColHTML()+cpalHTML()+'<div class="h2" style="margin:18px 4px 8px">Panoramica</div><button class="btn blk" data-a="ovedit">Personalizza la Panoramica</button>';
   if(setSec==='not')return h+webTimer();if(setSec==='web')return h+webHTML();
   if(setSec==='hc')return h+hcHTML();
   if(setSec==='die')return h+'<div class="card"><div class="hch"><div class="cd">Obiettivi del giorno</div><button class="lnk" data-a="uedit">Modifica</button></div><p class="nt" style="margin:4px 0 0">'+k0(TG.k)+' kcal · proteine '+TG.p+' g · carboidrati '+TG.c+' g · grassi '+TG.g+' g · fibre almeno '+TG.f+' g</p></div><div class="card"><div class="hch"><div class="cd">Liquidi</div><button class="lnk" data-a="lqgoal">Modifica</button></div><p class="nt" style="margin:4px 0 0">Obiettivo: '+lqL(lqGoal())+' L da bere al giorno</p></div>'+priHTML();
@@ -6630,7 +6657,7 @@ var WX=window.WEBX;
 /* che cosa manca: una sola fonte per presentazione e impostazioni */
 var WEBNO=[
  ['Salute e orologio',[
-  ['Collegamento ad Apple Salute','È in arrivo nella versione per iPhone: gymko-app.github.io/iphone/. Per passare i dati salva qui un backup e aprilo lì.'],
+  ['Collegamento ad Apple Salute','C’è nella versione per iPhone: gymko-app.github.io/iphone/. Per passare i dati salva qui un backup e aprilo lì.'],
   ['Sonno, battito, HRV, ossigeno, respiro, VO₂max','I dati dell’orologio non arrivano. A mano si può segnare solo il battito prima di dormire.'],
   ['Passi, calorie attive e allenamenti di altre app','Il cardio puoi segnarlo a mano nella settimana.'],
   ['Pesate dalla bilancia','Peso, misure, pressione, temperatura, esami e liquidi si inseriscono a mano.']]],
@@ -6639,7 +6666,7 @@ var WEBNO=[
   ['Promemoria della creatina','Nessuna notifica: la segni aprendo l’app.'],
   ['Avviso del recupero ad app chiusa','Il timer suona solo con l’app aperta e lo schermo acceso; se esci, al ritorno il tempo è giusto.'],
   ['Vibrazione','Resta il suono, che la modalità silenzioso può spegnere.'],
-  ['Colori presi dal telefono','L’app usa il suo arancio; i colori dei grafici si scelgono.']]]];
+  ['Colori presi dal telefono','Il colore lo scegli tu in Impostazioni › Aspetto.']]]];
 /* sonno e attività si vedono solo se arrivano con un backup dell'app Android */
 function webSec(k){var D=S.hcd||{};return k==='sonno'?Object.keys(D.sleep||{}).length>0:k==='att'?Object.keys(D.steps||{}).length>0:true}
 function webNo(i){return '<ul class="owl">'+WEBNO[i][1].map(function(x){return '<li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span></li>'}).join('')+'</ul>'}
@@ -6657,14 +6684,27 @@ OIL.web=function(){return '<svg viewBox="0 0 240 170"><g class="ofl"><rect class
 OIL.bak=function(){return '<svg viewBox="0 0 240 170"><g class="ofl"><path class="of" d="M34 30h46l18 18v80H34z"/><path class="ol" d="M80 30v18h18"/><path class="o2" d="M46 64h38M46 78h40M46 92h26"/></g><path class="ol odr" pathLength="1" d="M108 82q20-18 40 0"/><path class="ol" d="M141 72l8 11-13 3"/><path class="of" d="M156 62h22l7 9h33v55h-62z"/><path class="oh" d="M156 84h62v42h-62z"/><path class="ol opl" style="stroke:var(--sf);stroke-width:3" d="M177 105l8 8 14-16"/></svg>'};
 /* i pannelli della versione web aprono la presentazione: l'installazione va fatta prima di inserire i dati */
 function webPanels(){
-  var P=[{f:OIL.web,t:'Stai usando la versione web',d:WX.stand?'È installata e si apre dalla schermata Home, anche senza rete. Fa quasi tutto quello che fa l’app Android: fra poco trovi l’elenco di ciò che manca. I dati restano su questo telefono, senza account.':'È Gymko dentro il browser, su qualsiasi dispositivo e senza account: i dati restano qui. Su iPhone conviene la versione dedicata, con i promemoria della creatina.'}];
+  var P=[{f:OIL.web,t:'Stai usando la versione web',d:WX.stand?'È installata e si apre dalla schermata Home, anche senza rete. Fa quasi tutto quello che fa l’app Android: fra poco trovi l’elenco di ciò che manca. I dati restano su questo telefono, senza account.':'È Gymko dentro il browser, su qualsiasi dispositivo e senza account: i dati restano qui. Su iPhone conviene la versione dedicata, che si collega ad Apple Salute.'}];
   if(!WX.stand)P.push({t:'Prima installala come app',d:'Fallo prima di inserire i dati: quello che scrivi nel browser non passa nell’app installata.',h:webSteps});
+  P.push({t:'Scegli il tuo colore',d:'Cambia subito in tutta l’app. Puoi ripensarci quando vuoi in Impostazioni › Aspetto.',h:function(){return '<div class="wcf" aria-hidden="true">'+(window.exFig?exFig('OP','b','sp',{ghost:1}):'')+'</div>'+webColHTML(1)}});
   P.push({t:'Che cosa non c’è: salute',d:'In questa versione non sono disponibili:',h:function(){return webNo(0)}});
   P.push({t:'Che cosa non c’è: telefono',d:'E nemmeno queste funzioni:',h:function(){return webNo(1)}});
   P.push({f:OIL.bak,t:'Salva un backup ogni tanto',d:'I dati stanno solo qui: se togli l’icona dalla Home o cancelli i dati di Safari, spariscono. In Impostazioni › Backup scegli «Salva su File», meglio in iCloud Drive. Se passano più di 14 giorni te lo ricordo in Home.'});
   return P}
 ONBP[5]={f:OIL.body,t:'Peso, misure ed esami',d:'Segni peso, circonferenze, pressione, temperatura ed esami del sangue: l’app fa le medie e i grafici e ti dice come leggerli. Conta la media, non il singolo giorno.'};
 ONBP=webPanels().concat(ONBP);
+/* ---- colore principale ---- */
+var WCOL=[['','Arancio'],['#c0392b','Rosso'],['#c2407a','Rosa'],['#7c55c7','Viola'],['#2f6fc4','Blu'],['#17808a','Petrolio'],['#2f8a4f','Verde'],['#77792a','Oliva'],['#6b6b6b','Grigio']];
+function webColHTML(tour){var c=S.pcol||'',dk=document.documentElement.getAttribute('data-theme')==='dark',cu=c&&!WCOL.some(function(x){return x[0]===c});
+  function sw(h){if(!h)return dk?'#d97757':'#c15f3c';var P=window.__palMake(h);return P?P.a1[dk?4:8]:h}
+  return (tour?'':'<div class="h2" style="margin-top:18px">Colore dell’app</div>')+'<div class="wcs" role="radiogroup" aria-label="Colore dell’app">'+WCOL.map(function(x){var on=c===x[0];return '<button class="'+(on?'on':'')+'" data-a="wcol" data-v="'+x[0]+'" role="radio" aria-checked="'+on+'"><i style="background:'+sw(x[0])+'"></i><span>'+x[1]+'</span></button>'}).join('')
+    +'<label class="'+(cu?'on':'')+'"><i style="background:'+(cu?sw(c):'conic-gradient(#d9534f,#d9b13b,#4fa65a,#3b8fd9,#8a5fd0,#d9534f)')+'"></i><span>Altro…</span><input type="color" id="wcolin" value="'+(c||'#c15f3c')+'" aria-label="Scegli un altro colore"></label></div>'+(tour?'':'<p class="nt" style="margin:8px 4px 0">La luminosità si adatta da sola al tema chiaro o scuro, così i testi restano leggibili.</p>')}
+function webColSet(c,done){S.pcol=c||undefined;S.pal='sys';applyTheme();if(done){saveNow(true);if(ONB)onbDraw();else render()}}
+A.wcol=function(t){webColSet(t.dataset.v,1)};
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='wcolin')webColSet(e.target.value)});
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='wcolin')webColSet(e.target.value,1)});
+/* il colore sta nei dati (e nei backup); una copia a parte serve a colorare la pagina prima che l'app parta */
+var applyTheme0=applyTheme;applyTheme=function(){window.__palSeed=S.pcol||'';try{if(S.pcol)localStorage.setItem('meso4_col',S.pcol);else localStorage.removeItem('meso4_col')}catch(e){}applyTheme0()};
 /* ---- impostazioni ---- */
 function webHTML(){
   var h='<div class="st '+(WX.stand?'o':'w')+'"><div>'+(WX.stand?'<b>Installata come app.</b><br>Funziona anche senza rete.':'<b>Aperta nel browser.</b><br>Installala prima di inserire i dati: quelli scritti qui non passano nell’app installata.')+'</div></div>';
