@@ -727,7 +727,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='6.5',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='6.6',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -865,7 +865,8 @@ function scrApply(){try{if(AB&&AB.hideBar)AB.hideBar(S.navh!==0);if(AB&&AB.keepO
 function scrHTML(){var can=false,h='';try{can=!!(AB&&AB.hideBar&&AB.canHideBar())}catch(e){}if(!(AB&&AB.keepOn))return '';
   var sw=function(k,t,d){var on=S[k]!==0;return '<button class="ntg'+(on?' on':'')+'" data-a="scrsw" data-k="'+k+'" role="switch" aria-checked="'+on+'"><span><b>'+t+'</b><small>'+d+'</small></span><i></i></button>'};
   return '<div class="h2" style="margin-top:18px">Schermo</div><div class="card nset">'+(can?sw('navh','Nascondi la barra di Android','Sparisce dopo 3 secondi. Per rivederla scorri verso l’alto dal bordo in basso.'):'')+sw('awk','Schermo sempre acceso','Finché Gymko è aperto lo schermo non si spegne da solo. Spento, segue le impostazioni del telefono: consuma meno batteria.')+'</div>'}
-function navOf(){return S.nav==='fixed'||S.nav==='round'?S.nav:'float'}
+/* arrotondata se l'utente non ha mai scelto (dalla 6.6) */
+function navOf(){return S.nav==='fixed'||S.nav==='float'?S.nav:'round'}
 /* raggio degli angoli dello schermo in punti. Android lo dichiara (SCRR). Su iPhone Safari non lo dice: tabella per misura dello schermo
    (valori di _displayCornerRadius raccolti da ScreenCorners; i modelli da 62 non hanno una fonte Apple pubblica) */
 var IPR={'375x812':40,'414x896':41,'390x844':47.3,'428x926':53.3,'393x852':55,'430x932':55,'402x874':62,'420x912':62,'440x956':62};
