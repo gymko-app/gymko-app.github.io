@@ -1,10 +1,8 @@
 {
- "versione": "5.15",
- "titolo": "Consiglia pasto impara da quello che mangi.",
+ "versione": "6.0",
+ "titolo": "Barra in basso flottante.",
  "novita": [
-  "Più pasti segni, più ti propone gli alimenti che scegli di solito, pasto per pasto.",
-  "In «Che cosa ha imparato» vedi i tuoi alimenti e abbinamenti più frequenti.",
-  "Conta anche i macro: se a colazione mancano carboidrati, può metterli nel pranzo.",
-  "Prepara uno o più pasti, separati o in un piatto solo."
+  "La barra ora è staccata dai bordi e lascia intravedere la pagina sotto.",
+  "Preferisci quella di prima? In Impostazioni › Aspetto › Barra in basso scegli «Fissa»."
  ]
 }
