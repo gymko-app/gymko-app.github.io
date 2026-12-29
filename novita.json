@@ -1,8 +1,12 @@
 {
- "versione": "6.0",
- "titolo": "Barra in basso flottante.",
+ "versione": "6.6",
+ "titolo": "Barra in basso flottante, nuovi colori dei grafici e Consiglia pasto più preciso.",
  "novita": [
-  "La barra ora è staccata dai bordi e lascia intravedere la pagina sotto.",
-  "Preferisci quella di prima? In Impostazioni › Aspetto › Barra in basso scegli «Fissa»."
+  "La barra in basso ora è flottante: è staccata dai bordi e lascia intravedere la pagina sotto.",
+  "I suoi angoli seguono la curva dello schermo. Preferisci quella di prima? In Impostazioni › Aspetto › Barra in basso scegli «Fissa» oppure «Flottante» con angoli meno curvi.",
+  "Consiglia pasto: con − e + cambi la quantità di un alimento e il piatto si ricalcola. Due tocchi sul numero e la scrivi tu.",
+  "Se superi i limiti consigliati di un alimento compare un avviso, con la fonte. Li ritrovi nello storico della dieta.",
+  "Grafici con il colore dell’app e una scala di grigi. Per tornare a più colori: Impostazioni › Aspetto › Colori dei grafici.",
+  "Su Android la barra di sistema si nasconde dopo 3 secondi. Si disattiva in Impostazioni › Aspetto."
  ]
 }
