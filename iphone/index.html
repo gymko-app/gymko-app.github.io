@@ -18,6 +18,7 @@
 /* colori di sistema Android 12+ (Material You): scale tonali 0..1000 lette dal sistema e mappate sui ruoli dell'app */
 /* spazio della linea dei gesti in fondo, in px: lo manda l'app Android */
 window.__sb=function(v){var R=document.documentElement;R.style.setProperty('--sb',v+'px')};
+window.__rc=function(v){window.SCRR=v;if(window.__navFit)window.__navFit()}; /* raggio degli angoli dello schermo */
 window.__palT=[0,10,50,100,200,300,400,500,600,700,800,900,1000];
 /* colore principale scelto dall'utente (solo web): dal colore nasce una palette con gli stessi toni di quella di Android 12+,
    così app e grafici usano le regole che hanno già. Niente colore scelto = arancio originale. */
@@ -260,6 +261,11 @@ nav{position:fixed;left:14px;right:14px;bottom:var(--nb);z-index:6;display:flex;
 /* barra fissa, a scelta in Impostazioni › Aspetto (S.nav) */
 /* stesso vetro della flottante; in fondo tiene solo lo spazio che serve alla linea di sistema */
 html[data-nav=fixed] nav{left:0;right:0;bottom:0;border-width:1px 0 0;border-radius:0;padding:8px 4px var(--nb);box-shadow:none}
+/* barra arrotondata (S.nav = round): stessa distanza dai lati e dal fondo, angoli paralleli a quelli dello schermo; --nm, --nr e --nh li calcola navFit */
+html[data-nav=round]{--nb:var(--nm,20px)}
+html[data-nav=round] nav{left:var(--nm,20px);right:var(--nm,20px);border-radius:var(--nr,32px);min-height:var(--nh,0);align-items:center;padding-left:12px;padding-right:12px}
+html[data-nav=round] #timer,html[data-nav=round] #toast{left:var(--nm,20px);right:var(--nm,20px)}
+@media(min-width:720px){html[data-nav=round] nav{left:calc(50vw - 340px);right:calc(50vw - 340px)}}
 @media(min-width:720px){html[data-nav=fixed] nav{padding-left:calc(50vw - 340px);padding-right:calc(50vw - 340px)}}
 /* tablet e computer: colonna al centro, altrimenti i grafici si ingrandiscono con la pagina */
 @media(min-width:720px){#hdr,main{padding-left:calc(50vw - 340px);padding-right:calc(50vw - 340px)}nav{left:calc(50vw - 340px);right:calc(50vw - 340px)}#modal .sheet,.mghost .sheet{max-width:680px;margin-inline:auto}}
@@ -344,7 +350,7 @@ svg.sp{width:100%;height:100px;margin-top:6px}
 .chart text.tl{fill:var(--tx);font-size:11px}
 .chart .gl{stroke:var(--ol);stroke-width:1}
 .chart .rf{stroke:var(--mu);stroke-width:1.2;stroke-dasharray:4 3}
-.chart .av{stroke:var(--pr);stroke-width:1.6}.chart text.av{stroke:none;fill:var(--pr);font-weight:600}
+.chart .av{stroke:var(--av,var(--pr));stroke-width:1.6}.chart text.av{stroke:none;fill:var(--av,var(--pr));font-weight:600}
 .avgl{font-size:13.5px;line-height:1.5;margin:0 2px 8px}.avgl b{font-weight:600}.avgl .up{color:var(--gd)}.avgl .dn{color:var(--s2)}
 .wl .r span.up{color:var(--gd)}.wl .r span.dn{color:var(--s2)}
 .chart .hit{fill:transparent;cursor:pointer;stroke:none}
@@ -722,7 +728,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='6.4',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='6.5',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -860,8 +866,19 @@ function scrApply(){try{if(AB&&AB.hideBar)AB.hideBar(S.navh!==0);if(AB&&AB.keepO
 function scrHTML(){var can=false,h='';try{can=!!(AB&&AB.hideBar&&AB.canHideBar())}catch(e){}if(!(AB&&AB.keepOn))return '';
   var sw=function(k,t,d){var on=S[k]!==0;return '<button class="ntg'+(on?' on':'')+'" data-a="scrsw" data-k="'+k+'" role="switch" aria-checked="'+on+'"><span><b>'+t+'</b><small>'+d+'</small></span><i></i></button>'};
   return '<div class="h2" style="margin-top:18px">Schermo</div><div class="card nset">'+(can?sw('navh','Nascondi la barra di Android','Sparisce dopo 3 secondi. Per rivederla scorri verso l’alto dal bordo in basso.'):'')+sw('awk','Schermo sempre acceso','Finché Gymko è aperto lo schermo non si spegne da solo. Spento, segue le impostazioni del telefono: consuma meno batteria.')+'</div>'}
+function navOf(){return S.nav==='fixed'||S.nav==='round'?S.nav:'float'}
+/* raggio degli angoli dello schermo in punti. Android lo dichiara (SCRR). Su iPhone Safari non lo dice: tabella per misura dello schermo
+   (valori di _displayCornerRadius raccolti da ScreenCorners; i modelli da 62 non hanno una fonte Apple pubblica) */
+var IPR={'375x812':40,'414x896':41,'390x844':47.3,'428x926':53.3,'393x852':55,'430x932':55,'402x874':62,'420x912':62,'440x956':62};
+function scrR(){if(window.SCRR>0)return window.SCRR;var a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),u=navigator.userAgent;
+  if(/iPhone/.test(u))return IPR[a+'x'+b]||(b/a>2?55:0);if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 18;return 0}
+/* angoli concentrici: raggio della barra = raggio dello schermo - distanza dal bordo. La distanza si sceglie perche' il raggio sia mezza barra */
+function navGeo(R,h){if(!R)return {m:14,r:h/2,h:h};var m=R-h/2;if(m>24){h=Math.min(72,2*(R-24));m=R-h/2}m=Math.max(12,m);return {m:m,r:Math.max(16,Math.min(h/2,R-m)),h:h}}
+function navFit(){var N=document.getElementById('nav'),D=document.documentElement;if(!N||navOf()!=='round')return;D.style.setProperty('--nh','0px');var g=navGeo(scrR(),N.offsetHeight||64);
+  D.style.setProperty('--nm',g.m.toFixed(1)+'px');D.style.setProperty('--nr',g.r.toFixed(1)+'px');D.style.setProperty('--nh',g.h.toFixed(1)+'px')}
+window.__navFit=function(){try{navFit()}catch(e){}};window.addEventListener('resize',window.__navFit);
 function applyTheme(){scrApply();
-  document.documentElement.setAttribute('data-nav',S.nav==='fixed'?'fixed':'float');
+  document.documentElement.setAttribute('data-nav',navOf());navFit();
   var m=S.theme||'auto',d=m==='dark'||(m==='auto'&&sysDark());
   document.documentElement.setAttribute('data-theme',d?'dark':'light');
   try{window.__palApply(d,S.pal||'sys')}catch(e){}
@@ -2943,7 +2960,8 @@ function hcCard(){
 /* ================= PALETTE DEI GRAFICI =================
    Con i colori di sistema attivi, la palette dei grafici nasce dall'accento di Android: per 24 tinte di base c'è una palette
    pastello già verificata (lightness, croma, separazione per daltonismo protan/deutan su s1-s2-s3-s4-s5 e s1-s3, chiaro e scuro).
-   Altrimenti si usa una palette scelta nelle impostazioni (Pastello di partenza) o personalizzata. */
+   Altrimenti si usa una palette scelta nelle impostazioni o personalizzata.
+   Predefinita dalla 6.5: «Tono su tono» (src = mono), il colore principale a varie opacità più una scala di grigi (cpalMono). */
 var CPAL_TBL={"0":[["#803650","#26a3b6","#676809","#405b99","#208e71"],["#ad5e78","#38b0c3","#73741c","#4b66a6","#319a7c"]],"15":[["#83363f","#48a782","#4561a0","#626200","#0098a4"],["#b05e66","#56b38e","#506cac","#6d6e14","#22a4b1"]],"30":[["#83382d","#21a6a8","#33659e","#496921","#0088a5"],["#b06054","#35b2b5","#3e71ab","#54752e","#1e94b2"]],"45":[["#813c19","#22a4b1","#525d9f","#1b6f42","#457eb7"],["#ae6442","#36b1be","#5d68ac","#2a7a4d","#518ac4"]],"60":[["#7c4100","#3b9fc4","#5b5a9d","#086f48","#457eb7"],["#a86a32","#4aabd1","#6765aa","#1e7b53","#518ac4"]],"75":[["#805300","#529acd","#6b5497","#00826b","#5b78b9"],["#ab7c34","#5ea6db","#7660a4","#118e77","#6784c6"]],"105":[["#676000","#a181c6","#006c97","#8b4161","#547ab9"],["#908935","#ae8dd3","#1a77a3","#974d6c","#6086c6"]],"120":[["#4b5a00","#af7cbb","#2d669d","#8f4150","#6874b9"],["#728335","#bc88c7","#3972aa","#9c4c5b","#7480c6"]],"135":[["#375f1c","#b57ab3","#4e5e9f","#8f4532","#8969ad"],["#5e8846","#c286c0","#596aac","#9c503d","#9575b9"]],"150":[["#1a6231","#bf77a3","#60589c","#8c491e","#9665a1"],["#478c58","#cc83b0","#6b64a9","#99552b","#a270ae"]],"165":[["#00704e","#ab7ebf","#90511e","#385d99","#ab5e7d"],["#3a9a76","#b78acc","#9d5c2b","#4368a5","#b86a89"]],"240":[["#005886","#ab8f3d","#a2597d","#316d36","#cd845b"],["#3582b2","#b89b4a","#af6489","#3d7941","#d38a61"]],"255":[["#25538b","#c48050","#556d21","#b56478","#897b24"],["#4d7cb8","#d18c5c","#61792e","#c27083","#958732"]],"270":[["#3c4d8d","#9e9541","#934e29","#299476","#9b7223"],["#6276b9","#aaa14e","#a05935","#39a182","#a77e31"]],"285":[["#4e488a","#8c9b4c","#8d5314","#009488","#8e7922"],["#7470b6","#98a758","#9a5f23","#21a195","#9a8530"]],"300":[["#5c4384","#76a15d","#865900","#009394","#897b24"],["#846bb0","#82ad69","#926416","#14a0a0","#958732"]],"315":[["#683e7a","#58a575","#7f5d00","#00929e","#7e7f2b"],["#9266a5","#64b281","#8b690f","#159eab","#8a8c38"]],"330":[["#723a6e","#4ba67f","#6b6703","#0779a0","#57894c"],["#9d6298","#59b38b","#767219","#2085ad","#629657"]],"345":[["#7a3760","#76a15d","#237da9","#8f6712","#118e77"],["#a65f89","#82ad69","#328ab6","#9b7223","#289b82"]]};
 var CPAL_PRE={
   opaca:{n:'Opaca',l:['#285388','#d29661','#5e6b1e','#9b5472','#a28137'],d:['#507cb5','#cb905b','#6a762c','#a8607d','#ae8d44']},
@@ -2958,25 +2976,36 @@ function labHex(L,C,h){var a=C*Math.cos(h*Math.PI/180),b=C*Math.sin(h*Math.PI/18
   var l=Math.pow(L+0.3963377774*a+0.2158037573*b,3),m=Math.pow(L-0.1055613458*a-0.0638541728*b,3),q=Math.pow(L-0.0894841775*a-1.2914855480*b,3);
   var r=[4.0767416621*l-3.3077115913*m+0.2309699292*q,-1.2684380046*l+2.6097574011*m-0.3413193965*q,-0.0041960863*l-0.7034186147*m+1.7076147010*q];
   return '#'+r.map(function(x){x=Math.max(0,Math.min(1,x));x=x<=0.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-0.055;var v=Math.round(x*255).toString(16);return v.length<2?'0'+v:v}).join('')}
-function cpalCfg(){S.cpal=S.cpal||{};if(!S.cpal.src)S.cpal.src='auto';if(!S.cpal.p||(S.cpal.p==='pastello'&&!S.cpal.ch))S.cpal.p='opaca';return S.cpal}
+function cpalCfg(){S.cpal=S.cpal||{};if(!S.cpal.mv){S.cpal.mv=1;S.cpal.src='mono'}if(!S.cpal.src)S.cpal.src='mono';if(!S.cpal.p||(S.cpal.p==='pastello'&&!S.cpal.ch))S.cpal.p='opaca';return S.cpal}
 function cpalAndroid(dark){if((S.pal||'sys')==='orange')return null;var P=window.__palGet&&window.__palGet();if(!P||!P.a1)return null;
   var h=hexLab(P.a1[7])[2],best=null,bd=999;Object.keys(CPAL_TBL).forEach(function(k){var d=Math.abs(((+k-h)%360+540)%360-180);if(d<bd){bd=d;best=k}});var e=best!=null&&CPAL_TBL[best];return e?{v:e[dark?1:0],h:+best}:null}
-function cpalCur(dark){var c=cpalCfg();
+function hexMix(a,b,t){return '#'+[1,3,5].map(function(i){var v=Math.round(parseInt(a.substr(i,2),16)*t+parseInt(b.substr(i,2),16)*(1-t)).toString(16);return v.length<2?'0'+v:v}).join('')}
+/* colore principale (--pr: Android, scelto o arancio) e grigi. L'opacità è già fusa con lo sfondo delle schede: i colori sono pieni e non cambiano se si sovrappongono.
+   Ordine: s1 colore, s2 grigio estremo, s3 colore al 50%, s4 tono per le medie sopra le barre, s5 altro grigio o tono */
+function cpalMono(dark){var cs=getComputedStyle(document.documentElement),g=function(k,d){var v=cs.getPropertyValue(k).trim();return /^#[0-9a-f]{6}$/i.test(v)?v:d},a=g('--pr',dark?'#D97757':'#C15F3C'),f=g('--sf',dark?'#2F2E2B':'#FBFAF7');
+  var v=dark?[a,'#F1EFE8',hexMix(a,f,.48),'#9E9B92',hexMix(a,'#FFFFFF',.42)]:[a,'#3F3E3A',hexMix(a,f,.5),hexMix(a,'#1F1E1D',.42),'#8C8980'];
+  var G=dark?['#F1EFE8','#C9C6BD','#9E9B92','#7E7B73','#67645D','#55534D']:['#3F3E3A','#605E58','#7C7971','#9C998F','#B9B6AC','#D0CDC3'],T=[1,.78,.6,.45,.32,.22],l=[];
+  T.forEach(function(t,i){l.push(hexMix(a,f,t),G[i])});return {v:v,from:'mono',l:l,av:dark?v[1]:v[3]}}
+function cpalCur(dark){var c=cpalCfg();if(c.src==='mono')return cpalMono(dark);
   if(c.src==='auto'){var a=cpalAndroid(dark);if(a)return {v:a.v,from:'android'}}
   if(c.p==='custom'&&c.cu&&c.cu.length===5)return {v:dark?c.cu.map(function(x){var o=hexLab(x);return labHex(Math.min(0.77,o[0]+0.05),o[1],o[2])}):c.cu,from:'custom'};
   var pr=CPAL_PRE[c.p]||CPAL_PRE.pastello;return {v:pr[dark?'d':'l'],from:'preset'}}
-function cpalApply(dark){var v=cpalCur(dark).v,R=document.documentElement,i;
+function cpalApply(dark){var cu=cpalCur(dark),v=cu.v,R=document.documentElement,i;
   for(i=0;i<5;i++)R.style.setProperty('--s'+(i+1),v[i]);
+  /* linea della media: di solito il colore principale, qui un tono diverso dalle barre */
+  if(cu.av)R.style.setProperty('--av',cu.av);else R.style.removeProperty('--av');
   /* 12 colori per le serie lunghe: i 5 della palette e 7 varianti con tinta spostata */
-  for(i=0;i<12;i++){var c=i<5?v[i]:(function(){var o=hexLab(v[i%5]);return labHex(Math.max(0.5,Math.min(0.76,o[0]+(i<10?0.08:-0.08))),o[1],(o[2]+(i<10?35:-35)+360)%360)})();R.style.setProperty('--c'+(i+1),c)}}
+  for(i=0;i<12;i++){var c=cu.l?cu.l[i]:i<5?v[i]:(function(){var o=hexLab(v[i%5]);return labHex(Math.max(0.5,Math.min(0.76,o[0]+(i<10?0.08:-0.08))),o[1],(o[2]+(i<10?35:-35)+360)%360)})();R.style.setProperty('--c'+(i+1),c)}}
 function cpalHTML(){
   var c=cpalCfg(),dk=document.documentElement.getAttribute('data-theme')==='dark',cur=cpalCur(dk),andr=cpalAndroid(dk);
-  var h='<div class="nt" style="margin:14px 4px 6px">Colori dei grafici</div>';
-  if(c.src!=='auto'||!andr){
+  var h='<div class="nt" style="margin:14px 4px 6px">Colori dei grafici</div><div class="seg">'+[['mono','Tono su tono'],['auto','Dal colore'],['pal','Palette']].map(function(x){return '<button class="'+(c.src===x[0]?'on':'')+'" data-a="cpsrc" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+  if(c.src==='mono')h+='<p class="nt" style="margin:8px 4px 0">Il colore principale dell’app a varie intensità, più una scala di grigi. Cambia da sola se cambi colore.</p>';
+  var ed=c.src==='pal'||(c.src==='auto'&&!andr);
+  if(ed){
     h+='<div class="cc" style="margin-top:8px">'+Object.keys(CPAL_PRE).map(function(k){return '<button class="'+(c.p===k?'on':'')+'" data-a="cppre" data-v="'+k+'">'+CPAL_PRE[k].n+'</button>'}).join('')+'<button class="'+(c.p==='custom'?'on':'')+'" data-a="cppre" data-v="custom">Personalizzata</button></div>';
   }
-  h+='<div class="cpsw">'+cur.v.map(function(x,i){return (c.src!=='auto'||!andr)?'<label class="cps" style="background:'+x+'"><input type="color" data-f="cpc" data-i="'+i+'" value="'+x+'" aria-label="Colore '+(i+1)+'"></label>':'<span class="cps" style="background:'+x+'"></span>'}).join('')+'</div>';
-  if(c.src!=='auto'||!andr)h+='<p class="nt" style="margin:6px 4px 0">Tocca un colore per cambiarlo: la palette diventa «Personalizzata». In tema scuro i colori si schiariscono un poco da soli.</p>';
+  h+='<div class="cpsw">'+cur.v.map(function(x,i){return ed?'<label class="cps" style="background:'+x+'"><input type="color" data-f="cpc" data-i="'+i+'" value="'+x+'" aria-label="Colore '+(i+1)+'"></label>':'<span class="cps" style="background:'+x+'"></span>'}).join('')+'</div>';
+  if(ed)h+='<p class="nt" style="margin:6px 4px 0">Tocca un colore per cambiarlo: la palette diventa «Personalizzata». In tema scuro i colori si schiariscono un poco da soli.</p>';
   return h;
 }
 
@@ -4106,10 +4135,10 @@ function histCharts(win){
     var st=grpStat(g.days);
     return {l:g.lab,tip:st.reg?g.name+' · media '+k0(st.avg.k)+' kcal/giorno ('+sgn(st.avg.k-TG.k,0)+' vs target) · P '+Math.round(st.avg.p)+' · C '+Math.round(st.avg.c)+' · G '+Math.round(st.avg.g)+' · '+grpTxt(st):g.name+' · nessun dato',faded:st.faded,segs:st.reg?[{v:st.avg.p*4,c:'var(--s1)'},{v:st.avg.c*4,c:'var(--s2)'},{v:st.avg.g*9,c:'var(--s3)'}]:[]}
   }),ref:{y:TG.k,label:'target '+k0(TG.k)},avg:whole.full?{y:whole.avg.k,label:'media '+k0(whole.avg.k)}:null,label:'Calorie per '+unit,maxl:7});
-  h+=legend([{n:'Proteine',c:'var(--s1)'},{n:'Carboidrati',c:'var(--s2)'},{n:'Grassi',c:'var(--s3)'}].concat(whole.full?[{n:'Media del periodo',c:'var(--pr)',line:true}]:[]),true)+'</div>';
+  h+=legend([{n:'Proteine',c:'var(--s1)'},{n:'Carboidrati',c:'var(--s2)'},{n:'Grassi',c:'var(--s3)'}].concat(whole.full?[{n:'Media del periodo',c:'var(--av,var(--pr))',line:true}]:[]),true)+'</div>';
   // 2. nutriente scelto
   var m=HMET_D[hMetric];
-  h+='<div class="card"><div class="cd">Andamento per nutriente</div>'+chips([['p','Proteine'],['c','Carboidrati'],['g','Grassi'],['f','Fibre']],hMetric,'hmetric');
+  h+='<div class="card"'+(hMetric==='c'||hMetric==='f'?' style="--av:var(--pr)"':'')+'><div class="cd">Andamento per nutriente</div>'+chips([['p','Proteine'],['c','Carboidrati'],['g','Grassi'],['f','Fibre']],hMetric,'hmetric');
   h+=barChart({bars:gs.map(function(g){
     if(g.single){var d=g.single,v=d.t?d.t[hMetric]:0;return {l:g.lab,tip:d.t?dlong(d.k)+' · '+m[0]+' '+f1(v)+' g'+(m[4]?' (minimo '+m[2]+' g)':' (target '+m[2]+' g)')+(d.full?'':' · giornata parziale'):dlong(d.k)+' · nessun dato',faded:d.t&&!d.full,segs:d.t?[{v:v,c:m[3]}]:[]}}
     var st=grpStat(g.days),v=st.avg[hMetric];
@@ -4303,13 +4332,13 @@ function wChart(){
   if(mov){
     var av=pts.map(function(p){var sum=0,n=0;L.forEach(function(q){var d=dayDiff(q[0],p[0]);if(d>=0&&d<7){sum+=q[1];n++}});return {x:dayDiff(c.start,p[0]),y:sum/n,tip:'Media mobile 7 giorni al '+dshort(p[0])+': '+fmt(sum/n)+' kg ('+n+(n===1?' pesata':' pesate')+')'}});
     ser.push({c:'var(--s1)',pts:dPts,line:c.span<=7,small:c.span>7,w:1.5});
-    ser.push({c:'var(--pr)',pts:av,w:2.4});
-    legItems=[{n:'Pesata giornaliera',c:'var(--s1)'},{n:'Media mobile 7 giorni',c:'var(--pr)',line:true}];
+    ser.push({c:'var(--av,var(--pr))',pts:av,w:2.4});
+    legItems=[{n:'Pesata giornaliera',c:'var(--s1)'},{n:'Media mobile 7 giorni',c:'var(--av,var(--pr))',line:true}];
   }else{
     var wa=wkAvgs().filter(function(w){var mid=addDays(w.s,3);return mid>=c.start&&mid<=c.end||(w.s>=c.start&&w.s<=c.end)}).map(function(w){var mid=addDays(w.s,3);return {x:Math.max(0,Math.min(c.span,dayDiff(c.start,mid))),y:w.avg,tip:'Sett. '+wRange(w.s,addDays(w.s,6))+' · media '+fmt(w.avg)+' kg · '+w.n+(w.n===1?' pesata':' pesate')+' · min '+fmt(w.mn)+' – max '+fmt(w.mx)}});
     if(daily)ser.push({c:'var(--s1)',pts:dPts.map(function(p){return {x:p.x,y:p.y,tip:p.tip}}),line:false,small:true});
-    ser.push({c:'var(--pr)',pts:wa,w:2.4});
-    legItems=(daily?[{n:'Pesata giornaliera',c:'var(--s1)'}]:[]).concat([{n:'Media settimanale',c:'var(--pr)',line:true}]);
+    ser.push({c:'var(--av,var(--pr))',pts:wa,w:2.4});
+    legItems=(daily?[{n:'Pesata giornaliera',c:'var(--s1)'}]:[]).concat([{n:'Media settimanale',c:'var(--av,var(--pr))',line:true}]);
   }
   var n=c.span+1;
   if(c.span<=7){for(i=0;i<=c.span;i++){var kk=addDays(c.start,i);xt.push([i,WD[dparse(kk).getDay()].slice(0,3)+' '+dparse(kk).getDate()])}}
@@ -4613,7 +4642,7 @@ function dietWeeksCard(){
     var st=w.st,lab=dparse(w.s).getDate()+'/'+(dparse(w.s).getMonth()+1),nm='Settimana '+wRange(w.s,addDays(w.s,6));
     return {l:lab,tip:st.reg?nm+' · media '+k0(st.avg.k)+' kcal/giorno ('+sgn(st.avg.k-tgAt(w.s).k,0)+' vs target) · P '+Math.round(st.avg.p)+' · C '+Math.round(st.avg.c)+' · G '+Math.round(st.avg.g)+' · fibre '+Math.round(st.avg.f)+' · '+grpTxt(st):nm+' · nessun dato',faded:st.faded,segs:st.reg?[{v:st.avg.p*4,c:'var(--s1)'},{v:st.avg.c*4,c:'var(--s2)'},{v:st.avg.g*9,c:'var(--s3)'}]:[]}
   }),ref:{y:TG.k,label:'target '+k0(TG.k)},avg:tot.full?{y:tot.avg.k,label:'media '+k0(tot.avg.k)}:null,label:'Calorie medie per settimana',maxl:8});
-  h+=legend([{n:'Proteine',c:'var(--s1)'},{n:'Carboidrati',c:'var(--s2)'},{n:'Grassi',c:'var(--s3)'}].concat(tot.full?[{n:'Media delle settimane',c:'var(--pr)',line:true}]:[]),true);
+  h+=legend([{n:'Proteine',c:'var(--s1)'},{n:'Carboidrati',c:'var(--s2)'},{n:'Grassi',c:'var(--s3)'}].concat(tot.full?[{n:'Media delle settimane',c:'var(--av,var(--pr))',line:true}]:[]),true);
   h+='<div style="margin-top:10px">';
   shown.slice().reverse().forEach(function(w){
     var st=w.st,a=st.avg,dk=a.k-tgAt(w.s).k,ndays=w.days.length;
@@ -4827,8 +4856,8 @@ function homeHist(){
   h+=corrHTML();
   if(M3.length){var a=m3Adh();
   h+='<div class="card"><div class="cd">'+esc(CF.m3.n)+': esercizi eseguiti per settimana</div><p class="nt" style="margin:0 0 6px">Su '+M3.length+' esercizi in scheda. '+esc(CF.m3.nt||'')+'</p>';
-  h+=barChart({bars:a.map(function(c,i){return {l:'S'+(i+1),tip:'Settimana '+(i+1)+': '+c.v+' registrati · '+c.n+' non registrati · '+c.x+' non eseguiti (lavori) · '+c.s+' seduta non svolta',segs:[{v:c.v,c:'var(--s3)'},{v:c.n,c:'var(--s4)'},{v:c.x,c:'var(--mu)'},{v:c.s,c:'var(--sf3)'}]}}),ymax:M3.length,h:170,label:'Esercizi eseguiti per settimana',yf:function(v){return String(Math.round(v))}});
-  h+=legend([{n:'Registrato',c:'var(--s3)'},{n:'Non registrato',c:'var(--s4)'},{n:'Stop lavori',c:'var(--mu)'},{n:'Seduta non svolta',c:'var(--sf3)'}],true)+'</div>'}
+  h+=barChart({bars:a.map(function(c,i){return {l:'S'+(i+1),tip:'Settimana '+(i+1)+': '+c.v+' registrati · '+c.n+' non registrati · '+c.x+' non eseguiti (lavori) · '+c.s+' seduta non svolta',segs:[{v:c.v,c:'var(--s3)'},{v:c.n,c:'var(--s1)'},{v:c.x,c:'var(--mu)'},{v:c.s,c:'var(--sf3)'}]}}),ymax:M3.length,h:170,label:'Esercizi eseguiti per settimana',yf:function(v){return String(Math.round(v))}});
+  h+=legend([{n:'Registrato',c:'var(--s3)'},{n:'Non registrato',c:'var(--s1)'},{n:'Stop lavori',c:'var(--mu)'},{n:'Seduta non svolta',c:'var(--sf3)'}],true)+'</div>'}
   return h;
 }
 function homeGym(){
@@ -5442,7 +5471,7 @@ var A={
   },
   cdel:function(t){var r=dayRec(false);if(!r)return;var k=t.dataset.k;(r.x[k]||[]).splice(+t.dataset.i,1);saveSoon();render()},
   scrsw:function(t){var k=t.dataset.k;S[k]=S[k]===0?1:0;saveNow(true);scrApply();render()},
-  navst:function(t){S.nav=t.dataset.v==='fixed'?'fixed':'float';saveNow(true);applyTheme();render()},
+  navst:function(t){S.nav=t.dataset.v;S.nav=navOf();saveNow(true);applyTheme();render()},
   theme:function(t){S.theme=t.dataset.v;saveNow(true);applyTheme();render()},
   hcconn:function(){hcInit();S.hc.on=1;S.hc.err='';saveNow(true);if(!hcNative())return toast('Solo nell’app Android');try{AB.hcRequest()}catch(e){AB.hcSettings()}},
   'hctg-w':function(){hcInit();S.hc.w=S.hc.w?0:1;saveNow(true);render();if(S.hc.w)hcSync()},
@@ -5462,7 +5491,7 @@ var A={
   labdel:function(t){confirmBox('Eliminare queste analisi?','Elimina',function(){S.labs=(S.labs||[]).filter(function(q){return q.id!==t.dataset.id});saveNow(true);render()},true)},
   labk:function(t){labKey=t.dataset.k;render()},
   bpadd:function(){var n=new Date();formModal('Pressione arteriosa',[{k:'d',l:'Data',t:'date',v:todayKey()},{k:'h',l:'Ora',t:'time',v:pad(n.getHours())+':'+pad(n.getMinutes())},{k:'s',l:'Massima (sistolica, mmHg)',t:'num',v:'',pair:1},{k:'di',l:'Minima (diastolica, mmHg)',t:'num',v:'',pairEnd:1}],function(v){var sy=num(v.s),di=num(v.di);if(!(sy>60&&sy<260&&di>30&&di<160)){toast('Valori non validi');return false}S.bp=S.bp||[];S.bp.push({id:uid(),t:atTime(v.d||todayKey(),v.h||'08:00'),s:Math.round(sy),di:Math.round(di)});saveNow(true);render()})},
-  cpsrc:function(t){cpalCfg().src=t.dataset.v==='auto'?'auto':'pal';saveNow(true);applyTheme();render()},
+  cpsrc:function(t){cpalCfg().src=t.dataset.v;saveNow(true);applyTheme();render()},
   cppre:function(t){var c=cpalCfg();c.ch=1;if(t.dataset.v==='custom'&&!c.cu){c.cu=cpalCur(false).v.slice()}c.p=t.dataset.v;if(c.src==='auto'&&!cpalAndroid(false))c.src='pal';saveNow(true);applyTheme();render()},
   hcset:function(){try{AB.hcSettings()}catch(e){}},
   hcnow:function(){hcSync(true);hcRead(true)},
@@ -5963,7 +5992,7 @@ function cmpCard(){var P=progs(),I=[['peso','Peso medio','kg',2]].concat(HCX,HM.
   if(two)h+=legend([{n:'Previste',c:'var(--s1)'},{n:'Mangiate (media dei giorni completi)',c:'var(--s2)',line:1}]);
   return h+'<p class="vn">'+({peso:'Media delle pesate di ogni programmazione.',wr:'Variazione media di peso per settimana.',set:'Media sulle settimane allenate.',vol:'Carico × ripetizioni, media sulle settimane allenate.',cdm:'Media sulle settimane allenate.',ses:'Sedute di pesi con almeno una serie fatta.'}[c[0]]||(c[2]==='cm'?'Ultima misura di ogni programmazione.':'Obiettivi del giorno, media del periodo.'))+'</p></div>'}
 /* peso settimana per settimana, dall'inizio di ognuna */
-function cmpWeight(){var C=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'],P=progs().map(function(p){var W={};wList().forEach(function(q){if(q[0]<p.a||q[0]>p.b)return;var i=Math.floor(dayDiff(p.a,q[0])/7);(W[i]=W[i]||[]).push(q[1])});
+function cmpWeight(){var C=['var(--s1)','var(--s2)','var(--s3)','var(--s5)','var(--s4)'],P=progs().map(function(p){var W={};wList().forEach(function(q){if(q[0]<p.a||q[0]>p.b)return;var i=Math.floor(dayDiff(p.a,q[0])/7);(W[i]=W[i]||[]).push(q[1])});
     var k=Object.keys(W).map(Number).sort(function(a,b){return a-b});return {p:p,k:k,W:W}}).filter(function(o){return o.k.length>1}).slice(-5);if(P.length<2)return '';
   var mx=1,S1=P.map(function(o,j){var b=null;return {c:C[j],w:2.2,pts:o.k.map(function(i){var a=o.W[i],m=a.reduce(function(s,v){return s+v},0)/a.length;if(b==null)b=m;mx=Math.max(mx,i);return {x:i,y:m-b,tip:o.p.n+', settimana '+(i+1)+': '+fmt(m)+' kg ('+sgn(m-b,2)+')'}})}});
   var xt=[],st=mx>12?4:mx>6?2:1;for(var i=0;i<=mx;i+=st)xt.push([i,'S'+(i+1)]);
@@ -6668,7 +6697,7 @@ function setHTML(){
     h+='<div class="st '+(d?'w':'o')+'"><div>'+(d?'<b>Modifiche non ancora salvate in un backup.</b>':'<b>Backup aggiornato.</b>')+'<br>Ultimo backup: '+fmtDate(S.lastBackup)+'</div></div><button class="btn pri blk" data-a="export" style="margin-bottom:10px">'+ic('save',20)+'Salva backup HTML</button><button class="btn tn blk" data-a="import">'+ic('open',20)+'Importa backup o aggiornamento</button><input type="file" id="fin" accept=".html,.json,.txt,.md,text/html,application/json,text/plain" style="display:none">';
     h+='<p class="nt" style="margin:14px 4px">Il backup è un file HTML completo: contiene schede, carichi, note, peso, misure e diario della dieta. Si apre con qualsiasi browser oppure si reimporta qui. I dati restano comunque nell’app, ma spariscono se la disinstalli: salva un backup prima di aggiornare o cambiare telefono.</p>';
     if(hp)h+='<button class="btn blk" data-a="undo">Annulla l’ultima importazione</button>';return h}
-  if(setSec==='asp')return h+'<div class="h2">Tema</div>'+seg([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto','theme')+'<div class="h2" style="margin-top:18px">Barra in basso</div>'+seg([['float','Flottante'],['fixed','Fissa']],S.nav==='fixed'?'fixed':'float','navst')+scrHTML()+webColHTML()+cpalHTML()+'<div class="h2" style="margin:18px 4px 8px">Panoramica</div><button class="btn blk" data-a="ovedit">Personalizza la Panoramica</button>';
+  if(setSec==='asp')return h+'<div class="h2">Tema</div>'+seg([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto','theme')+'<div class="h2" style="margin-top:18px">Barra in basso</div>'+seg([['float','Flottante'],['round','Arrotondata'],['fixed','Fissa']],navOf(),'navst')+(navOf()==='round'?'<p class="nt" style="margin:8px 4px 0">'+(scrR()?'Segue la curva degli angoli del tuo schermo.':'Questo dispositivo non dice quanto sono curvi i suoi angoli: la barra è arrotondata al massimo.')+'</p>':'')+scrHTML()+webColHTML()+cpalHTML()+'<div class="h2" style="margin:18px 4px 8px">Panoramica</div><button class="btn blk" data-a="ovedit">Personalizza la Panoramica</button>';
   if(setSec==='not')return h+webTimer();if(setSec==='web')return h+webHTML();
   if(setSec==='hc')return h+hcHTML();
   if(setSec==='die')return h+'<div class="card"><div class="hch"><div class="cd">Obiettivi del giorno</div><button class="lnk" data-a="uedit">Modifica</button></div><p class="nt" style="margin:4px 0 0">'+k0(TG.k)+' kcal · proteine '+TG.p+' g · carboidrati '+TG.c+' g · grassi '+TG.g+' g · fibre almeno '+TG.f+' g</p></div><div class="card"><div class="hch"><div class="cd">Liquidi</div><button class="lnk" data-a="lqgoal">Modifica</button></div><p class="nt" style="margin:4px 0 0">Obiettivo: '+lqL(lqGoal())+' L da bere al giorno</p></div>'+priHTML();
