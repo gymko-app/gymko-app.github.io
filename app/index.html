@@ -16,6 +16,8 @@
 <title>Gymko</title>
 <script>
 /* colori di sistema Android 12+ (Material You): scale tonali 0..1000 lette dal sistema e mappate sui ruoli dell'app */
+/* spazio della linea dei gesti in fondo, in px: lo manda l'app Android */
+window.__sb=function(v){var R=document.documentElement;R.style.setProperty('--sb',v+'px')};
 window.__palT=[0,10,50,100,200,300,400,500,600,700,800,900,1000];
 /* colore principale scelto dall'utente (solo web): dal colore nasce una palette con gli stessi toni di quella di Android 12+,
    così app e grafici usano le regole che hanno già. Niente colore scelto = arancio originale. */
@@ -55,7 +57,7 @@ window.__palApply=function(dark,mode){
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Roboto,"Segoe UI",sans-serif}
 /* spazio sotto: di solito env(), su Android 15+ lo passa l'app perche' la pagina arriva fino al bordo */
 :root{--sb:env(safe-area-inset-bottom,0px);--nb:calc(12px + var(--sb))}
-html.web{--nb:max(12px,calc(var(--sb) - 10px))}html[data-nav=fixed]{--nb:calc(8px + var(--sb))} /* --nb: distanza della barra dal fondo; su iPhone la linea di Home e' sottile */
+html.web{--nb:max(12px,calc(var(--sb) - 10px))}html[data-nav=fixed]{--nb:max(8px,calc(var(--sb) - 10px))} /* --nb: distanza della barra dal fondo; su iPhone la linea di Home e' sottile */
 body{padding-bottom:calc(112px + var(--sb))}
 svg{display:block;flex:0 0 auto}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -255,8 +257,8 @@ nav{position:fixed;left:14px;right:14px;bottom:var(--nb);z-index:6;display:flex;
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (background:color-mix(in srgb,red 50%,transparent)){nav{background:color-mix(in srgb,var(--sf) 74%,transparent);border-color:color-mix(in srgb,var(--ol) 75%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)}}
 [data-theme=dark] nav{box-shadow:0 8px 28px rgba(0,0,0,.42),0 1px 4px rgba(0,0,0,.3)}
 /* barra fissa, a scelta in Impostazioni › Aspetto (S.nav) */
-html[data-nav=fixed] nav{left:0;right:0;bottom:0;background:var(--bg);border:0;border-top:1px solid var(--ol);border-radius:0;padding:8px 4px calc(8px + var(--sb));box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-html[data-nav=fixed] nav button i{border-color:var(--bg)}
+/* stesso vetro della flottante; in fondo tiene solo lo spazio che serve alla linea di sistema */
+html[data-nav=fixed] nav{left:0;right:0;bottom:0;border-width:1px 0 0;border-radius:0;padding:8px 4px var(--nb);box-shadow:none}
 @media(min-width:720px){html[data-nav=fixed] nav{padding-left:calc(50vw - 340px);padding-right:calc(50vw - 340px)}}
 /* tablet e computer: colonna al centro, altrimenti i grafici si ingrandiscono con la pagina */
 @media(min-width:720px){#hdr,main{padding-left:calc(50vw - 340px);padding-right:calc(50vw - 340px)}nav{left:calc(50vw - 340px);right:calc(50vw - 340px)}#modal .sheet,.mghost .sheet{max-width:680px;margin-inline:auto}}
@@ -718,7 +720,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='6.0',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='6.2',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -6549,7 +6551,7 @@ var VERD='29/12/2026',REQT='',REQTO='=02bj5CbpFWbnB0bm5Wau82atl3Z';
 var AVU='https://gymko-app.github.io/',AVWEB=!!(window.MESO&&MESO.web);
 function verGt(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0}return false}
 function avParse(t){try{var a=JSON.parse(t)}catch(e){return undefined}if(!a||typeof a!=='object')return undefined;if(!/^\d+\.\d+(\.\d+)?$/.test(String(a.versione||'')))return null;return {versione:String(a.versione),titolo:String(a.titolo||'').slice(0,90),novita:(Array.isArray(a.novita)?a.novita:[]).slice(0,6).map(function(x){return String(x).slice(0,200)})}}
-function avCheck(){if(TEST||S.avoff||S.avd===todayKey()||navigator.onLine===false)return;httpGet(AVU+'avviso.json?g='+todayKey(),function(ok,t){if(ok)avGot(avParse(t))})}
+function avCheck(){if(TEST||S.avoff||S.avd===todayKey()||navigator.onLine===false)return;httpGet(AVU+'novita.json?g='+todayKey(),function(ok,t){if(ok)avGot(avParse(t))})}
 function avGot(a){if(a===undefined)return;if(S.avs==null)S.avs=AVWEB&&a?a.versione:'';S.avd=todayKey();S.avn=a;saveSoon();avShow()}
 function avNew(){return !AVWEB&&S.avn&&verGt(S.avn.versione,VER)}
 function avShow(){var a=S.avn;if(!a||S.avoff||S.avs===a.versione||isModal()||ONB||SCAN||tab==='train'||(AVWEB?verGt(a.versione,VER):!verGt(a.versione,VER)))return;S.avs=a.versione;saveNow(true);

@@ -1,8 +1,12 @@
 {
- "versione": "6.0",
- "titolo": "Barra in basso flottante.",
+ "versione": "6.2",
+ "titolo": "Nuova app da scaricare: questa volta non si installa sopra quella che hai.",
  "novita": [
-  "La barra ora è staccata dai bordi e lascia intravedere la pagina sotto.",
-  "Preferisci quella di prima? In Impostazioni › Aspetto › Barra in basso scegli «Fissa»."
+  "Stiamo lavorando alla versione per il Play Store, quindi Gymko per Android diventa un’app nuova. L’aggiornamento normale non funziona.",
+  "1. Prima salva un backup: Impostazioni › Backup e ripristino.",
+  "2. Tocca «Scarica» e installa la nuova app: per un momento avrai due Gymko.",
+  "3. Aprila, scegli «Ho già un file» e carica il backup.",
+  "4. Controlla che ci sia tutto, poi disinstalla questa e ricollega Health Connect e widget.",
+  "La riga qui sotto («Si installa sopra…») questa volta non vale: senza backup i dati restano solo qui."
  ]
 }
