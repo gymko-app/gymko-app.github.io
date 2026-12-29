@@ -722,7 +722,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='6.3',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='6.4',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -855,7 +855,12 @@ function sysDark(){
   try{if(AB&&AB.isDark)return !!AB.isDark()}catch(e){}
   return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
 }
-function applyTheme(){
+/* Android: barra di sistema nascosta dopo 3 secondi (S.navh) e schermo sempre acceso (S.awk). Assente = sì; 0 = no */
+function scrApply(){try{if(AB&&AB.hideBar)AB.hideBar(S.navh!==0);if(AB&&AB.keepOn)AB.keepOn(S.awk!==0)}catch(e){}}
+function scrHTML(){var can=false,h='';try{can=!!(AB&&AB.hideBar&&AB.canHideBar())}catch(e){}if(!(AB&&AB.keepOn))return '';
+  var sw=function(k,t,d){var on=S[k]!==0;return '<button class="ntg'+(on?' on':'')+'" data-a="scrsw" data-k="'+k+'" role="switch" aria-checked="'+on+'"><span><b>'+t+'</b><small>'+d+'</small></span><i></i></button>'};
+  return '<div class="h2" style="margin-top:18px">Schermo</div><div class="card nset">'+(can?sw('navh','Nascondi la barra di Android','Sparisce dopo 3 secondi. Per rivederla scorri verso l’alto dal bordo in basso.'):'')+sw('awk','Schermo sempre acceso','Finché Gymko è aperto lo schermo non si spegne da solo. Spento, segue le impostazioni del telefono: consuma meno batteria.')+'</div>'}
+function applyTheme(){scrApply();
   document.documentElement.setAttribute('data-nav',S.nav==='fixed'?'fixed':'float');
   var m=S.theme||'auto',d=m==='dark'||(m==='auto'&&sysDark());
   document.documentElement.setAttribute('data-theme',d?'dark':'light');
@@ -5436,6 +5441,7 @@ var A={
     });
   },
   cdel:function(t){var r=dayRec(false);if(!r)return;var k=t.dataset.k;(r.x[k]||[]).splice(+t.dataset.i,1);saveSoon();render()},
+  scrsw:function(t){var k=t.dataset.k;S[k]=S[k]===0?1:0;saveNow(true);scrApply();render()},
   navst:function(t){S.nav=t.dataset.v==='fixed'?'fixed':'float';saveNow(true);applyTheme();render()},
   theme:function(t){S.theme=t.dataset.v;saveNow(true);applyTheme();render()},
   hcconn:function(){hcInit();S.hc.on=1;S.hc.err='';saveNow(true);if(!hcNative())return toast('Solo nell’app Android');try{AB.hcRequest()}catch(e){AB.hcSettings()}},
@@ -6662,7 +6668,7 @@ function setHTML(){
     h+='<div class="st '+(d?'w':'o')+'"><div>'+(d?'<b>Modifiche non ancora salvate in un backup.</b>':'<b>Backup aggiornato.</b>')+'<br>Ultimo backup: '+fmtDate(S.lastBackup)+'</div></div><button class="btn pri blk" data-a="export" style="margin-bottom:10px">'+ic('save',20)+'Salva backup HTML</button><button class="btn tn blk" data-a="import">'+ic('open',20)+'Importa backup o aggiornamento</button><input type="file" id="fin" accept=".html,.json,.txt,.md,text/html,application/json,text/plain" style="display:none">';
     h+='<p class="nt" style="margin:14px 4px">Il backup è un file HTML completo: contiene schede, carichi, note, peso, misure e diario della dieta. Si apre con qualsiasi browser oppure si reimporta qui. I dati restano comunque nell’app, ma spariscono se la disinstalli: salva un backup prima di aggiornare o cambiare telefono.</p>';
     if(hp)h+='<button class="btn blk" data-a="undo">Annulla l’ultima importazione</button>';return h}
-  if(setSec==='asp')return h+'<div class="h2">Tema</div>'+seg([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto','theme')+'<div class="h2" style="margin-top:18px">Barra in basso</div>'+seg([['float','Flottante'],['fixed','Fissa']],S.nav==='fixed'?'fixed':'float','navst')+webColHTML()+cpalHTML()+'<div class="h2" style="margin:18px 4px 8px">Panoramica</div><button class="btn blk" data-a="ovedit">Personalizza la Panoramica</button>';
+  if(setSec==='asp')return h+'<div class="h2">Tema</div>'+seg([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto','theme')+'<div class="h2" style="margin-top:18px">Barra in basso</div>'+seg([['float','Flottante'],['fixed','Fissa']],S.nav==='fixed'?'fixed':'float','navst')+scrHTML()+webColHTML()+cpalHTML()+'<div class="h2" style="margin:18px 4px 8px">Panoramica</div><button class="btn blk" data-a="ovedit">Personalizza la Panoramica</button>';
   if(setSec==='not')return h+webTimer();if(setSec==='web')return h+webHTML();
   if(setSec==='hc')return h+hcHTML();
   if(setSec==='die')return h+'<div class="card"><div class="hch"><div class="cd">Obiettivi del giorno</div><button class="lnk" data-a="uedit">Modifica</button></div><p class="nt" style="margin:4px 0 0">'+k0(TG.k)+' kcal · proteine '+TG.p+' g · carboidrati '+TG.c+' g · grassi '+TG.g+' g · fibre almeno '+TG.f+' g</p></div><div class="card"><div class="hch"><div class="cd">Liquidi</div><button class="lnk" data-a="lqgoal">Modifica</button></div><p class="nt" style="margin:4px 0 0">Obiettivo: '+lqL(lqGoal())+' L da bere al giorno</p></div>'+priHTML();
