@@ -261,11 +261,11 @@ nav{position:fixed;left:14px;right:14px;bottom:var(--nb);z-index:6;display:flex;
 /* barra fissa, a scelta in Impostazioni › Aspetto (S.nav) */
 /* stesso vetro della flottante; in fondo tiene solo lo spazio che serve alla linea di sistema */
 html[data-nav=fixed] nav{left:0;right:0;bottom:0;border-width:1px 0 0;border-radius:0;padding:8px 4px var(--nb);box-shadow:none}
-/* barra arrotondata (S.nav = round): stessa distanza dai lati e dal fondo, angoli paralleli a quelli dello schermo; --nm, --nr e --nh li calcola navFit */
-html[data-nav=round]{--nb:var(--nm,20px)}
-html[data-nav=round] nav{left:var(--nm,20px);right:var(--nm,20px);border-radius:var(--nr,32px);min-height:var(--nh,0);align-items:center;padding-left:12px;padding-right:12px}
-html[data-nav=round] #timer,html[data-nav=round] #toast{left:var(--nm,20px);right:var(--nm,20px)}
-@media(min-width:720px){html[data-nav=round] nav{left:calc(50vw - 340px);right:calc(50vw - 340px)}}
+/* barra flottante: stessa distanza dai lati e dal fondo, angoli paralleli a quelli dello schermo; --nm, --nr e --nh li calcola navFit */
+html[data-nav=float]{--nb:var(--nm,20px)}
+html[data-nav=float] nav{left:var(--nm,20px);right:var(--nm,20px);border-radius:var(--nr,32px);min-height:var(--nh,0);align-items:center;padding-left:12px;padding-right:12px}
+html[data-nav=float] #timer,html[data-nav=float] #toast{left:var(--nm,20px);right:var(--nm,20px)}
+@media(min-width:720px){html[data-nav=float] nav{left:calc(50vw - 340px);right:calc(50vw - 340px)}}
 @media(min-width:720px){html[data-nav=fixed] nav{padding-left:calc(50vw - 340px);padding-right:calc(50vw - 340px)}}
 /* tablet e computer: colonna al centro, altrimenti i grafici si ingrandiscono con la pagina */
 @media(min-width:720px){#hdr,main{padding-left:calc(50vw - 340px);padding-right:calc(50vw - 340px)}nav{left:calc(50vw - 340px);right:calc(50vw - 340px)}#modal .sheet,.mghost .sheet{max-width:680px;margin-inline:auto}}
@@ -727,7 +727,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='6.6',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='6.7',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -865,16 +865,17 @@ function scrApply(){try{if(AB&&AB.hideBar)AB.hideBar(S.navh!==0);if(AB&&AB.keepO
 function scrHTML(){var can=false,h='';try{can=!!(AB&&AB.hideBar&&AB.canHideBar())}catch(e){}if(!(AB&&AB.keepOn))return '';
   var sw=function(k,t,d){var on=S[k]!==0;return '<button class="ntg'+(on?' on':'')+'" data-a="scrsw" data-k="'+k+'" role="switch" aria-checked="'+on+'"><span><b>'+t+'</b><small>'+d+'</small></span><i></i></button>'};
   return '<div class="h2" style="margin-top:18px">Schermo</div><div class="card nset">'+(can?sw('navh','Nascondi la barra di Android','Sparisce dopo 3 secondi. Per rivederla scorri verso l’alto dal bordo in basso.'):'')+sw('awk','Schermo sempre acceso','Finché Gymko è aperto lo schermo non si spegne da solo. Spento, segue le impostazioni del telefono: consuma meno batteria.')+'</div>'}
-/* arrotondata se l'utente non ha mai scelto (dalla 6.6) */
-function navOf(){return S.nav==='fixed'||S.nav==='float'?S.nav:'round'}
+/* due barre: fissa e flottante; 'round' (6.5-6.6) e nessuna scelta valgono flottante */
+function navOf(){return S.nav==='fixed'?'fixed':'float'}
 /* raggio degli angoli dello schermo in punti. Android lo dichiara (SCRR). Su iPhone Safari non lo dice: tabella per misura dello schermo
    (valori di _displayCornerRadius raccolti da ScreenCorners; i modelli da 62 non hanno una fonte Apple pubblica) */
 var IPR={'375x812':40,'414x896':41,'390x844':47.3,'428x926':53.3,'393x852':55,'430x932':55,'402x874':62,'420x912':62,'440x956':62};
 function scrR(){if(window.SCRR>0)return window.SCRR;var a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),u=navigator.userAgent;
   if(/iPhone/.test(u))return IPR[a+'x'+b]||(b/a>2?55:0);if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 18;return 0}
-/* angoli concentrici: raggio della barra = raggio dello schermo - distanza dal bordo. La distanza si sceglie perche' il raggio sia mezza barra */
-function navGeo(R,h){if(!R)return {m:14,r:h/2,h:h};var m=R-h/2;if(m>24){h=Math.min(72,2*(R-24));m=R-h/2}m=Math.max(12,m);return {m:m,r:Math.max(16,Math.min(h/2,R-m)),h:h}}
-function navFit(){var N=document.getElementById('nav'),D=document.documentElement;if(!N||navOf()!=='round')return;D.style.setProperty('--nh','0px');var g=navGeo(scrR(),N.offsetHeight||64);
+/* angoli concentrici: raggio della barra = raggio dello schermo - distanza dal bordo. La distanza si sceglie perche' il raggio sia mezza barra,
+   ma mai sotto 20: con angoli poco curvi (Pixel 8 Pro) la barra finiva schiacciata in basso. Stessi conti in PillArt.geo (pillola del timer) */
+function navGeo(R,h){var m=R-h/2;if(m>24){h=Math.min(72,2*(R-24));m=R-h/2}m=Math.max(20,m);return {m:m,r:R?Math.max(24,Math.min(h/2,R-m)):h/2,h:h}}
+function navFit(){var N=document.getElementById('nav'),D=document.documentElement;if(!N||navOf()!=='float')return;D.style.setProperty('--nh','0px');var g=navGeo(scrR(),N.offsetHeight||64);
   D.style.setProperty('--nm',g.m.toFixed(1)+'px');D.style.setProperty('--nr',g.r.toFixed(1)+'px');D.style.setProperty('--nh',g.h.toFixed(1)+'px')}
 window.__navFit=function(){try{navFit()}catch(e){}};window.addEventListener('resize',window.__navFit);
 function applyTheme(){scrApply();
@@ -1760,8 +1761,11 @@ function nset(){
   if(!n.tm)n.tm={on:1};
   return n;
 }
+/* pillola del timer sopra le altre app: 0 non disponibile, 1 manca il permesso, 2 pronta */
+function pillSt(){try{return AB&&AB.pillState?+AB.pillState():0}catch(e){return 0}}
+function pillPush(){try{if(AB&&AB.pillOn)AB.pillOn(!!nset().tm.pill)}catch(e){}}
 function crTimes(){return nset().cr.times.slice().sort()}
-function crPush(){
+function crPush(){pillPush();
   try{if(!AB||!AB.creaConfig)return;var c=nset().cr;AB.creaConfig(!!c.on,crTimes().map(function(t){var a=t.split(':');return (+a[0])*60+(+a[1])}).join(','),c.msg||'')}catch(e){}
 }
 /* promemoria nativi: comunica al telefono se la creatina di oggi è segnata; legge quella segnata dalla notifica */
@@ -4456,6 +4460,8 @@ function notifHTML(){
   /* timer */
   h+='<div class="card nset"><div class="nseth"><b>Timer di recupero</b><small>Anello con il tempo che scorre nella tendina e avviso quando il recupero è finito, anche a schermo spento.</small></div>';
   h+=tg('ntm',n.tm.on!==0,'Notifiche del timer','Se le spegni, il timer funziona solo con l’app aperta');
+  var ps=pillSt();if(ps&&n.tm.on!==0){h+=tg('npill',n.tm.pill&&ps===2,'Pillola in alto','Quando esci da Gymko il tempo resta in alto, attorno alla fotocamera, sopra le altre app');
+    if(n.tm.pill&&ps===1)h+='<div class="st w" style="margin-top:8px"><div>Manca il permesso: nella pagina che si apre scegli Gymko e attiva «Mostra sopra altre app».<br>Se è bloccato: impostazioni del telefono › App › Gymko › menu ⋮ › Consenti impostazioni con limitazioni. Poi riprova.</div></div><button class="btn pri blk" data-a="npillp" style="margin-top:8px">Dai il permesso</button>'}
   if(nat0&&n.tm.on!==0)h+='<div class="nrow" style="margin-top:10px"><button class="btn" data-a="testnotif">Prova timer (8 s)</button><button class="btn" data-a="nsys" data-c="timer_done2">Suono avviso</button></div>';
   h+='</div>';
   if(nat0)h+='<button class="btn blk" data-a="nsys" data-c="" style="margin-bottom:8px">Tutte le impostazioni di sistema delle notifiche</button>';
@@ -5005,13 +5011,14 @@ var T=null,actx=null;
 function clock(s){return Math.floor(s/60)+':'+pad(s%60)}
 function nat(sec,label){try{if(nset().tm.on===0)return;if(AB&&AB.timerStart)AB.timerStart(Math.max(1,Math.round(sec)),label||'')}catch(e){}}
 function natStop(){try{if(AB&&AB.timerStop)AB.timerStop()}catch(e){}}
+/* barra del timer nell'app */
+function tmDraw(){$('#timer').innerHTML='<span>Recupero</span><b id="tm"></b><button data-a="t-">−15</button><button data-a="t+">+15</button><button data-a="tstop" aria-label="Chiudi">✕</button>';T.iv=setInterval(tick,250);tick()}
 function remain(){return Math.ceil((T.end-Date.now())/1000)}
 function startTimer(sec,label){
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.resume)actx.resume()}catch(e){}
   T=T||{};clearInterval(T.iv);if(T.wk){delete T.wk;delete T.pz;wkSave();$('#timer').className=''}T.over=false;T.end=Date.now()+sec*1000;T.label=label||'';
   nat(sec,T.label);
-  $('#timer').innerHTML='<span>Recupero</span><b id="tm"></b><button data-a="t-">−15</button><button data-a="t+">+15</button><button data-a="tstop" aria-label="Chiudi">✕</button>';
-  T.iv=setInterval(tick,250);tick();
+  tmDraw();
 }
 function tick(){
   if(!T)return;
@@ -5063,9 +5070,11 @@ function syncTimer(){
   if(!T)return;
   if(T.wk){try{if(!T.pz&&AB&&AB.timerEnd&&AB.timerEnd()===0&&nset().tm.on!==0&&wkLeft()>2){stopTimer();return}}catch(e){}wkTick();return}
   try{if(AB&&AB.timerEnd&&AB.timerEnd()===0&&remain()>2){clearInterval(T.iv);T=null;$('#timer').innerHTML='';return}}catch(e){}
+  /* «+15» premuto nella pillola: la fine e' cambiata mentre l'app era dietro */
+  try{var ne=AB&&AB.timerEnd?+AB.timerEnd():0;if(ne>Date.now()+500&&Math.abs(ne-T.end)>1500){clearInterval(T.iv);T.end=ne;T.over=false;tmDraw();return}}catch(e){}
   tick();
 }
-window.__resume=function(){try{avCheck();avShow()}catch(e){}syncTimer();crSync();wgTakeW();wgSoon();try{hcRead();hcSoon()}catch(e){}};
+window.__resume=function(){try{avCheck();avShow()}catch(e){}syncTimer();pillPush();if(setSec==='not'&&$('[data-a=npill]'))render();crSync();wgTakeW();wgSoon();try{hcRead();hcSoon()}catch(e){}};
 window.__go=function(g){
   try{
     if(g==='w'){tab='home';homeMode='bio';bioSec='peso';render();window.scrollTo(0,0);return}
@@ -5639,6 +5648,8 @@ var A={
   wgdemo:function(t){try{AB.widgetDemo(+t.dataset.m);wgPush();toast(+t.dataset.m<0?'Widget in automatico':'Anteprima widget attiva')}catch(e){}render()},
   ncr:function(){var c=nset().cr;c.on=c.on?0:1;saveSoon();crPush();render()},
   ntm:function(){var n=nset();n.tm.on=n.tm.on===0?1:0;if(n.tm.on===0)natStop();saveSoon();render()},
+  npill:function(){var n=nset(),ps=pillSt();if(n.tm.pill&&ps===2)n.tm.pill=0;else{n.tm.pill=1;if(ps===1)try{AB.pillAsk()}catch(e){}}pillPush();saveSoon();render()},
+  npillp:function(){try{AB.pillAsk()}catch(e){}},
   ncrdel:function(t){var c=nset().cr;c.times=c.times.filter(function(x){return x!==t.dataset.v});saveSoon();crPush();render()},
   ncradd:function(){var e=$('#ncrt'),v=e&&e.value;if(!/^\d{2}:\d{2}$/.test(v||'')){toast('Scegli un orario');return}var c=nset().cr;if(c.times.indexOf(v)>=0){toast('Orario già presente');return}c.times.push(v);saveSoon();crPush();render();toast('Promemoria alle '+v)},
   ncrdef:function(){nset().cr.times=CR_DEF.slice();saveSoon();crPush();render()},
@@ -6697,7 +6708,7 @@ function setHTML(){
     h+='<div class="st '+(d?'w':'o')+'"><div>'+(d?'<b>Modifiche non ancora salvate in un backup.</b>':'<b>Backup aggiornato.</b>')+'<br>Ultimo backup: '+fmtDate(S.lastBackup)+'</div></div><button class="btn pri blk" data-a="export" style="margin-bottom:10px">'+ic('save',20)+'Salva backup HTML</button><button class="btn tn blk" data-a="import">'+ic('open',20)+'Importa backup o aggiornamento</button><input type="file" id="fin" accept=".html,.json,.txt,.md,text/html,application/json,text/plain" style="display:none">';
     h+='<p class="nt" style="margin:14px 4px">Il backup è un file HTML completo: contiene schede, carichi, note, peso, misure e diario della dieta. Si apre con qualsiasi browser oppure si reimporta qui. I dati restano comunque nell’app, ma spariscono se la disinstalli: salva un backup prima di aggiornare o cambiare telefono.</p>';
     if(hp)h+='<button class="btn blk" data-a="undo">Annulla l’ultima importazione</button>';return h}
-  if(setSec==='asp')return h+'<div class="h2">Tema</div>'+seg([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto','theme')+'<div class="h2" style="margin-top:18px">Barra in basso</div>'+seg([['float','Flottante'],['round','Arrotondata'],['fixed','Fissa']],navOf(),'navst')+(navOf()==='round'?'<p class="nt" style="margin:8px 4px 0">'+(scrR()?'Segue la curva degli angoli del tuo schermo.':'Questo dispositivo non dice quanto sono curvi i suoi angoli: la barra è arrotondata al massimo.')+'</p>':'')+scrHTML()+webColHTML()+cpalHTML()+'<div class="h2" style="margin:18px 4px 8px">Panoramica</div><button class="btn blk" data-a="ovedit">Personalizza la Panoramica</button>';
+  if(setSec==='asp')return h+'<div class="h2">Tema</div>'+seg([['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto','theme')+'<div class="h2" style="margin-top:18px">Barra in basso</div>'+seg([['float','Flottante'],['fixed','Fissa']],navOf(),'navst')+(navOf()==='float'?'<p class="nt" style="margin:8px 4px 0">'+(scrR()?'Segue la curva degli angoli del tuo schermo.':'Questo dispositivo non dice quanto sono curvi i suoi angoli: la barra è arrotondata al massimo.')+'</p>':'')+scrHTML()+webColHTML()+cpalHTML()+'<div class="h2" style="margin:18px 4px 8px">Panoramica</div><button class="btn blk" data-a="ovedit">Personalizza la Panoramica</button>';
   if(setSec==='not')return h+webTimer();if(setSec==='web')return h+webHTML();
   if(setSec==='hc')return h+hcHTML();
   if(setSec==='die')return h+'<div class="card"><div class="hch"><div class="cd">Obiettivi del giorno</div><button class="lnk" data-a="uedit">Modifica</button></div><p class="nt" style="margin:4px 0 0">'+k0(TG.k)+' kcal · proteine '+TG.p+' g · carboidrati '+TG.c+' g · grassi '+TG.g+' g · fibre almeno '+TG.f+' g</p></div><div class="card"><div class="hch"><div class="cd">Liquidi</div><button class="lnk" data-a="lqgoal">Modifica</button></div><p class="nt" style="margin:4px 0 0">Obiettivo: '+lqL(lqGoal())+' L da bere al giorno</p></div>'+priHTML();
@@ -6738,7 +6749,7 @@ document.addEventListener('input',function(ev){var t=ev.target;if(t.dataset&&t.d
 
 /* ================= CREDITI E RICHIESTE =================
    Gli indirizzi sono codificati e non compaiono nell'app; l'app di posta li mostra comunque tra i destinatari. */
-var VERD='29/12/2026',REQT='',REQTO='=02bj5CbpFWbnB0bm5Wau82atl3Z';
+var VERD='30/12/2026',REQT='',REQTO='=02bj5CbpFWbnB0bm5Wau82atl3Z';
 
 var AVU='https://gymko-app.github.io/',AVWEB=!!(window.MESO&&MESO.web);
 function verGt(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0}return false}
