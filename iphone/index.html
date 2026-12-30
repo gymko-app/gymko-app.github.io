@@ -728,7 +728,7 @@ var FIBRE_RICH=[];
    ph/hm/lifts/m3/tl storico precedente all'app · plates/bar/equip attrezzatura · oldo/oldm opzioni e pasti di diete archiviate.
    S.arch = programmazioni concluse (con le loro registrazioni) · S.corr = correzioni con motivo · S.exOld = esercizi sostituiti ·
    S.tgh = obiettivi e numero di pasti del passato, con la data fino a cui valevano · S.upd = aggiornamenti caricati. */
-var VER='6.7',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
+var VER='6.8',CF={},OLDO={},OLDM={},TEST=!!(window.MESO&&window.MESO.test);
 function blankMenu(tg){var q=[['Colazione','c',.22],['Pranzo','l',.32],['Spuntino','s',.12],['Cena','d',.34]];
   return q.map(function(x){return {n:x[0],k:x[1],t:Math.round(tg.k*x[2])+' kcal · P '+Math.round(tg.p*x[2])+' · C '+Math.round(tg.c*x[2])+' · G '+Math.round(tg.g*x[2]),note:'',o:[]}})}
 function blankCfg(){var tg={k:2000,p:120,c:235,g:64,f:25};return {user:{},sec:[],cons:[],blk:{n:'',goal:'',start:null,nw:8,dl:[8],ramp:2},notes:[],diet:{n:'',start:null},menu:blankMenu(tg),info:[],tg:tg,fib:[],rule:null,ph:[],hm:{},lifts:[],m3:null,plates:[],bar:20,equip:[],tl:[],supp:[]}}
@@ -1765,6 +1765,15 @@ function nset(){
 /* pillola del timer sopra le altre app: 0 non disponibile, 1 manca il permesso, 2 pronta */
 function pillSt(){try{return AB&&AB.pillState?+AB.pillState():0}catch(e){return 0}}
 function pillPush(){try{if(AB&&AB.pillOn)AB.pillOn(!!nset().tm.pill)}catch(e){}}
+/* richiesta del permesso: una volta sola per telefono, alla prima apertura (localStorage: il permesso non segue i backup) */
+var PILLW=0;
+function pillMaybe(){try{if(pillSt()!==1||nset().tm.on===0||nset().tm.pill===0||ONB||isModal()||localStorage.getItem('gki_pillq'))return;localStorage.setItem('gki_pillq','1')}catch(e){return}pillSheet(0)}
+function pillSheet(st){PILLW=st;
+  var fig='<svg viewBox="0 0 300 92" width="100%" style="display:block;max-width:340px;margin:4px auto 12px" aria-hidden="true"><rect x="92" y="2" width="116" height="30" rx="15" fill="#000"/><circle cx="109" cy="17" r="7" fill="none" stroke="#555" stroke-width="2.6"/><path d="M109 10a7 7 0 1 1-6.6 9.4" fill="none" stroke="var(--pr)" stroke-width="2.6" stroke-linecap="round"/><circle cx="150" cy="17" r="9" fill="#2b2b2b"/><text x="199" y="21.5" text-anchor="end" font-size="13" font-weight="700" fill="#fff">1:23</text><rect x="8" y="42" width="284" height="48" rx="24" fill="#000"/><circle cx="33" cy="66" r="13" fill="none" stroke="#555" stroke-width="3"/><path d="M33 53a13 13 0 1 1-12.3 17.3" fill="none" stroke="var(--pr)" stroke-width="3" stroke-linecap="round"/><text x="56" y="64" font-size="16" font-weight="700" fill="#fff">1:23</text><text x="56" y="79" font-size="10" fill="#c9c7bf">Prossima serie tra poco</text><circle cx="228" cy="66" r="15" fill="#333"/><text x="228" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">+15</text><circle cx="265" cy="66" r="15" fill="#333"/><path d="M260.500 61.500l9 9m0-9l-9 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  openModal('<h3>Il timer resta sempre in vista</h3>'+fig+(st?'<p class="nt" style="margin:0 0 10px">Nella pagina di Android scegli <b>Gymko</b> e attiva «Mostra sopra altre app», poi torna qui.</p><p class="nt" style="margin:0 0 14px"><b>La voce è bloccata?</b> Apri la scheda di Gymko, tocca ⋮ in alto a destra e scegli «Consenti impostazioni con limitazioni». Poi riprova.</p><button class="btn pri blk" data-a="pillgo">Dai il permesso</button><button class="btn blk" data-a="pillinfo" style="margin-top:8px">Apri la scheda di Gymko</button><button class="btn blk" data-a="mclose" style="margin-top:8px">Chiudi</button>'
+   :'<p class="nt" style="margin:0 0 14px">Quando esci da Gymko durante un recupero, il tempo compare in alto e poi si chiude attorno alla fotocamera, sopra le altre app. Android chiede il permesso «Mostra sopra altre app»: Gymko lo usa solo per questo.</p><button class="btn pri blk" data-a="pillgo">Attiva la pillola</button><button class="btn blk" data-a="mclose" style="margin-top:8px">Non ora</button><p class="nt" style="margin:10px 0 0">Puoi cambiare idea in Impostazioni › Notifiche.</p>'))}
+/* al ritorno dalla pagina di Android */
+function pillBack(){if(!PILLW)return;if(!$('[data-a=pillgo]')){PILLW=0;return}if(pillSt()===2){PILLW=0;closeModal();toast('Pillola attiva: la vedi uscendo durante un recupero')}}
 function crTimes(){return nset().cr.times.slice().sort()}
 function crPush(){pillPush();
   try{if(!AB||!AB.creaConfig)return;var c=nset().cr;AB.creaConfig(!!c.on,crTimes().map(function(t){var a=t.split(':');return (+a[0])*60+(+a[1])}).join(','),c.msg||'')}catch(e){}
@@ -5075,7 +5084,7 @@ function syncTimer(){
   try{var ne=AB&&AB.timerEnd?+AB.timerEnd():0;if(ne>Date.now()+500&&Math.abs(ne-T.end)>1500){clearInterval(T.iv);T.end=ne;T.over=false;tmDraw();return}}catch(e){}
   tick();
 }
-window.__resume=function(){try{avCheck();avShow()}catch(e){}syncTimer();pillPush();if(setSec==='not'&&$('[data-a=npill]'))render();crSync();wgTakeW();wgSoon();try{hcRead();hcSoon()}catch(e){}};
+window.__resume=function(){try{avCheck();avShow()}catch(e){}syncTimer();pillPush();pillBack();if(setSec==='not'&&$('[data-a=npill]'))render();crSync();wgTakeW();wgSoon();try{hcRead();hcSoon()}catch(e){}};
 window.__go=function(g){
   try{
     if(g==='w'){tab='home';homeMode='bio';bioSec='peso';render();window.scrollTo(0,0);return}
@@ -5651,6 +5660,8 @@ var A={
   ntm:function(){var n=nset();n.tm.on=n.tm.on===0?1:0;if(n.tm.on===0)natStop();saveSoon();render()},
   npill:function(){var n=nset(),ps=pillSt();if(n.tm.pill&&ps===2)n.tm.pill=0;else{n.tm.pill=1;if(ps===1)try{AB.pillAsk()}catch(e){}}pillPush();saveSoon();render()},
   npillp:function(){try{AB.pillAsk()}catch(e){}},
+  pillgo:function(){nset().tm.pill=1;pillPush();saveNow(true);pillSheet(1);try{AB.pillAsk()}catch(e){}},
+  pillinfo:function(){try{AB.appInfo()}catch(e){}},
   ncrdel:function(t){var c=nset().cr;c.times=c.times.filter(function(x){return x!==t.dataset.v});saveSoon();crPush();render()},
   ncradd:function(){var e=$('#ncrt'),v=e&&e.value;if(!/^\d{2}:\d{2}$/.test(v||'')){toast('Scegli un orario');return}var c=nset().cr;if(c.times.indexOf(v)>=0){toast('Orario già presente');return}c.times.push(v);saveSoon();crPush();render();toast('Promemoria alle '+v)},
   ncrdef:function(){nset().cr.times=CR_DEF.slice();saveSoon();crPush();render()},
@@ -6634,7 +6645,7 @@ function aiDoc(withData){
 var ONB=null;
 function onbMaybe(){if(!S.onb&&!S.savedAt&&!hasPlan())onbOpen(true)}
 function onbOpen(first,pg){ONB={i:0,st:'tour',first:first,pg:pg};if(!document.getElementById('onb')){var d=document.createElement('div');d.id='onb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Presentazione');document.body.appendChild(d)}document.documentElement.classList.add('mopen');onbDraw();bkSync()}
-function onbClose(q){var d=document.getElementById('onb'),f=ONB&&ONB.first;ONB=null;document.documentElement.classList.remove('mopen');if(d){d.className='out';d.removeAttribute('id');d.style.cssText='position:fixed;inset:0;z-index:30;background:var(--bg);opacity:0;transition:opacity .28s;pointer-events:none';setTimeout(function(){d.remove()},300)}if(f){S.onb=1;saveNow(true)}if(!q)render();bkSync()}
+function onbClose(q){var d=document.getElementById('onb'),f=ONB&&ONB.first;ONB=null;document.documentElement.classList.remove('mopen');if(d){d.className='out';d.removeAttribute('id');d.style.cssText='position:fixed;inset:0;z-index:30;background:var(--bg);opacity:0;transition:opacity .28s;pointer-events:none';setTimeout(function(){d.remove()},300)}if(f){S.onb=1;saveNow(true)}if(!q)render();bkSync();setTimeout(pillMaybe,700)}
 function onbP(){return ONB&&ONB.pg||ONBP}
 function onbBack(){if(!ONB)return;if(ONB.st==='tour'){if(ONB.i>0){ONB.i--;onbDraw()}else if(!ONB.first)onbClose()}else if(ONB.st==='start'){ONB.st='tour';ONB.i=onbP().length-1;onbDraw()}else if(ONB.st==='form'){ONB.st='start';onbDraw()}}
 function onbGo(){if(ONB.i<onbP().length-1){ONB.i++;onbDraw()}else if(ONB.first){ONB.st='start';onbDraw()}else onbClose()}
@@ -6870,6 +6881,7 @@ A.ovsug=function(){window.__go('s')};
   w('slpick',function(){homeMode='bio';bioSec='sonno'});w('wpick',function(){homeMode='bio';bioSec='peso'});w('dopen',function(){tab='menu'});
   ['lqopen','lqquick'].forEach(function(n){w(n,function(){ddate=null})})})();
 
+setTimeout(pillMaybe,900);
 /* ================= VERSIONE WEB (iPhone) ================= */
 var WX=window.WEBX;
 /* che cosa manca: una sola fonte per presentazione e impostazioni */
